@@ -6,10 +6,10 @@ Everything (HTML, CSS, JS) is in **`index.html`**, so there is no build step.
 ## Sections
 - Hero with marketplace/platform tags
 - Services (account setup, listings, creatives, ads, social media, account health)
-- 4 plans: **Basic ₹10,999 · Grow ₹15,999 · Plus ₹21,999 · Advanced ₹28,999** (60-day cycle)
+- 4 plans: **Basic ₹10,999 · Grow ₹15,999 · Plus ₹21,999 · Advanced ₹28,999** (30 days each, no GST added)
 - Full feature comparison table
 - How it works, Why choose us, FAQ
-- Contact: +91 72751 98910 and +91 73984 45880 (call + WhatsApp)
+- Contact: Raghwendra Singh (+91 72751 98910) and Shivam Rastogi (+91 73984 45880), call + WhatsApp
 - Enquiry form that opens WhatsApp with the customer's details pre-filled (no server needed)
 
 ## Common edits (all in `index.html`)
@@ -17,7 +17,7 @@ Everything (HTML, CSS, JS) is in **`index.html`**, so there is no build step.
 |---|---|
 | Agency name | Search for `Growvia` (logo, title, footer) |
 | Prices / plan features | Section `id="plans"` (cards) and `id="compare"` (table). In the table, `Y` = ✓ and `N` = ✗ |
-| Phone numbers | Search for `7275198910` / `7398445880` |
+| Names & phone numbers | Search for `Raghwendra` / `Shivam` / `7275198910` / `7398445880` |
 | Number that receives form & plan enquiries | `WA_NUMBER` in the `<script>` at the bottom |
 | Colours | CSS variables at the top of the `<style>` block (`--blue`, `--teal`, `--orange` …) |
 

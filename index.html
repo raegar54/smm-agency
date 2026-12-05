@@ -344,12 +344,15 @@
     .phone-card { display: flex; align-items: center; gap: 16px; padding: 18px; border-radius: 16px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12); flex-wrap: wrap; }
     .phone-card .dash-ico { width: 46px; height: 46px; border-radius: 13px; background: rgba(18, 194, 168, .18); color: #3ee0c6; }
     .phone-card .grow { flex: 1; min-width: 160px; }
-    .phone-card small { display: block; color: rgba(255, 255, 255, .6); font-size: 12.5px; font-weight: 600; letter-spacing: .04em; }
-    .phone-card a.num { font-size: 20px; font-weight: 800; letter-spacing: .01em; }
+    .avatar { width: 50px; height: 50px; border-radius: 50%; background: var(--grad); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 16px; letter-spacing: .02em; flex: none; box-shadow: 0 0 0 3px rgba(255, 255, 255, .12); }
+    .phone-card .pname { display: block; font-size: 18px; font-weight: 800; color: #fff; line-height: 1.3; }
+    .phone-card a.num { font-size: 15.5px; font-weight: 600; color: rgba(255, 255, 255, .78); letter-spacing: .02em; }
+    .phone-card a.num:hover { color: #fff; }
     .phone-actions { display: flex; gap: 8px; }
     .icon-btn { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; transition: transform .2s ease; }
     .icon-btn:hover { transform: translateY(-2px); }
     .icon-btn svg { width: 20px; height: 20px; }
+    .icon-btn span { display: none; }
     .icon-btn.call { background: #fff; color: var(--navy-900); }
     .icon-btn.wa { background: #1fae5b; color: #fff; }
     .hours { margin-top: 26px; display: flex; align-items: center; gap: 10px; font-size: 14px; color: rgba(255, 255, 255, .7); font-weight: 600; }
@@ -434,7 +437,12 @@
       .strip-item strong { font-size: 16px; }
       .plan-tag { min-height: 0; }
       .contact-info, .contact-form { padding: 32px 22px; }
-      .phone-card a.num { font-size: 18px; }
+      .phone-card .pname { font-size: 17px; }
+      .phone-card { gap: 14px; }
+      .phone-actions { width: 100%; }
+      .icon-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; height: 44px; font-weight: 700; font-size: 14.5px; }
+      .icon-btn svg { width: 18px; height: 18px; }
+      .icon-btn span { display: inline; }
       .compare { min-width: 600px; }
       .compare th, .compare td { padding: 11px 8px; font-size: 13.5px; }
       .compare th:first-child, .compare td:first-child { width: 150px; min-width: 150px; padding-left: 14px; box-shadow: 4px 0 10px -6px rgba(13, 22, 56, .18); }
@@ -538,7 +546,7 @@
                 <h4>Store Growth Overview</h4>
                 <small>All marketplaces</small>
               </div>
-              <span class="pill">This cycle</span>
+              <span class="pill">This month</span>
             </div>
             <div class="chart">
               <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
@@ -580,7 +588,7 @@
         <div class="strip-inner reveal">
           <div class="strip-item"><span class="dash-ico t-blue"><svg><use href="#i-layers"/></svg></span><div><strong>4 simple plans</strong><span>Pick what fits your stage</span></div></div>
           <div class="strip-item"><span class="dash-ico t-teal"><svg><use href="#i-store"/></svg></span><div><strong>5+ marketplaces</strong><span>Amazon, Flipkart, Meesho &amp; more</span></div></div>
-          <div class="strip-item"><span class="dash-ico t-orange"><svg><use href="#i-clock"/></svg></span><div><strong>60-day cycles</strong><span>Enough time to show results</span></div></div>
+          <div class="strip-item"><span class="dash-ico t-orange"><svg><use href="#i-clock"/></svg></span><div><strong>30-day plans</strong><span>Renew or upgrade every month</span></div></div>
           <div class="strip-item"><span class="dash-ico t-violet"><svg><use href="#i-chat"/></svg></span><div><strong>WhatsApp support</strong><span>Included in every plan</span></div></div>
         </div>
       </div>
@@ -642,7 +650,7 @@
         <div class="section-head center reveal">
           <span class="eyebrow">Plans &amp; pricing</span>
           <h2>Simple plans for every stage of your business</h2>
-          <p>Start small and upgrade as you grow. Every plan runs for a full 60-day growth cycle.</p>
+          <p>Start small and upgrade as you grow. Every plan runs for 30 days.</p>
         </div>
 
         <div class="plans">
@@ -650,7 +658,7 @@
           <article class="plan basic reveal">
             <div class="plan-name"><span class="dash-ico" style="background:#eef1f6;color:#64748b"><svg><use href="#i-seed"/></svg></span><h3>Basic</h3></div>
             <p class="plan-tag">For new sellers getting started on one marketplace.</p>
-            <div class="price"><strong>₹10,999</strong><span>/ 60 days</span></div>
+            <div class="price"><strong>₹10,999</strong><span>/ 30 days</span></div>
             <ul>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>1 marketplace</b> of your choice</span></li>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span>Seller account setup &amp; onboarding</li>
@@ -668,7 +676,7 @@
           <article class="plan grow reveal">
             <div class="plan-name"><span class="dash-ico t-teal"><svg><use href="#i-trend"/></svg></span><h3>Grow</h3></div>
             <p class="plan-tag">For sellers ready to expand to a second marketplace.</p>
-            <div class="price"><strong>₹15,999</strong><span>/ 60 days</span></div>
+            <div class="price"><strong>₹15,999</strong><span>/ 30 days</span></div>
             <ul>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>2 marketplaces</b></span></li>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>70</b> product listings with SEO</span></li>
@@ -687,7 +695,7 @@
             <span class="ribbon">★ MOST POPULAR</span>
             <div class="plan-name"><span class="dash-ico t-violet"><svg><use href="#i-rocket"/></svg></span><h3>Plus</h3></div>
             <p class="plan-tag">For growing brands selling across major marketplaces.</p>
-            <div class="price"><strong>₹21,999</strong><span>/ 60 days</span></div>
+            <div class="price"><strong>₹21,999</strong><span>/ 30 days</span></div>
             <ul>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>3 marketplaces</b></span></li>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>110</b> product listings with SEO</span></li>
@@ -705,7 +713,7 @@
           <article class="plan advanced reveal">
             <div class="plan-name"><span class="dash-ico t-gold"><svg><use href="#i-crown"/></svg></span><h3>Advanced</h3></div>
             <p class="plan-tag">For established brands that want full-scale growth.</p>
-            <div class="price"><strong>₹28,999</strong><span>/ 60 days</span></div>
+            <div class="price"><strong>₹28,999</strong><span>/ 30 days</span></div>
             <ul>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>Up to 5 marketplaces</b></span></li>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>160</b> product listings with SEO</span></li>
@@ -779,7 +787,7 @@
                 <tr><td>WhatsApp support</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td></tr>
                 <tr><td>Call support</td><td>N</td><td>Y</td><td>Y</td><td>Y</td></tr>
                 <tr><td>Priority support</td><td>N</td><td>N</td><td>N</td><td>Y</td></tr>
-                <tr><td>Plan duration</td><td>60 days</td><td>60 days</td><td>60 days</td><td>60 days</td></tr>
+                <tr><td>Plan duration</td><td>30 days</td><td>30 days</td><td>30 days</td><td>30 days</td></tr>
                 <tr class="price-row"><td>Price</td><td><strong>₹10,999</strong></td><td><strong>₹15,999</strong></td><td><strong>₹21,999</strong></td><td><strong>₹28,999</strong></td></tr>
               </tbody>
             </table>
@@ -845,7 +853,7 @@
           </details>
           <details class="faq-item reveal">
             <summary>How long does each plan run?<span class="plus"><svg><use href="#i-plus"/></svg></span></summary>
-            <p>Every plan runs for 60 days. That's enough time to set things up properly, run campaigns and see results. At the end of the cycle you can renew or move to a different plan.</p>
+            <p>Every plan runs for 30 days. At the end of each month you can renew the same plan, upgrade, or switch to a different one.</p>
           </details>
           <details class="faq-item reveal">
             <summary>What do I need to get started?<span class="plus"><svg><use href="#i-plus"/></svg></span></summary>
@@ -874,19 +882,19 @@
 
             <div class="phones">
               <div class="phone-card">
-                <span class="dash-ico"><svg><use href="#i-phone"/></svg></span>
-                <div class="grow"><small>CALL / WHATSAPP</small><a class="num" href="tel:+917275198910">+91 72751 98910</a></div>
+                <span class="avatar" aria-hidden="true">RS</span>
+                <div class="grow"><strong class="pname">Raghwendra Singh</strong><a class="num" href="tel:+917275198910">+91 72751 98910</a></div>
                 <div class="phone-actions">
-                  <a class="icon-btn call" href="tel:+917275198910" aria-label="Call +91 72751 98910"><svg><use href="#i-phone"/></svg></a>
-                  <a class="icon-btn wa" href="https://wa.me/917275198910" target="_blank" rel="noopener" aria-label="WhatsApp +91 72751 98910"><svg><use href="#i-wa"/></svg></a>
+                  <a class="icon-btn call" href="tel:+917275198910" aria-label="Call Raghwendra Singh"><svg><use href="#i-phone"/></svg><span>Call</span></a>
+                  <a class="icon-btn wa" href="https://wa.me/917275198910" target="_blank" rel="noopener" aria-label="WhatsApp Raghwendra Singh"><svg><use href="#i-wa"/></svg><span>WhatsApp</span></a>
                 </div>
               </div>
               <div class="phone-card">
-                <span class="dash-ico"><svg><use href="#i-phone"/></svg></span>
-                <div class="grow"><small>CALL / WHATSAPP</small><a class="num" href="tel:+917398445880">+91 73984 45880</a></div>
+                <span class="avatar" aria-hidden="true">SR</span>
+                <div class="grow"><strong class="pname">Shivam Rastogi</strong><a class="num" href="tel:+917398445880">+91 73984 45880</a></div>
                 <div class="phone-actions">
-                  <a class="icon-btn call" href="tel:+917398445880" aria-label="Call +91 73984 45880"><svg><use href="#i-phone"/></svg></a>
-                  <a class="icon-btn wa" href="https://wa.me/917398445880" target="_blank" rel="noopener" aria-label="WhatsApp +91 73984 45880"><svg><use href="#i-wa"/></svg></a>
+                  <a class="icon-btn call" href="tel:+917398445880" aria-label="Call Shivam Rastogi"><svg><use href="#i-phone"/></svg><span>Call</span></a>
+                  <a class="icon-btn wa" href="https://wa.me/917398445880" target="_blank" rel="noopener" aria-label="WhatsApp Shivam Rastogi"><svg><use href="#i-wa"/></svg><span>WhatsApp</span></a>
                 </div>
               </div>
             </div>
@@ -942,8 +950,8 @@
         <div>
           <h4>Contact</h4>
           <ul>
-            <li><a href="tel:+917275198910">+91 72751 98910</a></li>
-            <li><a href="tel:+917398445880">+91 73984 45880</a></li>
+            <li><a href="tel:+917275198910">Raghwendra Singh<br />+91 72751 98910</a></li>
+            <li><a href="tel:+917398445880">Shivam Rastogi<br />+91 73984 45880</a></li>
             <li><a href="https://wa.me/917275198910" target="_blank" rel="noopener">Chat on WhatsApp</a></li>
           </ul>
         </div>
