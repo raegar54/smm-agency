@@ -19,7 +19,7 @@ Everything (HTML, CSS, JS) is in **`index.html`**, so there is no build step.
 | Prices / plan features | Section `id="plans"` (cards) and `id="compare"` (table). In the table, `Y` = ✓ and `N` = ✗ |
 | Names & phone numbers | Search for `Raghwendra` / `Shivam` / `7275198910` / `7398445880` |
 | Number that receives form & plan enquiries | `WA_NUMBER` in the `<script>` at the bottom |
-| Colours (navy blue & black theme) | CSS variables at the top of the `<style>` block (`--black`, `--navy`, `--sky`, `--gold` …) |
+| Colours (navy blue & beige theme) | CSS variables at the top of the `<style>` block (`--navy-…`, `--beige-…`, `--sand`, `--bronze` …) |
 
 ## Put it online (free)
 - **GitHub Pages:** repo Settings → Pages → Deploy from branch → select the branch and `/ (root)`.
