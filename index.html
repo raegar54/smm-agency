@@ -368,6 +368,9 @@
     .phone-card .pname { display: block; font-size: 18px; font-weight: 800; color: #fff; line-height: 1.3; }
     .phone-card a.num { font-size: 15.5px; font-weight: 600; color: rgba(255, 255, 255, .8); letter-spacing: .02em; }
     .phone-card a.num:hover { color: #fff; }
+    .phone-card a.mail { display: inline-flex; align-items: center; gap: 7px; margin-top: 5px; font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, .7); overflow-wrap: anywhere; }
+    .phone-card a.mail svg { width: 15px; height: 15px; flex: none; color: var(--gold-light); }
+    .phone-card a.mail:hover { color: #fff; }
     .phone-actions { display: flex; gap: 8px; }
     .icon-btn { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; transition: transform .2s ease; }
     .icon-btn:hover { transform: translateY(-2px); }
@@ -398,7 +401,7 @@
     .footer { background: linear-gradient(180deg, var(--maroon-950) 0%, #090506 60%, #050505 100%); color: rgba(255, 255, 255, .66); padding: 120px 0 0; margin-top: -1px; }
     .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 40px; padding-bottom: 50px; }
     .footer h4 { color: #fff; font-size: 15px; font-weight: 800; margin-bottom: 18px; }
-    .footer ul { display: grid; gap: 11px; font-size: 14.5px; }
+    .footer ul { display: grid; gap: 11px; font-size: 14.5px; overflow-wrap: anywhere; }
     .footer a:hover { color: var(--rose-light); }
     .footer-about p { margin-top: 18px; font-size: 14.5px; max-width: 320px; }
     .footer-bottom { border-top: 1px solid rgba(224, 86, 111, .18); padding: 24px 0; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13.5px; }
@@ -617,6 +620,7 @@
       <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
       <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
       <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="8.5" r="1.5" fill="currentColor"/></symbol>
     </defs>
@@ -1030,12 +1034,12 @@
           <div class="contact-info">
             <span class="eyebrow">Get in touch</span>
             <h2>Let's grow your business together</h2>
-            <p>Call or WhatsApp us to discuss your store and find the right plan.</p>
+            <p>Call, WhatsApp or email us to discuss your store and find the right plan.</p>
 
             <div class="phones">
               <div class="phone-card">
                 <span class="avatar" aria-hidden="true">R</span>
-                <div class="grow"><strong class="pname">Raghwendra</strong><a class="num" href="tel:+917275198910">+91 72751 98910</a></div>
+                <div class="grow"><strong class="pname">Raghwendra</strong><a class="num" href="tel:+917275198910">+91 72751 98910</a><br /><a class="mail" href="mailto:raghwendrasingh408@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>raghwendrasingh408<wbr />@gmail.com</a></div>
                 <div class="phone-actions">
                   <a class="icon-btn call" href="tel:+917275198910" aria-label="Call Raghwendra"><svg><use href="#i-phone"/></svg><span>Call</span></a>
                   <a class="icon-btn wa" href="https://wa.me/917275198910" target="_blank" rel="noopener" aria-label="WhatsApp Raghwendra"><svg><use href="#i-wa"/></svg><span>WhatsApp</span></a>
@@ -1043,7 +1047,7 @@
               </div>
               <div class="phone-card">
                 <span class="avatar" aria-hidden="true">S</span>
-                <div class="grow"><strong class="pname">Shivam</strong><a class="num" href="tel:+917398445880">+91 73984 45880</a></div>
+                <div class="grow"><strong class="pname">Shivam</strong><a class="num" href="tel:+917398445880">+91 73984 45880</a><br /><a class="mail" href="mailto:yesterdayinsance@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>yesterdayinsance<wbr />@gmail.com</a></div>
                 <div class="phone-actions">
                   <a class="icon-btn call" href="tel:+917398445880" aria-label="Call Shivam"><svg><use href="#i-phone"/></svg><span>Call</span></a>
                   <a class="icon-btn wa" href="https://wa.me/917398445880" target="_blank" rel="noopener" aria-label="WhatsApp Shivam"><svg><use href="#i-wa"/></svg><span>WhatsApp</span></a>
@@ -1102,8 +1106,8 @@
         <div>
           <h4>Contact</h4>
           <ul>
-            <li><a href="tel:+917275198910">Raghwendra<br />+91 72751 98910</a></li>
-            <li><a href="tel:+917398445880">Shivam<br />+91 73984 45880</a></li>
+            <li><a href="tel:+917275198910">Raghwendra<br />+91 72751 98910</a><br /><a href="mailto:raghwendrasingh408@gmail.com">raghwendrasingh408<wbr />@gmail.com</a></li>
+            <li><a href="tel:+917398445880">Shivam<br />+91 73984 45880</a><br /><a href="mailto:yesterdayinsance@gmail.com">yesterdayinsance<wbr />@gmail.com</a></li>
             <li><a href="https://wa.me/917275198910" target="_blank" rel="noopener">Chat on WhatsApp</a></li>
           </ul>
         </div>
