@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Growvia Digital — E-commerce & Social Media Growth Agency</title>
+  <meta name="description" content="Growvia Digital helps sellers grow on Amazon, Flipkart, Meesho, Myntra and social media — account setup, listings, creatives, ads and reports. Plans from ₹10,999." />
+  <meta name="theme-color" content="#0b1433" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%233563ff'/%3E%3Cstop offset='1' stop-color='%2312c2a8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M16 42l12-12 8 8 12-14' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy-950: #060b1f;
+      --navy-900: #0b1433;
+      --navy-800: #121d45;
+      --navy-700: #1b2a5e;
+      --blue: #3563ff;
+      --blue-soft: #e9efff;
+      --teal: #12c2a8;
+      --orange: #ff7a1a;
+      --violet: #7b5cff;
+      --gold: #f0a30a;
+      --green: #16a34a;
+      --red: #e5484d;
+      --bg: #f5f7fc;
+      --white: #ffffff;
+      --text: #0d1638;
+      --muted: #5a6685;
+      --line: #e2e7f2;
+      --radius: 18px;
+      --shadow-sm: 0 2px 8px rgba(13, 22, 56, .06);
+      --shadow: 0 18px 50px -18px rgba(13, 22, 56, .25);
+      --grad: linear-gradient(120deg, #3563ff 0%, #12c2a8 100%);
+      --container: 1180px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { display: block; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, h4 { margin: 0; line-height: 1.15; letter-spacing: -0.02em; }
+    p { margin: 0; }
+    ul { margin: 0; padding: 0; list-style: none; }
+
+    .container { width: min(var(--container), 100% - 40px); margin-inline: auto; }
+    .section { padding: 96px 0; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--blue);
+    }
+    .eyebrow::before { content: ""; width: 22px; height: 2px; background: currentColor; border-radius: 2px; }
+    .section-head { max-width: 680px; margin-bottom: 52px; }
+    .section-head.center { margin-inline: auto; text-align: center; }
+    .section-head.center .eyebrow::after { content: ""; width: 22px; height: 2px; background: currentColor; border-radius: 2px; }
+    .section-head h2 { font-size: clamp(30px, 4vw, 44px); font-weight: 800; margin: 14px 0 14px; }
+    .section-head p { color: var(--muted); font-size: 17px; }
+    .grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 14px 24px; border-radius: 999px; font-weight: 700; font-size: 15px;
+      border: 1.5px solid transparent; cursor: pointer; font-family: inherit;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+      white-space: nowrap;
+    }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--orange); color: #fff; box-shadow: 0 10px 24px -10px rgba(255, 122, 26, .8); }
+    .btn-primary:hover { box-shadow: 0 14px 30px -10px rgba(255, 122, 26, .9); }
+    .btn-blue { background: var(--blue); color: #fff; box-shadow: 0 10px 24px -12px rgba(53, 99, 255, .9); }
+    .btn-ghost { border-color: rgba(255, 255, 255, .28); color: #fff; }
+    .btn-ghost:hover { background: rgba(255, 255, 255, .08); }
+    .btn-outline { border-color: var(--line); color: var(--text); background: #fff; }
+    .btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+    .btn-wa { background: #1fae5b; color: #fff; }
+    .btn-block { width: 100%; }
+
+    /* ---------- Header ---------- */
+    .header {
+      position: fixed; inset: 0 0 auto 0; z-index: 50;
+      transition: background .3s ease, box-shadow .3s ease, backdrop-filter .3s ease;
+    }
+    .header.scrolled { background: rgba(11, 20, 51, .86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 6px 24px rgba(0, 0, 0, .18); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 24px; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; color: #fff; }
+    .logo-mark { width: 38px; height: 38px; border-radius: 11px; background: var(--grad); display: grid; place-items: center; flex: none; }
+    .logo-mark svg { width: 22px; height: 22px; }
+    .logo-text { display: flex; flex-direction: column; line-height: 1; }
+    .logo-text strong { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .logo-text small { font-size: 10.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; opacity: .7; margin-top: 4px; }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a { color: rgba(255, 255, 255, .78); font-weight: 600; font-size: 15px; transition: color .2s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta { display: flex; align-items: center; gap: 12px; }
+    .nav-cta .btn { padding: 11px 20px; font-size: 14px; }
+    .menu-btn { display: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .2); background: transparent; color: #fff; cursor: pointer; place-items: center; }
+    .menu-btn svg { width: 22px; height: 22px; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative; overflow: hidden; color: #fff;
+      background:
+        radial-gradient(900px 500px at 85% 10%, rgba(53, 99, 255, .35), transparent 60%),
+        radial-gradient(700px 500px at 0% 100%, rgba(18, 194, 168, .22), transparent 60%),
+        var(--navy-900);
+      padding: 150px 0 110px;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%);
+      pointer-events: none;
+    }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.08fr .92fr; gap: 64px; align-items: center; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 14px;
+      border-radius: 999px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14);
+      font-size: 13.5px; font-weight: 600; color: rgba(255, 255, 255, .9);
+    }
+    .hero-badge .dot { background: var(--teal); }
+    .hero h1 { font-size: clamp(38px, 5.4vw, 64px); font-weight: 800; margin: 22px 0 20px; }
+    .hero h1 .grad-text { background: linear-gradient(120deg, #7ea0ff, #3ee0c6); -webkit-background-clip: text; background-clip: text; }
+    .hero-lead { font-size: 18px; color: rgba(255, 255, 255, .74); max-width: 560px; }
+    .hero-points { display: grid; gap: 12px; margin: 28px 0 34px; }
+    .hero-points li { display: flex; align-items: center; gap: 12px; font-weight: 600; color: rgba(255, 255, 255, .92); }
+    .tick { width: 24px; height: 24px; border-radius: 50%; background: rgba(18, 194, 168, .18); color: var(--teal); display: grid; place-items: center; flex: none; }
+    .tick svg { width: 14px; height: 14px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    .platforms { margin-top: 44px; }
+    .platforms p { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .5); margin-bottom: 14px; }
+    .platform-list { display: flex; flex-wrap: wrap; gap: 10px; }
+    .platform-list li { padding: 8px 14px; border-radius: 10px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); font-weight: 700; font-size: 14px; color: rgba(255, 255, 255, .86); }
+
+    /* Hero visual (dashboard mock) */
+    .hero-visual { position: relative; }
+    .dash {
+      position: relative; background: #fff; color: var(--text); border-radius: 24px; padding: 24px;
+      box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .55); transform: rotate(-1.5deg);
+    }
+    .dash-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .dash-top h4 { font-size: 16px; font-weight: 800; }
+    .dash-top small { display: block; color: var(--muted); font-size: 12.5px; font-weight: 600; margin-top: 2px; }
+    .pill { font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); }
+    .chart { height: 150px; display: flex; align-items: flex-end; gap: 10px; padding: 14px 14px 0; border-radius: 14px; background: linear-gradient(180deg, #f7f9ff, #eef3ff); position: relative; overflow: hidden; }
+    .chart::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(#dfe6f7 1px, transparent 1px); background-size: 100% 36px; opacity: .7; }
+    .bar { flex: 1; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, #5b84ff, #3563ff); position: relative; transform-origin: bottom; animation: grow 1.2s cubic-bezier(.2, .8, .2, 1) both; }
+    .bar:nth-child(odd) { background: linear-gradient(180deg, #3ee0c6, #12c2a8); }
+    .bar:nth-child(1) { height: 26%; animation-delay: .1s; } .bar:nth-child(2) { height: 34%; animation-delay: .18s; }
+    .bar:nth-child(3) { height: 31%; animation-delay: .26s; } .bar:nth-child(4) { height: 46%; animation-delay: .34s; }
+    .bar:nth-child(5) { height: 52%; animation-delay: .42s; } .bar:nth-child(6) { height: 64%; animation-delay: .5s; }
+    .bar:nth-child(7) { height: 74%; animation-delay: .58s; } .bar:nth-child(8) { height: 90%; animation-delay: .66s; }
+    @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    .dash-rows { display: grid; gap: 12px; margin-top: 18px; }
+    .dash-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; }
+    .dash-ico { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; flex: none; }
+    .dash-ico svg { width: 18px; height: 18px; }
+    .dash-row .grow { flex: 1; min-width: 0; }
+    .dash-row strong { font-size: 14px; display: block; }
+    .progress { height: 6px; background: #edf1f8; border-radius: 6px; margin-top: 7px; overflow: hidden; }
+    .progress i { display: block; height: 100%; border-radius: 6px; background: var(--grad); }
+    .status { font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px; }
+    .status.good { background: #e6f8ee; color: var(--green); }
+    .status.live { background: #fff1e6; color: var(--orange); }
+
+    .float-chip {
+      position: absolute; display: flex; align-items: center; gap: 10px; padding: 12px 16px;
+      background: #fff; color: var(--text); border-radius: 14px; font-size: 13.5px; font-weight: 700;
+      box-shadow: 0 20px 40px -16px rgba(0, 0, 0, .45); animation: bob 5s ease-in-out infinite;
+    }
+    .float-chip small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .float-chip .dash-ico { width: 32px; height: 32px; }
+    .chip-1 { top: -26px; right: -18px; }
+    .chip-2 { bottom: -28px; left: -30px; animation-delay: -2.5s; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(22, 163, 74, .6); animation: pulse 1.8s infinite; }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, .55); } 70% { box-shadow: 0 0 0 10px rgba(22, 163, 74, 0); } 100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); } }
+
+    /* ---------- Highlights strip ---------- */
+    .strip { margin-top: -46px; position: relative; z-index: 2; }
+    .strip-inner {
+      display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; border-radius: 20px;
+      box-shadow: var(--shadow); border: 1px solid var(--line); overflow: hidden;
+    }
+    .strip-item { display: flex; align-items: center; gap: 14px; padding: 24px 26px; }
+    .strip-item + .strip-item { border-left: 1px solid var(--line); }
+    .strip-item .dash-ico { width: 46px; height: 46px; border-radius: 13px; }
+    .strip-item .dash-ico svg { width: 22px; height: 22px; }
+    .strip-item strong { font-size: 18px; font-weight: 800; display: block; line-height: 1.2; }
+    .strip-item span { font-size: 13.5px; color: var(--muted); font-weight: 500; }
+
+    /* Icon tints */
+    .t-blue { background: var(--blue-soft); color: var(--blue); }
+    .t-teal { background: #e3f8f4; color: #0b9e89; }
+    .t-orange { background: #fff1e6; color: var(--orange); }
+    .t-violet { background: #efebff; color: var(--violet); }
+    .t-gold { background: #fff6e0; color: #c98500; }
+    .t-pink { background: #ffeaf2; color: #e2457f; }
+
+    /* ---------- Services ---------- */
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .service {
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 30px;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .service:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: transparent; }
+    .service .dash-ico { width: 54px; height: 54px; border-radius: 15px; margin-bottom: 22px; }
+    .service .dash-ico svg { width: 26px; height: 26px; }
+    .service h3 { font-size: 20px; font-weight: 800; margin-bottom: 10px; }
+    .service p { color: var(--muted); font-size: 15.5px; }
+    .service ul { margin-top: 16px; display: grid; gap: 8px; }
+    .service li { display: flex; gap: 10px; font-size: 14.5px; font-weight: 600; color: #34405f; }
+    .service li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); margin-top: 9px; flex: none; }
+
+    /* ---------- Pricing ---------- */
+    .pricing { background: var(--navy-900); color: #fff; position: relative; overflow: hidden; }
+    .pricing::before { content: ""; position: absolute; width: 900px; height: 900px; left: 50%; top: -500px; transform: translateX(-50%); background: radial-gradient(circle, rgba(53, 99, 255, .28), transparent 62%); pointer-events: none; }
+    .pricing .section-head p { color: rgba(255, 255, 255, .68); }
+    .pricing .eyebrow { color: #7ea0ff; }
+    .plans { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; align-items: stretch; }
+    .plan {
+      --accent: #94a3b8;
+      position: relative; display: flex; flex-direction: column; background: #fff; color: var(--text);
+      border-radius: 22px; padding: 30px 26px 28px; border-top: 5px solid var(--accent);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .plan:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -25px rgba(0, 0, 0, .6); }
+    .plan.basic { --accent: #64748b; }
+    .plan.grow { --accent: var(--teal); }
+    .plan.plus { --accent: var(--violet); box-shadow: 0 0 0 2px var(--violet), 0 30px 60px -25px rgba(123, 92, 255, .7); }
+    .plan.advanced { --accent: var(--gold); }
+    .ribbon { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--violet); color: #fff; font-size: 12px; font-weight: 800; padding: 6px 14px; border-radius: 999px; letter-spacing: .04em; white-space: nowrap; }
+    .plan-name { display: flex; align-items: center; gap: 10px; }
+    .plan-name .dash-ico { width: 40px; height: 40px; border-radius: 12px; }
+    .plan-name h3 { font-size: 21px; font-weight: 800; }
+    .plan-tag { color: var(--muted); font-size: 14px; margin: 12px 0 20px; min-height: 44px; }
+    .price { display: flex; align-items: baseline; gap: 6px; padding-bottom: 20px; border-bottom: 1px dashed var(--line); }
+    .price strong { font-size: 38px; font-weight: 800; letter-spacing: -0.03em; }
+    .price span { color: var(--muted); font-weight: 600; font-size: 14px; }
+    .plan ul { display: grid; gap: 11px; margin: 22px 0 26px; flex: 1; }
+    .plan li { display: flex; gap: 10px; font-size: 14.5px; font-weight: 500; color: #2c3858; }
+    .plan li .tick { width: 20px; height: 20px; margin-top: 1px; background: color-mix(in srgb, var(--accent) 16%, white); color: var(--accent); }
+    .plan li .tick svg { width: 12px; height: 12px; }
+    .plan li b { font-weight: 800; color: var(--text); }
+    .plan .btn { width: 100%; }
+    .plan.plus .btn { background: var(--violet); color: #fff; box-shadow: 0 10px 24px -10px rgba(123, 92, 255, .9); }
+    .plans-note { position: relative; text-align: center; color: rgba(255, 255, 255, .6); font-size: 14px; margin-top: 34px; }
+    .plans-note a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ---------- Compare table ---------- */
+    .compare-wrap { background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow-sm); overflow: hidden; }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .compare { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 820px; font-size: 15px; }
+    .compare th, .compare td { padding: 14px 18px; text-align: center; border-bottom: 1px solid var(--line); }
+    .compare th:first-child, .compare td:first-child { text-align: left; position: sticky; left: 0; background: #fff; z-index: 1; width: 34%; font-weight: 600; color: #2c3858; }
+    .compare thead th { position: sticky; top: 0; background: #fff; padding: 22px 14px 18px; vertical-align: bottom; border-bottom: 2px solid var(--line); }
+    .compare thead th:first-child { z-index: 2; color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+    .col-head { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .col-head .badge { width: 34px; height: 6px; border-radius: 6px; margin-bottom: 8px; }
+    .col-head strong { font-size: 17px; font-weight: 800; color: var(--text); }
+    .col-head span { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .compare td:nth-child(4), .compare th:nth-child(4) { background: #f7f4ff; }
+    .compare .group td { background: #f3f6fc !important; text-align: left; font-size: 12.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); padding-top: 12px; padding-bottom: 12px; }
+    .compare .group td:first-child { background: #f3f6fc; }
+    .compare td { font-weight: 700; color: var(--text); }
+    .yes, .no { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; }
+    .yes { background: #e6f8ee; color: var(--green); }
+    .no { background: #fdecec; color: var(--red); }
+    .yes svg, .no svg { width: 14px; height: 14px; }
+    .compare tr.price-row td { border-bottom: 0; padding-top: 20px; padding-bottom: 22px; }
+    .compare tr.price-row td strong { font-size: 20px; font-weight: 800; }
+    .compare tr.price-row td small { display: block; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+    .compare tbody tr:not(.group):not(.price-row):hover td { background: #fafbff; }
+    .compare tbody tr:not(.group):not(.price-row):hover td:nth-child(4) { background: #f1ecff; }
+    .scroll-hint { display: none; text-align: center; font-size: 13px; color: var(--muted); padding: 10px; border-top: 1px solid var(--line); font-weight: 600; }
+
+    /* ---------- Process ---------- */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; counter-reset: step; }
+    .step { position: relative; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 26px; }
+    .step::before {
+      counter-increment: step; content: "0" counter(step);
+      display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 14px;
+      background: var(--navy-900); color: #fff; font-weight: 800; font-size: 16px; margin-bottom: 20px;
+    }
+    .step:nth-child(2)::before { background: var(--blue); }
+    .step:nth-child(3)::before { background: var(--teal); }
+    .step:nth-child(4)::before { background: var(--orange); }
+    .step h3 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
+    .step p { color: var(--muted); font-size: 15px; }
+
+    /* ---------- Why us ---------- */
+    .why { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .why-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: center; }
+    .why-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .why-card { padding: 24px; border-radius: var(--radius); background: var(--bg); border: 1px solid var(--line); }
+    .why-card .dash-ico { margin-bottom: 14px; width: 44px; height: 44px; }
+    .why-card h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .why-card p { color: var(--muted); font-size: 14.5px; }
+    .why .section-head { margin-bottom: 30px; }
+
+    /* ---------- FAQ ---------- */
+    .faq-list { max-width: 820px; margin-inline: auto; display: grid; gap: 14px; }
+    .faq-item { background: #fff; border: 1px solid var(--line); border-radius: 16px; transition: border-color .2s, box-shadow .2s; }
+    .faq-item[open] { border-color: #c9d5f5; box-shadow: var(--shadow-sm); }
+    .faq-item summary {
+      list-style: none; cursor: pointer; padding: 20px 24px; font-weight: 700; font-size: 16.5px;
+      display: flex; justify-content: space-between; align-items: center; gap: 18px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary .plus { width: 30px; height: 30px; border-radius: 50%; background: var(--blue-soft); color: var(--blue); display: grid; place-items: center; flex: none; transition: transform .25s ease; }
+    .faq-item summary .plus svg { width: 14px; height: 14px; }
+    .faq-item[open] summary .plus { transform: rotate(45deg); background: var(--blue); color: #fff; }
+    .faq-item p { padding: 0 24px 22px; color: var(--muted); font-size: 15.5px; }
+
+    /* ---------- Contact ---------- */
+    .contact { background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 40%, var(--navy-900) 40%); padding-bottom: 0; }
+    .contact-card {
+      display: grid; grid-template-columns: 1fr 1fr; background: #fff; border-radius: 26px; overflow: hidden;
+      box-shadow: 0 40px 80px -40px rgba(13, 22, 56, .45);
+    }
+    .contact-info {
+      padding: 48px; color: #fff; position: relative; overflow: hidden;
+      background: radial-gradient(500px 300px at 100% 0%, rgba(18, 194, 168, .35), transparent 60%), linear-gradient(160deg, var(--navy-800), var(--navy-900));
+    }
+    .contact-info h2 { font-size: clamp(28px, 3.4vw, 38px); font-weight: 800; margin: 14px 0 12px; }
+    .contact-info > p { color: rgba(255, 255, 255, .72); }
+    .contact-info .eyebrow { color: #7ea0ff; }
+    .phones { display: grid; gap: 16px; margin-top: 32px; }
+    .phone-card { display: flex; align-items: center; gap: 16px; padding: 18px; border-radius: 16px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12); flex-wrap: wrap; }
+    .phone-card .dash-ico { width: 46px; height: 46px; border-radius: 13px; background: rgba(18, 194, 168, .18); color: #3ee0c6; }
+    .phone-card .grow { flex: 1; min-width: 160px; }
+    .phone-card small { display: block; color: rgba(255, 255, 255, .6); font-size: 12.5px; font-weight: 600; letter-spacing: .04em; }
+    .phone-card a.num { font-size: 20px; font-weight: 800; letter-spacing: .01em; }
+    .phone-actions { display: flex; gap: 8px; }
+    .icon-btn { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; transition: transform .2s ease; }
+    .icon-btn:hover { transform: translateY(-2px); }
+    .icon-btn svg { width: 20px; height: 20px; }
+    .icon-btn.call { background: #fff; color: var(--navy-900); }
+    .icon-btn.wa { background: #1fae5b; color: #fff; }
+    .hours { margin-top: 26px; display: flex; align-items: center; gap: 10px; font-size: 14px; color: rgba(255, 255, 255, .7); font-weight: 600; }
+
+    .contact-form { padding: 48px; }
+    .contact-form h3 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+    .contact-form > p { color: var(--muted); margin-bottom: 26px; font-size: 15px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: grid; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 13.5px; font-weight: 700; color: #34405f; }
+    .field input, .field select, .field textarea {
+      width: 100%; font: inherit; font-size: 15px; color: var(--text); padding: 13px 15px; border-radius: 12px;
+      border: 1.5px solid var(--line); background: #fbfcff; transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+    .field textarea { resize: vertical; min-height: 96px; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--blue); background: #fff; box-shadow: 0 0 0 4px rgba(53, 99, 255, .12); }
+    .form-note { font-size: 13px; color: var(--muted); margin-top: 12px; text-align: center; }
+
+    /* ---------- Footer ---------- */
+    .footer { background: var(--navy-900); color: rgba(255, 255, 255, .7); padding: 120px 0 0; margin-top: -1px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 40px; padding-bottom: 50px; }
+    .footer h4 { color: #fff; font-size: 15px; font-weight: 800; margin-bottom: 18px; }
+    .footer ul { display: grid; gap: 11px; font-size: 14.5px; }
+    .footer a:hover { color: #fff; }
+    .footer-about p { margin-top: 18px; font-size: 14.5px; max-width: 320px; }
+    .footer-bottom { border-top: 1px solid rgba(255, 255, 255, .1); padding: 24px 0; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13.5px; }
+
+    /* Floating WhatsApp */
+    .wa-float {
+      position: fixed; right: 22px; bottom: 22px; z-index: 60; width: 58px; height: 58px; border-radius: 50%;
+      background: #1fae5b; color: #fff; display: grid; place-items: center; box-shadow: 0 14px 30px -8px rgba(31, 174, 91, .7);
+      transition: transform .2s ease;
+    }
+    .wa-float:hover { transform: scale(1.07); }
+    .wa-float svg { width: 30px; height: 30px; }
+
+    /* Reveal animation */
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1100px) {
+      .plans { grid-template-columns: repeat(2, 1fr); row-gap: 34px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 980px) {
+      .nav-links, .nav-cta .btn-call { display: none; }
+      .menu-btn { display: grid; }
+      .nav-links.open {
+        display: flex; flex-direction: column; align-items: stretch; gap: 0;
+        position: absolute; top: 76px; left: 0; right: 0; background: var(--navy-900);
+        padding: 10px 20px 24px; box-shadow: 0 20px 30px rgba(0, 0, 0, .3); border-top: 1px solid rgba(255, 255, 255, .08);
+      }
+      .nav-links.open a { padding: 14px 4px; border-bottom: 1px solid rgba(255, 255, 255, .08); font-size: 16px; }
+      .header.menu-open { background: var(--navy-900); }
+      .hero { padding: 120px 0 100px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 70px; }
+      .hero-visual { max-width: 520px; width: 100%; margin-inline: auto; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: 1fr; gap: 10px; }
+      .contact-card { grid-template-columns: 1fr; }
+      .strip-inner { grid-template-columns: repeat(2, 1fr); }
+      .strip-item:nth-child(3) { border-left: 0; }
+      .strip-item:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .scroll-hint { display: block; }
+    }
+    @media (max-width: 640px) {
+      .section { padding: 72px 0; }
+      .container { width: min(var(--container), 100% - 32px); }
+      .nav-cta .btn { display: none; }
+      .hero-lead { font-size: 16.5px; }
+      .hero-actions .btn { flex: 1; }
+      .chip-1 { right: -6px; top: -58px; }
+      .chip-2 { left: -6px; bottom: -32px; }
+      .dash { padding: 18px; transform: none; }
+      .chart { height: 120px; }
+      .services-grid, .steps, .why-list, .plans, .form-grid, .footer-grid { grid-template-columns: 1fr; }
+      .strip-inner { grid-template-columns: 1fr 1fr; }
+      .strip-item { padding: 18px 16px; flex-direction: column; align-items: flex-start; gap: 10px; }
+      .strip-item strong { font-size: 16px; }
+      .plan-tag { min-height: 0; }
+      .contact-info, .contact-form { padding: 32px 22px; }
+      .phone-card a.num { font-size: 18px; }
+      .compare { min-width: 600px; }
+      .compare th, .compare td { padding: 11px 8px; font-size: 13.5px; }
+      .compare th:first-child, .compare td:first-child { width: 150px; min-width: 150px; padding-left: 14px; box-shadow: 4px 0 10px -6px rgba(13, 22, 56, .18); }
+      .col-head strong { font-size: 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SVG icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+      <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+      <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 004.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm0 18.15h-.01a8.23 8.23 0 01-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 01-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 012.41 5.83c0 4.54-3.7 8.24-8.24 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.24-.64.8-.78.97-.14.17-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></symbol>
+      <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9h16M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="2" fill="currentColor"/><path d="M4 18l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+      <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 001 1h3l7 4V5L7 9H4a1 1 0 00-1 1zM18 8a5 5 0 010 8M8 15l1.5 5h2.5l-1-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a4.8 4.8 0 019-3 4.8 4.8 0 019 3c-2 4.6-9 9-9 9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+      <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M14 4c3-1 6-1 6-1s0 3-1 6l-6 6-5-5 6-6zM8 10l-4 1 3-4h4M14 16l-1 4 4-3v-4M6 18c-1 1-1.5 2.5-1.5 2.5S6 20 7 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+      <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5L3 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+      <symbol id="i-seed" viewBox="0 0 24 24"><path d="M12 21v-8M12 13c0-4 3-7 8-7 0 4-3 7-8 7zM12 15c0-3-2.5-5.5-7-5.5 0 3 2.5 5.5 7 5.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="8.5" r="1.5" fill="currentColor"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header" id="header">
+    <div class="container nav">
+      <a href="#top" class="logo" aria-label="Growvia Digital home">
+        <span class="logo-mark"><svg viewBox="0 0 24 24"><path d="M4 16l5-5 4 4 7-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="logo-text"><strong>Growvia</strong><small>Digital</small></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#plans">Plans</a>
+        <a href="#compare">Compare</a>
+        <a href="#process">How it works</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-cta">
+        <a href="tel:+917275198910" class="btn btn-ghost btn-call"><svg><use href="#i-phone"/></svg>Call us</a>
+        <a href="#contact" class="btn btn-primary">Get started</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><svg><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-badge reveal"><span class="dot"></span> E-commerce &amp; Social Media Growth Agency</span>
+          <h1 class="reveal">Sell more on every marketplace. <span class="grad-text">Grow your brand everywhere.</span></h1>
+          <p class="hero-lead reveal">From seller account setup and catalogue listings to product creatives, ads and social media, we handle the work that gets your products seen and sold.</p>
+
+          <ul class="hero-points reveal">
+            <li><span class="tick"><svg><use href="#i-check"/></svg></span>Listings optimised to rank higher in search</li>
+            <li><span class="tick"><svg><use href="#i-check"/></svg></span>A clear, practical plan to grow your sales</li>
+            <li><span class="tick"><svg><use href="#i-check"/></svg></span>Quick support on call &amp; WhatsApp</li>
+          </ul>
+
+          <div class="hero-actions reveal">
+            <a href="#plans" class="btn btn-primary">View plans <svg><use href="#i-arrow"/></svg></a>
+            <a href="https://wa.me/917275198910?text=Hi%2C%20I%20want%20to%20know%20more%20about%20your%20services." target="_blank" rel="noopener" class="btn btn-ghost"><svg><use href="#i-wa"/></svg>WhatsApp us</a>
+          </div>
+
+          <div class="platforms reveal">
+            <p>Marketplaces &amp; platforms we manage</p>
+            <ul class="platform-list">
+              <li>Amazon</li><li>Flipkart</li><li>Shopsy</li><li>Meesho</li><li>Myntra</li><li>JioMart</li><li>Instagram</li><li>Facebook</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="dash">
+            <div class="dash-top">
+              <div>
+                <h4>Store Growth Overview</h4>
+                <small>All marketplaces</small>
+              </div>
+              <span class="pill">This cycle</span>
+            </div>
+            <div class="chart">
+              <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
+              <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </div>
+            <div class="dash-rows">
+              <div class="dash-row">
+                <span class="dash-ico t-blue"><svg><use href="#i-list"/></svg></span>
+                <div class="grow"><strong>Listings optimised</strong><div class="progress"><i style="width:88%"></i></div></div>
+              </div>
+              <div class="dash-row">
+                <span class="dash-ico t-teal"><svg><use href="#i-shield"/></svg></span>
+                <div class="grow"><strong>Account health</strong></div>
+                <span class="status good">Healthy</span>
+              </div>
+              <div class="dash-row">
+                <span class="dash-ico t-orange"><svg><use href="#i-store"/></svg></span>
+                <div class="grow"><strong>Brand store</strong></div>
+                <span class="status live">Live</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-chip chip-1">
+            <span class="dot"></span>
+            <div>Sponsored ads running<small>Optimised daily</small></div>
+          </div>
+          <div class="float-chip chip-2">
+            <span class="dash-ico t-violet"><svg><use href="#i-chart"/></svg></span>
+            <div>Weekly report ready<small>Sent on WhatsApp</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HIGHLIGHTS ================= -->
+    <div class="strip">
+      <div class="container">
+        <div class="strip-inner reveal">
+          <div class="strip-item"><span class="dash-ico t-blue"><svg><use href="#i-layers"/></svg></span><div><strong>4 simple plans</strong><span>Pick what fits your stage</span></div></div>
+          <div class="strip-item"><span class="dash-ico t-teal"><svg><use href="#i-store"/></svg></span><div><strong>5+ marketplaces</strong><span>Amazon, Flipkart, Meesho &amp; more</span></div></div>
+          <div class="strip-item"><span class="dash-ico t-orange"><svg><use href="#i-clock"/></svg></span><div><strong>60-day cycles</strong><span>Enough time to show results</span></div></div>
+          <div class="strip-item"><span class="dash-ico t-violet"><svg><use href="#i-chat"/></svg></span><div><strong>WhatsApp support</strong><span>Included in every plan</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SERVICES ================= -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">What we do</span>
+          <h2>Everything your online store needs to <span class="grad-text">grow</span></h2>
+          <p>One team for your marketplace accounts, product content, ads and social media, so you can focus on your products and orders.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service reveal">
+            <span class="dash-ico t-blue"><svg><use href="#i-store"/></svg></span>
+            <h3>Seller Account Setup</h3>
+            <p>Get started on the right marketplaces without the paperwork stress.</p>
+            <ul><li>New account creation &amp; onboarding</li><li>Brand store setup</li><li>Fulfilment (FBA / Flipkart) preparation</li></ul>
+          </article>
+          <article class="service reveal">
+            <span class="dash-ico t-teal"><svg><use href="#i-list"/></svg></span>
+            <h3>Catalogue &amp; Listings</h3>
+            <p>Product listings written and structured so buyers can find them easily.</p>
+            <ul><li>Bulk product listing</li><li>Keyword research &amp; listing SEO</li><li>Titles, bullets &amp; descriptions</li></ul>
+          </article>
+          <article class="service reveal">
+            <span class="dash-ico t-orange"><svg><use href="#i-image"/></svg></span>
+            <h3>Product Creatives</h3>
+            <p>Clean, marketplace-ready visuals that make shoppers stop and click.</p>
+            <ul><li>Product image editing</li><li>Infographics &amp; banners</li><li>AI product videos</li></ul>
+          </article>
+          <article class="service reveal">
+            <span class="dash-ico t-violet"><svg><use href="#i-megaphone"/></svg></span>
+            <h3>Ads &amp; Visibility</h3>
+            <p>Sponsored campaigns and organic visibility work that bring more buyers to your listings.</p>
+            <ul><li>Sponsored ads management</li><li>Competitor &amp; pricing analysis</li><li>Sale-event planning</li></ul>
+          </article>
+          <article class="service reveal">
+            <span class="dash-ico t-pink"><svg><use href="#i-heart"/></svg></span>
+            <h3>Social Media Marketing</h3>
+            <p>Build a brand people follow on Instagram and Facebook, not just a product they scroll past.</p>
+            <ul><li>Post design &amp; captions</li><li>Content calendar</li><li>Organic promotions</li></ul>
+          </article>
+          <article class="service reveal">
+            <span class="dash-ico t-gold"><svg><use href="#i-shield"/></svg></span>
+            <h3>Account Health &amp; Reports</h3>
+            <p>We keep your seller accounts in good standing and show you exactly where you're growing.</p>
+            <ul><li>Account health monitoring</li><li>Wrong-return &amp; claim filing</li><li>Sales &amp; performance reports</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRICING ================= -->
+    <section class="section pricing" id="plans">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Plans &amp; pricing</span>
+          <h2>Simple plans for every stage of your business</h2>
+          <p>Start small and upgrade as you grow. Every plan runs for a full 60-day growth cycle.</p>
+        </div>
+
+        <div class="plans">
+          <!-- BASIC -->
+          <article class="plan basic reveal">
+            <div class="plan-name"><span class="dash-ico" style="background:#eef1f6;color:#64748b"><svg><use href="#i-seed"/></svg></span><h3>Basic</h3></div>
+            <p class="plan-tag">For new sellers getting started on one marketplace.</p>
+            <div class="price"><strong>₹10,999</strong><span>/ 60 days</span></div>
+            <ul>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>1 marketplace</b> of your choice</span></li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span>Seller account setup &amp; onboarding</li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>40</b> product listings with SEO</span></li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>20</b> image edits + <b>5</b> infographics</span></li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>4</b> promotional banners</span></li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span>Account health monitoring</li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span>Monthly sales report</li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span>WhatsApp support</li>
+            </ul>
+            <a class="btn btn-outline plan-btn" data-plan="Basic" data-price="₹10,999" href="#contact">Choose Basic</a>
+          </article>
+
+          <!-- GROW -->
+          <article class="plan grow reveal">
+            <div class="plan-name"><span class="dash-ico t-teal"><svg><use href="#i-trend"/></svg></span><h3>Grow</h3></div>
+            <p class="plan-tag">For sellers ready to expand to a second marketplace.</p>
+            <div class="price"><strong>₹15,999</strong><span>/ 60 days</span></div>
+            <ul>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>2 marketplaces</b></span></li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>70</b> product listings with SEO</span></li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>35</b> image edits + <b>10</b> infographics</span></li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span>Brand store on 1 platform</li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span>Sponsored ads management</li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span>Wrong-return &amp; claim filing</li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>8</b> social media posts</span></li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span>Fortnightly reports + call support</li>
+            </ul>
+            <a class="btn btn-outline plan-btn" data-plan="Grow" data-price="₹15,999" href="#contact">Choose Grow</a>
+          </article>
+
+          <!-- PLUS -->
+          <article class="plan plus reveal">
+            <span class="ribbon">★ MOST POPULAR</span>
+            <div class="plan-name"><span class="dash-ico t-violet"><svg><use href="#i-rocket"/></svg></span><h3>Plus</h3></div>
+            <p class="plan-tag">For growing brands selling across major marketplaces.</p>
+            <div class="price"><strong>₹21,999</strong><span>/ 60 days</span></div>
+            <ul>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>3 marketplaces</b></span></li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>110</b> product listings with SEO</span></li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>55</b> image edits + <b>15</b> infographics</span></li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>6</b> AI product videos</span></li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span>Brand store on all platforms</li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span>FBA / Flipkart fulfilment prep</li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>12</b> social posts + organic promotions</span></li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span>Weekly reports + monthly strategy call</li>
+            </ul>
+            <a class="btn plan-btn" data-plan="Plus" data-price="₹21,999" href="#contact">Choose Plus</a>
+          </article>
+
+          <!-- ADVANCED -->
+          <article class="plan advanced reveal">
+            <div class="plan-name"><span class="dash-ico t-gold"><svg><use href="#i-crown"/></svg></span><h3>Advanced</h3></div>
+            <p class="plan-tag">For established brands that want full-scale growth.</p>
+            <div class="price"><strong>₹28,999</strong><span>/ 60 days</span></div>
+            <ul>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>Up to 5 marketplaces</b></span></li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>160</b> product listings with SEO</span></li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>80</b> image edits + <b>25</b> infographics</span></li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>12</b> AI product videos</span></li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span>A+ / enhanced brand content</li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>20</b> social posts + organic promotions</span></li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span>Weekly reports + strategy call every 2 weeks</li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span>Priority call &amp; WhatsApp support</li>
+            </ul>
+            <a class="btn btn-outline plan-btn" data-plan="Advanced" data-price="₹28,999" href="#contact">Choose Advanced</a>
+          </article>
+        </div>
+
+        <p class="plans-note reveal">Ad spend is paid directly to the marketplace and is not included in plan prices. Not sure which plan fits? <a href="#contact">Talk to us</a>.</p>
+      </div>
+    </section>
+
+    <!-- ================= COMPARE ================= -->
+    <section class="section" id="compare">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Compare plans</span>
+          <h2>See exactly what's included</h2>
+          <p>A side-by-side look at every feature, so you know what you get before you start.</p>
+        </div>
+
+        <div class="compare-wrap reveal">
+          <div class="table-scroll">
+            <table class="compare">
+              <thead>
+                <tr>
+                  <th scope="col">Features</th>
+                  <th scope="col"><div class="col-head"><span class="badge" style="background:#64748b"></span><strong>Basic</strong><span>₹10,999</span></div></th>
+                  <th scope="col"><div class="col-head"><span class="badge" style="background:var(--teal)"></span><strong>Grow</strong><span>₹15,999</span></div></th>
+                  <th scope="col"><div class="col-head"><span class="badge" style="background:var(--violet)"></span><strong>Plus</strong><span>₹21,999</span></div></th>
+                  <th scope="col"><div class="col-head"><span class="badge" style="background:var(--gold)"></span><strong>Advanced</strong><span>₹28,999</span></div></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="group"><td colspan="5">Marketplace setup</td></tr>
+                <tr><td>Marketplaces covered</td><td>Any 1</td><td>2</td><td>3</td><td>Up to 5</td></tr>
+                <tr><td>Seller account creation &amp; onboarding</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td></tr>
+                <tr><td>Product listings (SKUs)</td><td>40</td><td>70</td><td>110</td><td>160</td></tr>
+                <tr><td>Listing SEO &amp; keyword optimisation</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td></tr>
+                <tr><td>Brand store setup</td><td>N</td><td>1 platform</td><td>All platforms</td><td>All platforms</td></tr>
+                <tr><td>A+ / enhanced brand content</td><td>N</td><td>N</td><td>N</td><td>Y</td></tr>
+
+                <tr class="group"><td colspan="5">Creatives</td></tr>
+                <tr><td>Product image editing</td><td>20</td><td>35</td><td>55</td><td>80</td></tr>
+                <tr><td>Infographic images</td><td>5</td><td>10</td><td>15</td><td>25</td></tr>
+                <tr><td>Promotional banners</td><td>4</td><td>6</td><td>10</td><td>14</td></tr>
+                <tr><td>AI product videos</td><td>N</td><td>N</td><td>6</td><td>12</td></tr>
+
+                <tr class="group"><td colspan="5">Growth &amp; visibility</td></tr>
+                <tr><td>Organic visibility optimisation</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td></tr>
+                <tr><td>Sponsored ads management</td><td>N</td><td>Y</td><td>Y</td><td>Y</td></tr>
+                <tr><td>Competitor &amp; pricing analysis</td><td>N</td><td>Y</td><td>Y</td><td>Y</td></tr>
+                <tr><td>Account health monitoring</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td></tr>
+                <tr><td>Wrong-return &amp; claim filing</td><td>N</td><td>Y</td><td>Y</td><td>Y</td></tr>
+                <tr><td>FBA / Flipkart fulfilment preparation</td><td>N</td><td>N</td><td>Y</td><td>Y</td></tr>
+
+                <tr class="group"><td colspan="5">Social media marketing</td></tr>
+                <tr><td>Social media posts (Instagram &amp; Facebook)</td><td>N</td><td>8</td><td>12</td><td>20</td></tr>
+                <tr><td>Organic promotions</td><td>N</td><td>N</td><td>Y</td><td>Y</td></tr>
+
+                <tr class="group"><td colspan="5">Reports &amp; support</td></tr>
+                <tr><td>Sales &amp; performance reports</td><td>Monthly</td><td>Fortnightly</td><td>Weekly</td><td>Weekly</td></tr>
+                <tr><td>Strategy call</td><td>N</td><td>N</td><td>Monthly</td><td>Every 2 weeks</td></tr>
+                <tr><td>Seller training session</td><td>N</td><td>N</td><td>Y</td><td>Y</td></tr>
+                <tr><td>WhatsApp support</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td></tr>
+                <tr><td>Call support</td><td>N</td><td>Y</td><td>Y</td><td>Y</td></tr>
+                <tr><td>Priority support</td><td>N</td><td>N</td><td>N</td><td>Y</td></tr>
+                <tr><td>Plan duration</td><td>60 days</td><td>60 days</td><td>60 days</td><td>60 days</td></tr>
+                <tr class="price-row"><td>Price</td><td><strong>₹10,999</strong></td><td><strong>₹15,999</strong></td><td><strong>₹21,999</strong></td><td><strong>₹28,999</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="scroll-hint">← Swipe to see all plans →</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROCESS ================= -->
+    <section class="section" id="process" style="padding-top:0">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">How it works</span>
+          <h2>From first call to growing sales in 4 steps</h2>
+          <p>A simple, transparent process, so you always know what's happening with your store.</p>
+        </div>
+        <div class="steps">
+          <div class="step reveal"><h3>Talk to us</h3><p>Call or WhatsApp us. We'll understand your products, current sales and goals.</p></div>
+          <div class="step reveal"><h3>Pick your plan</h3><p>We suggest the plan that fits your stage and share a simple checklist to get started.</p></div>
+          <div class="step reveal"><h3>We set up &amp; launch</h3><p>Accounts, listings, creatives and campaigns go live on your chosen marketplaces.</p></div>
+          <div class="step reveal"><h3>Track &amp; grow</h3><p>Regular reports and improvements keep your visibility and sales moving up.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WHY US ================= -->
+    <section class="section why">
+      <div class="container why-grid">
+        <div class="section-head reveal">
+          <span class="eyebrow">Why choose us</span>
+          <h2>A growth partner that works like part of your team</h2>
+          <p>We keep things simple: clear plans, honest updates and work you can actually see in your seller dashboard.</p>
+          <div style="margin-top:28px; display:flex; gap:12px; flex-wrap:wrap">
+            <a href="#plans" class="btn btn-blue">See plans</a>
+            <a href="#contact" class="btn btn-outline">Contact us</a>
+          </div>
+        </div>
+        <div class="why-list">
+          <div class="why-card reveal"><span class="dash-ico t-blue"><svg><use href="#i-tag"/></svg></span><h3>Transparent pricing</h3><p>Fixed plan prices with every deliverable listed up front.</p></div>
+          <div class="why-card reveal"><span class="dash-ico t-teal"><svg><use href="#i-layers"/></svg></span><h3>Marketplace + social</h3><p>Your marketplace stores and social media handled by one team.</p></div>
+          <div class="why-card reveal"><span class="dash-ico t-orange"><svg><use href="#i-chart"/></svg></span><h3>Clear reporting</h3><p>Easy-to-read reports that show what we did and what changed.</p></div>
+          <div class="why-card reveal"><span class="dash-ico t-violet"><svg><use href="#i-chat"/></svg></span><h3>Fast responses</h3><p>Reach us directly on call or WhatsApp. No ticket queues.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2>Frequently asked questions</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item reveal" open>
+            <summary>Which marketplaces do you work with?<span class="plus"><svg><use href="#i-plus"/></svg></span></summary>
+            <p>We work with Amazon, Flipkart (including Shopsy), Meesho, Myntra, JioMart and other major Indian marketplaces. You choose the marketplaces; the number depends on your plan.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Is the advertising budget included in the plan price?<span class="plus"><svg><use href="#i-plus"/></svg></span></summary>
+            <p>No. The plan price covers our work: setting up, running and optimising your campaigns. Ad spend is paid directly to the marketplace from your seller account, and you decide the budget.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>How long does each plan run?<span class="plus"><svg><use href="#i-plus"/></svg></span></summary>
+            <p>Every plan runs for 60 days. That's enough time to set things up properly, run campaigns and see results. At the end of the cycle you can renew or move to a different plan.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>What do I need to get started?<span class="plus"><svg><use href="#i-plus"/></svg></span></summary>
+            <p>Your basic business details for account setup (if you're new), plus product information and photos. Once you choose a plan, we'll send you a simple checklist on WhatsApp.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Can I upgrade my plan later?<span class="plus"><svg><use href="#i-plus"/></svg></span></summary>
+            <p>Yes. As your business grows you can move up to a bigger plan. Just message us and we'll take care of it.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Do you also manage social media?<span class="plus"><svg><use href="#i-plus"/></svg></span></summary>
+            <p>Yes. The Grow, Plus and Advanced plans include Instagram &amp; Facebook posts designed for your brand, and Plus and Advanced add organic promotions.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-info">
+            <span class="eyebrow">Get in touch</span>
+            <h2>Let's grow your business together</h2>
+            <p>Call or WhatsApp us to discuss your store and find the right plan.</p>
+
+            <div class="phones">
+              <div class="phone-card">
+                <span class="dash-ico"><svg><use href="#i-phone"/></svg></span>
+                <div class="grow"><small>CALL / WHATSAPP</small><a class="num" href="tel:+917275198910">+91 72751 98910</a></div>
+                <div class="phone-actions">
+                  <a class="icon-btn call" href="tel:+917275198910" aria-label="Call +91 72751 98910"><svg><use href="#i-phone"/></svg></a>
+                  <a class="icon-btn wa" href="https://wa.me/917275198910" target="_blank" rel="noopener" aria-label="WhatsApp +91 72751 98910"><svg><use href="#i-wa"/></svg></a>
+                </div>
+              </div>
+              <div class="phone-card">
+                <span class="dash-ico"><svg><use href="#i-phone"/></svg></span>
+                <div class="grow"><small>CALL / WHATSAPP</small><a class="num" href="tel:+917398445880">+91 73984 45880</a></div>
+                <div class="phone-actions">
+                  <a class="icon-btn call" href="tel:+917398445880" aria-label="Call +91 73984 45880"><svg><use href="#i-phone"/></svg></a>
+                  <a class="icon-btn wa" href="https://wa.me/917398445880" target="_blank" rel="noopener" aria-label="WhatsApp +91 73984 45880"><svg><use href="#i-wa"/></svg></a>
+                </div>
+              </div>
+            </div>
+            <div class="hours"><span class="dot"></span>We usually reply on WhatsApp within a few hours.</div>
+          </div>
+
+          <form class="contact-form" id="enquiryForm" novalidate>
+            <h3>Send us an enquiry</h3>
+            <p>Fill in your details and we'll continue the conversation on WhatsApp.</p>
+            <div class="form-grid">
+              <div class="field"><label for="fName">Your name</label><input id="fName" name="name" type="text" placeholder="Full name" required autocomplete="name" /></div>
+              <div class="field"><label for="fPhone">Phone number</label><input id="fPhone" name="phone" type="tel" placeholder="10-digit mobile" required autocomplete="tel" inputmode="tel" /></div>
+              <div class="field"><label for="fBrand">Brand / business name</label><input id="fBrand" name="brand" type="text" placeholder="e.g. your store name" /></div>
+              <div class="field">
+                <label for="fPlan">Interested plan</label>
+                <select id="fPlan" name="plan">
+                  <option value="Not sure yet">Not sure yet</option>
+                  <option value="Basic (₹10,999)">Basic (₹10,999)</option>
+                  <option value="Grow (₹15,999)">Grow (₹15,999)</option>
+                  <option value="Plus (₹21,999)">Plus (₹21,999)</option>
+                  <option value="Advanced (₹28,999)">Advanced (₹28,999)</option>
+                </select>
+              </div>
+              <div class="field full"><label for="fMsg">Tell us about your business</label><textarea id="fMsg" name="message" placeholder="What do you sell? Which marketplaces are you on (or want to start on)?"></textarea></div>
+            </div>
+            <button type="submit" class="btn btn-wa btn-block" style="margin-top:20px"><svg><use href="#i-wa"/></svg>Send on WhatsApp</button>
+            <p class="form-note">Opens WhatsApp with your details filled in. Nothing is stored on this website.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="#top" class="logo">
+            <span class="logo-mark"><svg viewBox="0 0 24 24"><path d="M4 16l5-5 4 4 7-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="logo-text"><strong>Growvia</strong><small>Digital</small></span>
+          </a>
+          <p>E-commerce &amp; social media growth agency helping sellers grow on Amazon, Flipkart, Meesho, Myntra and beyond.</p>
+        </div>
+        <div>
+          <h4>Quick links</h4>
+          <ul><li><a href="#services">Services</a></li><li><a href="#plans">Plans</a></li><li><a href="#compare">Compare plans</a></li><li><a href="#faq">FAQ</a></li></ul>
+        </div>
+        <div>
+          <h4>Plans</h4>
+          <ul><li><a href="#plans">Basic · ₹10,999</a></li><li><a href="#plans">Grow · ₹15,999</a></li><li><a href="#plans">Plus · ₹21,999</a></li><li><a href="#plans">Advanced · ₹28,999</a></li></ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+917275198910">+91 72751 98910</a></li>
+            <li><a href="tel:+917398445880">+91 73984 45880</a></li>
+            <li><a href="https://wa.me/917275198910" target="_blank" rel="noopener">Chat on WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Growvia Digital. All rights reserved.</span>
+        <span>Amazon, Flipkart, Meesho and other names are trademarks of their respective owners.</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/917275198910?text=Hi%2C%20I%20want%20to%20know%20more%20about%20your%20plans." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+  <script>
+    (function () {
+      var WA_NUMBER = "917275198910"; // primary WhatsApp number for enquiries
+
+      // Header background on scroll
+      var header = document.getElementById("header");
+      function onScroll() { header.classList.toggle("scrolled", window.scrollY > 20); }
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+
+      // Mobile menu
+      var menuBtn = document.getElementById("menuBtn");
+      var navLinks = document.getElementById("navLinks");
+      function closeMenu() {
+        navLinks.classList.remove("open");
+        header.classList.remove("menu-open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      }
+      menuBtn.addEventListener("click", function () {
+        var open = navLinks.classList.toggle("open");
+        header.classList.toggle("menu-open", open);
+        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      navLinks.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", closeMenu); });
+
+      // Plan buttons → open WhatsApp with the plan pre-filled
+      document.querySelectorAll(".plan-btn").forEach(function (btn) {
+        var text = "Hi, I'm interested in the " + btn.dataset.plan + " plan (" + btn.dataset.price + "). Please share more details.";
+        btn.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text);
+        btn.target = "_blank";
+        btn.rel = "noopener";
+      });
+
+      // Enquiry form → WhatsApp
+      var form = document.getElementById("enquiryForm");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = form.name.value.trim();
+        var phone = form.phone.value.trim();
+        if (!name) { form.name.focus(); form.name.style.borderColor = "#e5484d"; return; }
+        if (!/^[+\d\s-]{10,15}$/.test(phone)) { form.phone.focus(); form.phone.style.borderColor = "#e5484d"; return; }
+        var lines = [
+          "Hi, I'd like to enquire about your services.",
+          "",
+          "Name: " + name,
+          "Phone: " + phone
+        ];
+        if (form.brand.value.trim()) lines.push("Brand: " + form.brand.value.trim());
+        lines.push("Plan: " + form.plan.value);
+        if (form.message.value.trim()) lines.push("", form.message.value.trim());
+        window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+      });
+      ["name", "phone"].forEach(function (f) {
+        form[f].addEventListener("input", function () { form[f].style.borderColor = ""; });
+      });
+
+      // Compare table ✓ / ✗ icons
+      document.querySelectorAll(".compare tbody td:not(:first-child)").forEach(function (td) {
+        var v = td.textContent.trim();
+        if (v === "Y") td.innerHTML = '<span class="yes" aria-label="Included"><svg><use href="#i-check"/></svg></span>';
+        else if (v === "N") td.innerHTML = '<span class="no" aria-label="Not included"><svg><use href="#i-x"/></svg></span>';
+      });
+
+      // Reveal on scroll
+      var items = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+        items.forEach(function (el) { io.observe(el); });
+      } else {
+        items.forEach(function (el) { el.classList.add("in"); });
+      }
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
