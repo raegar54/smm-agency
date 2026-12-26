@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Growvia Digital — E-commerce & Social Media Growth Agency</title>
-  <meta name="claude:search" content="A one-page website for an e-commerce and social media growth agency, in black and maroon. The page is a 3D world: visitors ride a growth line like a roller coaster from day 1 to day 30 as they scroll, past services shown as billboards, with optional 8D sound. Visitors read about marketplace services, compare four 30-day plans, and contact the team by call, WhatsApp or email. Like an agency landing page or pricing page." />
+  <meta name="claude:search" content="A one-page website for an e-commerce and social media growth agency, in black and maroon. The page is a 3D world: visitors ride a growth line like a roller coaster from day 1 to day 30 as they scroll, past services shown as billboards, with optional 8D sound. Visitors read about marketplace services, compare four 30-day plans, answer three questions to find the right one, switch the page to Hindi, and contact the team by call, WhatsApp or email. Like an agency landing page or pricing page." />
   <meta name="description" content="Growvia Digital helps sellers grow on Amazon, Flipkart, Meesho, Myntra and social media — account setup, listings, creatives, ads and reports. Plans from ₹10,999." />
   <meta name="theme-color" content="#070707" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23800020'/%3E%3Cstop offset='1' stop-color='%23c2243f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M16 42l12-12 8 8 12-14' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
@@ -400,6 +400,73 @@
     .riding .ride-skip { display: block; position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 2; padding: 10px 16px; font-size: 14px; font-weight: 600; color: #fff; border-radius: var(--radius); border: 1px solid var(--line-2); background: rgba(14, 7, 9, .88); white-space: nowrap; }
     .ride-skip:hover { color: var(--gold-light); }
 
+    /* Language switch */
+    .lang-btn { height: 46px; padding: 0 10px; border: 0; border-radius: var(--radius); background: transparent; color: #fff; font: inherit; font-size: 15px; font-weight: 600; white-space: nowrap; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(236, 192, 115, .6); text-underline-offset: 6px; }
+    .lang-btn:hover { color: var(--gold-light); }
+    @media (max-width: 1240px) { .btn-call { display: none; } }
+    @media (max-width: 640px) { .sound-btn { width: 46px; padding: 0; justify-content: center; } .sound-btn span { display: none; } .nav-cta { gap: 8px; } .lang-btn { padding: 0 6px; } }
+    @media (max-width: 345px) { .nav-cta .sound-btn { display: none; } }
+
+    /* Hindi: its own letters, no letter-spacing (it would break the top line), taller lines */
+    html:lang(hi) { --display: "Gloock", "Rozha One", serif; }
+    html:lang(hi) body { font-family: "Plus Jakarta Sans", "Mukta", sans-serif; }
+    html:lang(hi) * { letter-spacing: 0 !important; }
+    html:lang(hi) :is(.hero h1, .section-head h2, .climb h2, .contact-info h2, .finder h2) { line-height: 1.24; word-spacing: 0; }
+    html:lang(hi) .hero h1 { font-size: clamp(37px, min(5vw, 9vh), 72px); }
+    html:lang(hi) .section-head h2 { font-size: clamp(33px, 4.4vw, 56px); }
+    html:lang(hi) :is(.ledger-row h3, .plan-name h3, .contact-form h3) { line-height: 1.3; }
+
+    /* Plan finder */
+    .btn-gold { background: var(--gold-light); color: #1a0d05; }
+    .finder-cta { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 18px; margin-top: 28px; font-size: 15px; font-weight: 600; color: rgba(255, 255, 255, .8); }
+    .plan { scroll-margin-top: 104px; }
+    .plan.picked { outline: 2px solid var(--gold-light); outline-offset: 5px; }
+    html:has(.finder[open]) { overflow: hidden; scrollbar-gutter: stable; }
+    .finder { width: min(600px, 100% - 28px); max-height: min(780px, 100dvh - 28px); margin: auto; padding: 34px 36px 30px; border: 1px solid rgba(236, 192, 115, .4); border-radius: 12px; background: #100709; color: var(--text); overflow: auto; overscroll-behavior: contain; box-shadow: 0 60px 140px -30px #000; }
+    .finder::backdrop { background: rgba(5, 3, 4, .78); }
+    .finder[open] { animation: f-in .6s cubic-bezier(.16, .84, .24, 1); }
+    @keyframes f-in { from { opacity: 0; transform: perspective(1200px) translateY(60px) rotateX(-16deg); } }
+    .f-close { position: absolute; right: 14px; top: 14px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: var(--radius); background: transparent; color: #fff; cursor: pointer; z-index: 1; }
+    .f-close:hover { background: rgba(255, 255, 255, .08); }
+    .f-close svg { width: 20px; height: 20px; }
+    .f-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; align-items: end; height: 128px; margin-right: 44px; padding-bottom: 26px; border-bottom: 0; }
+    .f-bars i { position: relative; display: block; font-style: normal; border-radius: 4px 4px 0 0; background: #24121a; border-top: 2px solid #46232e; transition: background .5s ease, border-color .5s ease, box-shadow .5s ease; }
+    .f-bars i:nth-child(1) { height: 34%; } .f-bars i:nth-child(2) { height: 56%; } .f-bars i:nth-child(3) { height: 78%; } .f-bars i:nth-child(4) { height: 100%; }
+    .f-bars i.on { background: #5c0f22; border-color: var(--maroon-400); }
+    .f-bars i.now { background: linear-gradient(#c2243f, #5c0f22); border-color: var(--gold-light); box-shadow: 0 -10px 30px -8px rgba(236, 192, 115, .6); }
+    .f-bars span { position: absolute; left: 0; top: calc(100% + 6px); font-size: 13px; font-weight: 600; color: #b9adb0; }
+    .f-bars .now span { color: var(--gold-light); }
+    .f-body { margin-top: 22px; }
+    .f-body.turn { animation: f-turn .5s cubic-bezier(.16, .84, .24, 1); }
+    @keyframes f-turn { from { opacity: 0; transform: perspective(1200px) translateX(46px) rotateY(-22deg); } }
+    .f-count { font-size: 14.5px; font-weight: 600; color: var(--gold-light); }
+    .finder h2 { font-family: var(--display); font-weight: 400; font-size: clamp(27px, 5vw, 36px); line-height: 1.12; word-spacing: .08em; margin: 6px 0 20px; text-wrap: balance; outline: none; }
+    .f-hint { margin: -10px 0 18px; color: #cfc4c7; font-size: 15px; }
+    .f-list { display: grid; gap: 10px; }
+    .f-list.row { grid-template-columns: repeat(4, 1fr); }
+    .f-list.two { grid-template-columns: 1fr 1fr; }
+    .f-choice { min-height: 54px; padding: 12px 16px; border: 1px solid var(--line-2); border-radius: var(--radius); background: #1a0d11; color: #fff; font: inherit; font-size: 16px; font-weight: 600; text-align: center; cursor: pointer; transition: border-color .2s, background .2s; }
+    .f-choice:hover { border-color: var(--gold-light); }
+    .f-choice[aria-pressed="true"] { border-color: var(--gold-light); background: #3d0a17; }
+    .f-choice.tickable { display: flex; align-items: center; gap: 14px; text-align: left; font-size: 15.5px; }
+    .f-choice.tickable svg { width: 22px; height: 22px; padding: 4px; flex: none; border-radius: 4px; border: 1px solid rgba(255, 255, 255, .4); color: transparent; }
+    .f-choice.tickable[aria-pressed="true"] svg { background: var(--gold-light); border-color: var(--gold-light); color: #1a0d05; }
+    .f-foot { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .f-foot:empty { display: none; }
+    .f-foot .btn { flex: 1 1 200px; }
+    .f-note { flex: 1 0 100%; font-size: 15px; color: #efe3e6; margin-bottom: 6px; }
+    .finder .f-plan { font-size: clamp(40px, 8vw, 58px); margin-bottom: 16px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 18px; }
+    .f-plan span { font-size: .62em; color: var(--gold-light); }
+    .f-plan small { font-family: "Plus Jakarta Sans", "Mukta", sans-serif; font-size: 15px; font-weight: 600; color: #cfc4c7; word-spacing: 0; }
+    .f-facts { border-top: 1px solid var(--line-2); margin: 0; }
+    .f-facts div { display: flex; justify-content: space-between; gap: 20px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+    .f-facts dt { color: #d9cfd2; } .f-facts dd { margin: 0; font-weight: 700; text-align: right; }
+    .f-facts dd svg { width: 18px; height: 18px; color: var(--gold-light); }
+    .f-back { margin-top: 16px; padding: 10px 0; border: 0; background: none; color: #d9cfd2; font: inherit; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+    .f-back:hover { color: var(--gold-light); }
+    @media (max-width: 640px) { .finder { padding: 26px 20px 20px; } .f-bars { height: 104px; } .f-list.row { grid-template-columns: 1fr 1fr; } }
+    @media (prefers-reduced-motion: reduce) { .finder[open], .f-body.turn { animation: none; } }
+
     /* 8D sound switch */
     .sound-btn { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 14px; border-radius: var(--radius); border: 1px solid var(--line-2); background: transparent; color: #fff; font: inherit; font-size: 14.5px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: border-color .2s, color .2s, background .2s; }
     .sound-btn[hidden] { display: none; }
@@ -570,6 +637,7 @@
       </nav>
 
       <div class="nav-cta">
+        <button class="lang-btn" id="langBtn" type="button" lang="hi">हिन्दी</button>
         <button class="sound-btn" id="soundBtn" aria-label="8D sound" title="8D sound, best with headphones" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#i-phones"/></svg><span>8D sound</span></button>
         <a href="tel:+917275198910" class="btn btn-ghost btn-call"><svg><use href="#i-phone"/></svg>Call us</a>
         <a href="#contact" class="btn btn-primary">Get started</a>
@@ -640,6 +708,7 @@
         <div class="section-head reveal">
           <h2>Simple plans for every stage of your business</h2>
           <p>Start small and upgrade as you grow. Every plan runs for 30 days.</p>
+          <div class="finder-cta"><button class="btn btn-gold" type="button" data-finder>Find my plan <svg aria-hidden="true"><use href="#i-arrow"/></svg></button><span>3 quick questions</span></div>
         </div>
 
         <div class="plans" id="planGrid">
@@ -743,29 +812,29 @@
               </thead>
               <tbody>
                 <tr class="group"><td colspan="5">Marketplace setup</td></tr>
-                <tr><td>Marketplaces covered</td><td>Any 1</td><td>2</td><td>3</td><td>Up to 5</td></tr>
+                <tr data-k="markets"><td>Marketplaces covered</td><td>Any 1</td><td>2</td><td>3</td><td>Up to 5</td></tr>
                 <tr><td>Seller account creation &amp; onboarding</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td></tr>
-                <tr><td>Product listings (SKUs)</td><td>40</td><td>70</td><td>110</td><td>160</td></tr>
+                <tr data-k="products"><td>Product listings (SKUs)</td><td>40</td><td>70</td><td>110</td><td>160</td></tr>
                 <tr><td>Listing SEO &amp; keyword optimisation</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td></tr>
                 <tr><td>Brand store setup</td><td>N</td><td>1 platform</td><td>All platforms</td><td>All platforms</td></tr>
-                <tr><td>A+ / enhanced brand content</td><td>N</td><td>N</td><td>N</td><td>Y</td></tr>
+                <tr data-k="aplus"><td>A+ / enhanced brand content</td><td>N</td><td>N</td><td>N</td><td>Y</td></tr>
 
                 <tr class="group"><td colspan="5">Creatives</td></tr>
                 <tr><td>Product image editing</td><td>20</td><td>35</td><td>55</td><td>80</td></tr>
                 <tr><td>Infographic images</td><td>5</td><td>10</td><td>15</td><td>25</td></tr>
                 <tr><td>Promotional banners</td><td>4</td><td>6</td><td>10</td><td>14</td></tr>
-                <tr><td>AI product videos</td><td>N</td><td>N</td><td>6</td><td>12</td></tr>
+                <tr data-k="videos"><td>AI product videos</td><td>N</td><td>N</td><td>6</td><td>12</td></tr>
 
                 <tr class="group"><td colspan="5">Growth &amp; visibility</td></tr>
                 <tr><td>Organic visibility optimisation</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td></tr>
-                <tr><td>Sponsored ads management</td><td>N</td><td>Y</td><td>Y</td><td>Y</td></tr>
+                <tr data-k="ads"><td>Sponsored ads management</td><td>N</td><td>Y</td><td>Y</td><td>Y</td></tr>
                 <tr><td>Competitor &amp; pricing analysis</td><td>N</td><td>Y</td><td>Y</td><td>Y</td></tr>
                 <tr><td>Account health monitoring</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td></tr>
-                <tr><td>Wrong-return &amp; claim filing</td><td>N</td><td>Y</td><td>Y</td><td>Y</td></tr>
-                <tr><td>FBA / Flipkart fulfilment preparation</td><td>N</td><td>N</td><td>Y</td><td>Y</td></tr>
+                <tr data-k="returns"><td>Wrong-return &amp; claim filing</td><td>N</td><td>Y</td><td>Y</td><td>Y</td></tr>
+                <tr data-k="fulfil"><td>FBA / Flipkart fulfilment preparation</td><td>N</td><td>N</td><td>Y</td><td>Y</td></tr>
 
                 <tr class="group"><td colspan="5">Social media marketing</td></tr>
-                <tr><td>Social media posts (Instagram &amp; Facebook)</td><td>N</td><td>8</td><td>12</td><td>20</td></tr>
+                <tr data-k="social"><td>Social media posts (Instagram &amp; Facebook)</td><td>N</td><td>8</td><td>12</td><td>20</td></tr>
                 <tr><td>Organic promotions</td><td>N</td><td>N</td><td>Y</td><td>Y</td></tr>
 
                 <tr class="group"><td colspan="5">Reports &amp; support</td></tr>
@@ -959,6 +1028,13 @@
     </div>
   </footer>
 
+  <!-- ================= PLAN FINDER ================= -->
+  <dialog class="finder" id="finder" aria-labelledby="finderTitle">
+    <button class="f-close" id="finderClose" type="button" aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div class="f-bars" id="finderBars" aria-hidden="true"></div>
+    <div class="f-body" id="finderBody"></div>
+  </dialog>
+
   <!-- The growth line drawn behind every section -->
   <canvas class="climb-chart" id="climbChart" aria-hidden="true"></canvas>
 
@@ -967,6 +1043,98 @@
   <script>
     (function () {
       var WA_NUMBER = "917275198910"; // primary WhatsApp number for enquiries
+
+      // ---------- Hindi ----------
+      // English text on the left (exactly as it is written in the page), Hindi on the right.
+      // If you change an English sentence, change it here too. Anything missing simply stays in English.
+      var HI = {
+        "Services": "सेवाएँ", "Plans": "प्लान", "Compare": "तुलना", "How it works": "काम का तरीका", "FAQ": "सवाल-जवाब", "Contact": "संपर्क", "Why us": "हम क्यों",
+        "Call us": "कॉल करें", "Get started": "शुरू करें", "8D sound": "8D साउंड", "8D sound, best with headphones": "8D साउंड, हेडफ़ोन के साथ सबसे अच्छा", "Open menu": "मेन्यू खोलें", "Chat on WhatsApp": "WhatsApp पर बात करें", "Day": "दिन",
+
+        "E-commerce & social media growth agency": "ई-कॉमर्स और सोशल मीडिया ग्रोथ एजेंसी",
+        "Sell more on every marketplace.": "हर मार्केटप्लेस पर ज़्यादा बेचें।", "Grow your brand everywhere.": "अपना ब्रांड हर जगह बढ़ाएँ।",
+        "From seller account setup and catalogue listings to product creatives, ads and social media, we handle the work that gets your products seen and sold.": "सेलर अकाउंट और कैटलॉग लिस्टिंग से लेकर प्रोडक्ट फ़ोटो, विज्ञापन और सोशल मीडिया तक, आपके प्रोडक्ट को दिखाने और बेचने का पूरा काम हम संभालते हैं।",
+        "View plans": "प्लान देखें", "WhatsApp us": "WhatsApp करें",
+        "Every plan runs 30 days. So does this page.": "हर प्लान 30 दिन का है। यह पेज भी।", "Scroll to start day 1.": "पहला दिन शुरू करने के लिए स्क्रॉल करें।",
+        "Listings live": "लिस्टिंग लाइव", "Ads running": "विज्ञापन चालू", "Report sent": "रिपोर्ट भेजी",
+        "Product listings": "प्रोडक्ट लिस्टिंग", "Listing SEO": "लिस्टिंग SEO", "Product photos": "प्रोडक्ट फ़ोटो", "Sponsored ads": "स्पॉन्सर्ड विज्ञापन", "Brand stores": "ब्रांड स्टोर", "Social media": "सोशल मीडिया", "Account health": "अकाउंट हेल्थ", "Growth reports": "ग्रोथ रिपोर्ट",
+        "simple plans, one for each stage": "आसान प्लान, हर पड़ाव के लिए एक", "marketplaces, from Amazon to Meesho": "मार्केटप्लेस, Amazon से Meesho तक", "days": "दिन", "per plan, then renew or upgrade": "हर प्लान की अवधि, फिर रिन्यू या अपग्रेड करें", "support included in every plan": "सपोर्ट हर प्लान में शामिल",
+
+        "Everything your online store needs to grow": "आपके ऑनलाइन स्टोर की ग्रोथ के लिए सब कुछ",
+        "One team for your marketplace accounts, product content, ads and social media, so you can focus on your products and orders.": "मार्केटप्लेस अकाउंट, प्रोडक्ट कंटेंट, विज्ञापन और सोशल मीडिया, सबके लिए एक ही टीम। आप बस अपने प्रोडक्ट और ऑर्डर पर ध्यान दें।",
+        "Skip the ride": "राइड छोड़ें",
+        "Seller Account Setup": "सेलर अकाउंट सेटअप", "Get started on the right marketplaces without the paperwork stress.": "सही मार्केटप्लेस पर शुरुआत करें, काग़ज़ी काम की टेंशन के बिना।",
+        "New account creation & onboarding": "नया अकाउंट बनाना और ऑनबोर्डिंग", "Brand store setup": "ब्रांड स्टोर सेटअप", "Fulfilment (FBA / Flipkart) preparation": "फ़ुलफ़िलमेंट (FBA / Flipkart) की तैयारी",
+        "Catalogue & Listings": "कैटलॉग और लिस्टिंग", "Product listings written and structured so buyers can find them easily.": "ऐसी प्रोडक्ट लिस्टिंग, जो ख़रीदारों को आसानी से मिल जाए।",
+        "Bulk product listing": "बल्क प्रोडक्ट लिस्टिंग", "Keyword research & listing SEO": "कीवर्ड रिसर्च और लिस्टिंग SEO", "Titles, bullets & descriptions": "टाइटल, बुलेट और डिस्क्रिप्शन",
+        "Product Creatives": "प्रोडक्ट क्रिएटिव", "Clean, marketplace-ready visuals that make shoppers stop and click.": "साफ़ और मार्केटप्लेस के हिसाब से बनी तस्वीरें, जिन्हें देखकर ख़रीदार रुकें और क्लिक करें।",
+        "Product image editing": "प्रोडक्ट इमेज एडिटिंग", "Infographics & banners": "इन्फ़ोग्राफ़िक और बैनर", "AI product videos": "AI प्रोडक्ट वीडियो",
+        "Ads & Visibility": "विज्ञापन और विज़िबिलिटी", "Sponsored campaigns and organic visibility work that bring more buyers to your listings.": "स्पॉन्सर्ड कैंपेन और ऑर्गेनिक विज़िबिलिटी का काम, ताकि ज़्यादा ख़रीदार आपकी लिस्टिंग तक पहुँचें।",
+        "Sponsored ads management": "स्पॉन्सर्ड विज्ञापन संभालना", "Competitor & pricing analysis": "कॉम्पिटिटर और क़ीमतों की जाँच", "Sale-event planning": "सेल इवेंट की प्लानिंग",
+        "Social Media Marketing": "सोशल मीडिया मार्केटिंग", "Build a brand people follow on Instagram and Facebook, not just a product they scroll past.": "ऐसा ब्रांड बनाएँ जिसे लोग Instagram और Facebook पर फ़ॉलो करें, न कि सिर्फ़ एक प्रोडक्ट जिसे देखकर आगे बढ़ जाएँ।",
+        "Post design & captions": "पोस्ट डिज़ाइन और कैप्शन", "Content calendar": "कंटेंट कैलेंडर", "Organic promotions": "ऑर्गेनिक प्रमोशन",
+        "Account Health & Reports": "अकाउंट हेल्थ और रिपोर्ट", "We keep your seller accounts in good standing and show you exactly where you're growing.": "हम आपके सेलर अकाउंट को अच्छी स्थिति में रखते हैं और साफ़ दिखाते हैं कि आप कहाँ बढ़ रहे हैं।",
+        "Account health monitoring": "अकाउंट हेल्थ पर नज़र", "Wrong-return & claim filing": "ग़लत रिटर्न और क्लेम फ़ाइल करना", "Sales & performance reports": "सेल और परफ़ॉर्मेंस रिपोर्ट",
+
+        "Simple plans for every stage of your business": "आपके बिज़नेस के हर पड़ाव के लिए आसान प्लान", "Start small and upgrade as you grow. Every plan runs for 30 days.": "छोटे से शुरू करें और बढ़ने के साथ अपग्रेड करें। हर प्लान 30 दिन का है।",
+        "Find my plan": "मेरा प्लान ढूँढें", "3 quick questions": "3 छोटे सवाल", "/ 30 days": "/ 30 दिन", "Most popular": "सबसे लोकप्रिय",
+        "For new sellers getting started on one marketplace.": "एक मार्केटप्लेस पर शुरुआत करने वाले नए सेलर के लिए।", "For sellers ready to expand to a second marketplace.": "दूसरे मार्केटप्लेस पर बढ़ने को तैयार सेलर के लिए।", "For growing brands selling across major marketplaces.": "बड़े मार्केटप्लेस पर बेच रहे बढ़ते ब्रांड के लिए।", "For established brands that want full-scale growth.": "बड़े स्तर पर ग्रोथ चाहने वाले जमे हुए ब्रांड के लिए।",
+        "1 marketplace": "1 मार्केटप्लेस", "of your choice": "आपकी पसंद का", "2 marketplaces": "2 मार्केटप्लेस", "3 marketplaces": "3 मार्केटप्लेस", "Up to 5 marketplaces": "5 मार्केटप्लेस तक",
+        "Seller account setup & onboarding": "सेलर अकाउंट सेटअप और ऑनबोर्डिंग", "product listings with SEO": "प्रोडक्ट लिस्टिंग, SEO के साथ", "image edits +": "इमेज एडिट +", "infographics": "इन्फ़ोग्राफ़िक", "promotional banners": "प्रमोशनल बैनर",
+        "Monthly sales report": "हर महीने सेल रिपोर्ट", "WhatsApp support": "WhatsApp सपोर्ट", "Brand store on 1 platform": "1 प्लेटफ़ॉर्म पर ब्रांड स्टोर", "Brand store on all platforms": "सभी प्लेटफ़ॉर्म पर ब्रांड स्टोर",
+        "social media posts": "सोशल मीडिया पोस्ट", "social posts + organic promotions": "सोशल पोस्ट + ऑर्गेनिक प्रमोशन", "Fortnightly reports + call support": "हर 15 दिन में रिपोर्ट + कॉल सपोर्ट", "FBA / Flipkart fulfilment prep": "FBA / Flipkart फ़ुलफ़िलमेंट की तैयारी",
+        "Weekly reports + monthly strategy call": "हर हफ़्ते रिपोर्ट + महीने में एक स्ट्रैटेजी कॉल", "A+ / enhanced brand content": "A+ / बेहतर ब्रांड कंटेंट", "Weekly reports + strategy call every 2 weeks": "हर हफ़्ते रिपोर्ट + हर 2 हफ़्ते में स्ट्रैटेजी कॉल", "Priority call & WhatsApp support": "प्रायोरिटी कॉल और WhatsApp सपोर्ट",
+        "Choose Basic": "Basic चुनें", "Choose Grow": "Grow चुनें", "Choose Plus": "Plus चुनें", "Choose Advanced": "Advanced चुनें",
+        "Ad spend is paid directly to the marketplace and is not included in plan prices. Not sure which plan fits?": "विज्ञापन का बजट सीधे मार्केटप्लेस को दिया जाता है और प्लान की क़ीमत में शामिल नहीं है। कौन-सा प्लान सही रहेगा, समझ नहीं आ रहा?", "Talk to us": "हमसे बात करें", ".": "।",
+
+        "See exactly what's included": "देखिए, किस प्लान में क्या मिलता है", "A side-by-side look at every feature, so you know what you get before you start.": "हर सुविधा की आमने-सामने तुलना, ताकि शुरू करने से पहले ही पता हो कि क्या मिलेगा।",
+        "Features": "सुविधाएँ", "Marketplace setup": "मार्केटप्लेस सेटअप", "Marketplaces covered": "कितने मार्केटप्लेस", "Any 1": "कोई 1", "Up to 5": "5 तक", "Seller account creation & onboarding": "सेलर अकाउंट बनाना और ऑनबोर्डिंग", "Product listings (SKUs)": "प्रोडक्ट लिस्टिंग (SKU)", "Listing SEO & keyword optimisation": "लिस्टिंग SEO और कीवर्ड सुधार", "1 platform": "1 प्लेटफ़ॉर्म", "All platforms": "सभी प्लेटफ़ॉर्म",
+        "Creatives": "क्रिएटिव", "Infographic images": "इन्फ़ोग्राफ़िक इमेज", "Promotional banners": "प्रमोशनल बैनर", "Growth & visibility": "ग्रोथ और विज़िबिलिटी", "Organic visibility optimisation": "ऑर्गेनिक विज़िबिलिटी में सुधार", "FBA / Flipkart fulfilment preparation": "FBA / Flipkart फ़ुलफ़िलमेंट की तैयारी",
+        "Social media marketing": "सोशल मीडिया मार्केटिंग", "Social media posts (Instagram & Facebook)": "सोशल मीडिया पोस्ट (Instagram और Facebook)", "Reports & support": "रिपोर्ट और सपोर्ट", "Monthly": "हर महीने", "Fortnightly": "हर 15 दिन", "Weekly": "हर हफ़्ते", "Strategy call": "स्ट्रैटेजी कॉल", "Every 2 weeks": "हर 2 हफ़्ते", "Seller training session": "सेलर ट्रेनिंग सेशन", "Call support": "कॉल सपोर्ट", "Priority support": "प्रायोरिटी सपोर्ट", "Plan duration": "प्लान की अवधि", "30 days": "30 दिन", "Price": "क़ीमत",
+        "← Swipe to see all plans →": "← सभी प्लान देखने के लिए स्वाइप करें →", "Included": "शामिल है", "Not included": "शामिल नहीं",
+
+        "From first call to growing sales in 4 steps": "पहली कॉल से बढ़ती सेल तक, 4 आसान क़दम", "A simple, transparent process, so you always know what's happening with your store.": "आसान और साफ़ तरीका, ताकि आपको हमेशा पता रहे कि आपके स्टोर पर क्या हो रहा है।",
+        "Call or WhatsApp us. We'll understand your products, current sales and goals.": "कॉल या WhatsApp करें। हम आपके प्रोडक्ट, मौजूदा सेल और लक्ष्य समझेंगे।", "Pick your plan": "अपना प्लान चुनें", "We suggest the plan that fits your stage and share a simple checklist to get started.": "हम आपके लिए सही प्लान सुझाते हैं और शुरू करने की एक आसान चेकलिस्ट भेजते हैं।",
+        "We set up & launch": "हम सेटअप और लॉन्च करते हैं", "Accounts, listings, creatives and campaigns go live on your chosen marketplaces.": "अकाउंट, लिस्टिंग, क्रिएटिव और कैंपेन आपके चुने हुए मार्केटप्लेस पर लाइव हो जाते हैं।", "Track & grow": "नज़र रखें और बढ़ें", "Regular reports and improvements keep your visibility and sales moving up.": "नियमित रिपोर्ट और सुधार से आपकी विज़िबिलिटी और सेल बढ़ती रहती है।",
+
+        "A growth partner that works like part of your team": "ऐसा ग्रोथ पार्टनर, जो आपकी टीम की तरह काम करे", "We keep things simple: clear plans, honest updates and work you can actually see in your seller dashboard.": "हम चीज़ें आसान रखते हैं: साफ़ प्लान, सच्चे अपडेट और ऐसा काम जो आपको अपने सेलर डैशबोर्ड में दिखे।",
+        "See plans": "प्लान देखें", "Contact us": "संपर्क करें", "Transparent pricing": "साफ़ क़ीमत", "Fixed plan prices with every deliverable listed up front.": "तय क़ीमत, और क्या-क्या मिलेगा यह पहले से लिखा हुआ।", "Marketplace + social": "मार्केटप्लेस + सोशल", "Your marketplace stores and social media handled by one team.": "आपके मार्केटप्लेस स्टोर और सोशल मीडिया, दोनों एक ही टीम संभालती है।",
+        "Clear reporting": "साफ़ रिपोर्टिंग", "Easy-to-read reports that show what we did and what changed.": "आसान रिपोर्ट, जिनमें दिखे कि हमने क्या किया और क्या बदला।", "Fast responses": "जल्दी जवाब", "Reach us directly on call or WhatsApp. No ticket queues.": "सीधे कॉल या WhatsApp पर बात करें। टिकट की लाइन में इंतज़ार नहीं।",
+
+        "Questions sellers ask us": "सेलर हमसे ये सवाल पूछते हैं",
+        "Which marketplaces do you work with?": "आप किन मार्केटप्लेस पर काम करते हैं?", "We work with Amazon, Flipkart (including Shopsy), Meesho, Myntra, JioMart and other major Indian marketplaces. You choose the marketplaces; the number depends on your plan.": "हम Amazon, Flipkart (Shopsy सहित), Meesho, Myntra, JioMart और भारत के दूसरे बड़े मार्केटप्लेस पर काम करते हैं। मार्केटप्लेस आप चुनते हैं, और उनकी संख्या आपके प्लान पर निर्भर करती है।",
+        "Is the advertising budget included in the plan price?": "क्या विज्ञापन का बजट प्लान की क़ीमत में शामिल है?", "No. The plan price covers our work: setting up, running and optimising your campaigns. Ad spend is paid directly to the marketplace from your seller account, and you decide the budget.": "नहीं। प्लान की क़ीमत हमारे काम के लिए है: कैंपेन बनाना, चलाना और बेहतर करना। विज्ञापन का ख़र्च आपके सेलर अकाउंट से सीधे मार्केटप्लेस को जाता है, और बजट आप तय करते हैं।",
+        "How long does each plan run?": "हर प्लान कितने दिन चलता है?", "Every plan runs for 30 days. At the end of each month you can renew the same plan, upgrade, or switch to a different one.": "हर प्लान 30 दिन का है। हर महीने के अंत में आप वही प्लान रिन्यू कर सकते हैं, अपग्रेड कर सकते हैं या दूसरा प्लान ले सकते हैं।",
+        "What do I need to get started?": "शुरू करने के लिए मुझे क्या चाहिए?", "Your basic business details for account setup (if you're new), plus product information and photos. Once you choose a plan, we'll send you a simple checklist on WhatsApp.": "अकाउंट सेटअप के लिए आपके बिज़नेस की ज़रूरी जानकारी (अगर आप नए हैं), साथ में प्रोडक्ट की जानकारी और फ़ोटो। प्लान चुनते ही हम WhatsApp पर एक आसान चेकलिस्ट भेज देंगे।",
+        "Can I upgrade my plan later?": "क्या मैं बाद में प्लान अपग्रेड कर सकता/सकती हूँ?", "Yes. As your business grows you can move up to a bigger plan. Just message us and we'll take care of it.": "हाँ। बिज़नेस बढ़ने के साथ आप बड़ा प्लान ले सकते हैं। बस हमें मैसेज करें, बाकी हम कर देंगे।",
+        "Do you also manage social media?": "क्या आप सोशल मीडिया भी संभालते हैं?", "Yes. The Grow, Plus and Advanced plans include Instagram & Facebook posts designed for your brand, and Plus and Advanced add organic promotions.": "हाँ। Grow, Plus और Advanced प्लान में आपके ब्रांड के लिए बने Instagram और Facebook पोस्ट शामिल हैं, और Plus और Advanced में ऑर्गेनिक प्रमोशन भी मिलता है।",
+
+        "You scrolled down.": "आप नीचे आए।", "The line went up.": "लाइन ऊपर गई।", "That was 30 days, the length of one plan. You look after your products and orders. We keep working on the line.": "ये 30 दिन थे, यानी एक प्लान की अवधि। आप अपने प्रोडक्ट और ऑर्डर संभालें, लाइन पर काम हम करते रहेंगे।", "Start your day 1": "अपना पहला दिन शुरू करें", "The line is an illustration, not a sales forecast.": "यह लाइन सिर्फ़ एक चित्र है, सेल का अनुमान नहीं।",
+
+        "Let's grow your business together": "आइए, मिलकर आपका बिज़नेस बढ़ाएँ", "Call, WhatsApp or email us to discuss your store and find the right plan.": "अपने स्टोर के बारे में बात करने और सही प्लान चुनने के लिए कॉल, WhatsApp या ईमेल करें।", "Call": "कॉल", "Call Raghwendra": "Raghwendra को कॉल करें", "Call Shivam": "Shivam को कॉल करें", "WhatsApp Raghwendra": "Raghwendra को WhatsApp करें", "WhatsApp Shivam": "Shivam को WhatsApp करें",
+        "We usually reply on WhatsApp within a few hours.": "हम आमतौर पर कुछ ही घंटों में WhatsApp पर जवाब देते हैं।", "Send us an enquiry": "हमें पूछताछ भेजें", "Fill in your details and we'll continue the conversation on WhatsApp.": "अपनी जानकारी भरें, आगे की बात WhatsApp पर होगी।",
+        "Your name": "आपका नाम", "Full name": "पूरा नाम", "Phone number": "फ़ोन नंबर", "10-digit mobile": "10 अंकों का मोबाइल नंबर", "Brand / business name": "ब्रांड / बिज़नेस का नाम", "e.g. your store name": "जैसे आपके स्टोर का नाम", "Interested plan": "पसंद का प्लान", "Not sure yet": "अभी तय नहीं", "Tell us about your business": "अपने बिज़नेस के बारे में बताएँ", "What do you sell? Which marketplaces are you on (or want to start on)?": "आप क्या बेचते हैं? किन मार्केटप्लेस पर हैं (या शुरू करना चाहते हैं)?", "Send on WhatsApp": "WhatsApp पर भेजें", "Opens WhatsApp with your details filled in. Nothing is stored on this website.": "WhatsApp आपकी भरी हुई जानकारी के साथ खुलेगा। इस वेबसाइट पर कुछ भी सेव नहीं होता।",
+
+        "E-commerce & social media growth agency helping sellers grow on Amazon, Flipkart, Meesho, Myntra and beyond.": "ई-कॉमर्स और सोशल मीडिया ग्रोथ एजेंसी, जो Amazon, Flipkart, Meesho, Myntra और दूसरे मार्केटप्लेस पर सेलर को बढ़ने में मदद करती है।", "Quick links": "ज़रूरी लिंक", "Compare plans": "प्लान की तुलना", "Growvia Digital. All rights reserved.": "Growvia Digital. सर्वाधिकार सुरक्षित।", "Amazon, Flipkart, Meesho and other names are trademarks of their respective owners.": "Amazon, Flipkart, Meesho और दूसरे नाम उनके अपने मालिकों के ट्रेडमार्क हैं।",
+
+        // plan finder
+        "Close": "बंद करें", "Back": "पीछे", "Question {a} of 3": "सवाल {a} / 3", "How many marketplaces do you want to sell on?": "आप कितने मार्केटप्लेस पर बेचना चाहते हैं?", "How many products should we list in 30 days?": "30 दिन में कितने प्रोडक्ट लिस्ट करने हैं?", "What else do you need?": "और क्या-क्या चाहिए?", "Choose any that apply, or none.": "जो चाहिए वो चुनें, या कुछ भी नहीं।",
+        "Up to {a}": "{a} तक", "{a} to {b}": "{a} से {b}", "{a} or {b}": "{a} या {b}", "More than {a}": "{a} से ज़्यादा", "Show my plan": "मेरा प्लान दिखाएँ",
+        "Our suggestion for you": "आपके लिए हमारा सुझाव", "Only “{x}” needs this plan. Without it, {p} would be enough.": "यह प्लान सिर्फ़ “{x}” की वजह से चाहिए। इसके बिना {p} काफ़ी रहेगा।", "This plan covers {a} products in 30 days. Message us and we'll discuss the rest.": "इस प्लान में 30 दिन में {a} प्रोडक्ट शामिल हैं। बाकी के लिए मैसेज करें, हम बात कर लेंगे।",
+        "See this plan": "यह प्लान देखें", "Start again": "फिर से शुरू करें",
+
+        // WhatsApp messages
+        "Hi, I want to know more about your services.": "नमस्ते, मुझे आपकी सेवाओं के बारे में जानना है।", "Hi, I want to know more about your plans.": "नमस्ते, मुझे आपके प्लान के बारे में जानना है।",
+        "Hi, I'm interested in the {p} plan. Please share more details.": "नमस्ते, मुझे {p} प्लान में दिलचस्पी है। कृपया पूरी जानकारी भेजें।", "Hi, I'd like to enquire about your services.": "नमस्ते, मुझे आपकी सेवाओं के बारे में पूछना है।", "Hi, I used the plan finder on your website.": "नमस्ते, मैंने आपकी वेबसाइट पर प्लान फ़ाइंडर इस्तेमाल किया।",
+        "Name": "नाम", "Phone": "फ़ोन", "Brand": "ब्रांड", "Plan": "प्लान", "Suggested plan": "सुझाया गया प्लान", "Marketplaces": "मार्केटप्लेस", "Products to list": "लिस्ट करने वाले प्रोडक्ट", "Also need": "और चाहिए", "Please share more details.": "कृपया पूरी जानकारी भेजें।"
+      };
+      var LANG = "en";
+      function t(text, fill) {
+        var s = (LANG === "hi" && HI[text]) || text;
+        for (var k in fill) s = s.split("{" + k + "}").join(fill[k]);
+        return s;
+      }
+      function waLink(text) { return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text); }
 
       // Header background on scroll
       var header = document.getElementById("header");
@@ -989,13 +1157,8 @@
       });
       navLinks.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", closeMenu); });
 
-      // Plan buttons → open WhatsApp with the plan pre-filled
-      document.querySelectorAll(".plan-btn").forEach(function (btn) {
-        var text = "Hi, I'm interested in the " + btn.dataset.plan + " plan (" + btn.dataset.price + "). Please share more details.";
-        btn.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text);
-        btn.target = "_blank";
-        btn.rel = "noopener";
-      });
+      // Plan buttons open WhatsApp with the plan pre-filled (their links are set in setLang below)
+      document.querySelectorAll(".plan-btn").forEach(function (btn) { btn.target = "_blank"; btn.rel = "noopener"; });
 
       // Enquiry form → WhatsApp
       var form = document.getElementById("enquiryForm");
@@ -1006,23 +1169,117 @@
         if (!name) { form.name.focus(); form.name.style.borderColor = "#e5484d"; return; }
         if (!/^[+\d\s-]{10,15}$/.test(phone)) { form.phone.focus(); form.phone.style.borderColor = "#e5484d"; return; }
         var lines = [
-          "Hi, I'd like to enquire about your services.",
+          t("Hi, I'd like to enquire about your services."),
           "",
-          "Name: " + name,
-          "Phone: " + phone
+          t("Name") + ": " + name,
+          t("Phone") + ": " + phone
         ];
-        if (form.brand.value.trim()) lines.push("Brand: " + form.brand.value.trim());
-        lines.push("Plan: " + form.plan.value);
+        if (form.brand.value.trim()) lines.push(t("Brand") + ": " + form.brand.value.trim());
+        lines.push(t("Plan") + ": " + t(form.plan.value));
         if (form.message.value.trim()) lines.push("", form.message.value.trim());
         // open WhatsApp through a normal link (works inside embedded viewers too), then clear the form
         var link = document.createElement("a");
-        link.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
+        link.href = waLink(lines.join("\n"));
         link.target = "_blank"; link.rel = "noopener";
         document.body.appendChild(link); link.click(); link.remove();
         form.reset();
       });
       ["name", "phone"].forEach(function (f) {
         form[f].addEventListener("input", function () { form[f].style.borderColor = ""; });
+      });
+
+      // ---------- plan finder: three questions, then the smallest plan that covers every answer ----------
+      // All limits are read from the comparison table, so they always match it.
+      function make(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+      function icon(id) { var h = make("span"); h.innerHTML = '<svg aria-hidden="true"><use href="#i-' + id + '"/></svg>'; return h.firstChild; }
+      var FP = all(".plan-btn").map(function (b) { return { name: b.dataset.plan, price: b.dataset.price, card: b.closest(".plan") }; });
+      function tableRow(key) {
+        var td = all('.compare tr[data-k="' + key + '"] td').map(function (c) { return c.textContent.trim(); });
+        return { label: td[0], cells: td.slice(1), max: td.slice(1).map(function (c) { return +(c.match(/\d+/g) || [0]).pop(); }), from: td.slice(1).findIndex(function (c) { return c !== "N"; }) };
+      }
+      var F_MARKETS = tableRow("markets"), F_PRODUCTS = tableRow("products"), F_EXTRAS = ["ads", "social", "returns", "videos", "fulfil", "aplus"].map(tableRow);
+      var finder = $("finder"), fBody = $("finderBody"), fBars = $("finderBars"), fStep = 0, fPick = {};
+      function rangeName(maxes, i) {
+        var a = (i ? maxes[i - 1] : 0) + 1, b = maxes[i];
+        return a === b ? String(b) : b - a === 1 ? t("{a} or {b}", { a: a, b: b }) : t("{a} to {b}", { a: a, b: b });
+      }
+      function productName(i) { return i === "?" ? t("Not sure yet") : i === FP.length ? t("More than {a}", { a: F_PRODUCTS.max[i - 1] }) : i === 0 ? t("Up to {a}", { a: F_PRODUCTS.max[0] }) : rangeName(F_PRODUCTS.max, i); }
+      function levelOf(skip) { // index of the smallest plan that fits, leaving one extra out if asked
+        var need = [-1];
+        if (fPick.markets !== undefined) need.push(fPick.markets);
+        if (fPick.products !== undefined) need.push(fPick.products === "?" ? 0 : Math.min(fPick.products, FP.length - 1));
+        (fPick.extras || []).forEach(function (x) { if (x !== skip) need.push(F_EXTRAS[x].from); });
+        return Math.max.apply(null, need);
+      }
+      function drawBars() {
+        var lv = levelOf();
+        all("i", fBars).forEach(function (b, i) { b.className = i === lv ? "now" : i < lv ? "on" : ""; });
+      }
+      function choice(text, on, click) {
+        var b = make("button", "f-choice", text); b.type = "button";
+        if (on !== null) b.setAttribute("aria-pressed", String(on));
+        b.addEventListener("click", function () { click(b); }); return b;
+      }
+      function showFinder(step, quiet) {
+        fStep = step; fBody.textContent = ""; drawBars();
+        var head = make("h2", "", ""), list = make("div", "f-list"), foot = make("div", "f-foot"); head.id = "finderTitle"; head.tabIndex = -1;
+        if (step < 3) fBody.append(make("p", "f-count", t("Question {a} of 3", { a: step + 1 })));
+        fBody.append(head);
+        if (step === 0) {
+          head.textContent = t("How many marketplaces do you want to sell on?"); list.classList.add("row");
+          FP.forEach(function (p, i) { list.append(choice(rangeName(F_MARKETS.max, i), fPick.markets === i, function () { fPick.markets = i; showFinder(1); })); });
+        } else if (step === 1) {
+          head.textContent = t("How many products should we list in 30 days?"); list.classList.add("two");
+          [0, 1, 2, 3, 4, "?"].forEach(function (i) { list.append(choice(productName(i), fPick.products === i, function () { fPick.products = i; showFinder(2); })); });
+        } else if (step === 2) {
+          head.textContent = t("What else do you need?"); fBody.append(make("p", "f-hint", t("Choose any that apply, or none.")));
+          fPick.extras = fPick.extras || [];
+          F_EXTRAS.forEach(function (x, i) {
+            var c = choice(t(x.label), fPick.extras.indexOf(i) >= 0, function (b) {
+              var at = fPick.extras.indexOf(i); if (at < 0) fPick.extras.push(i); else fPick.extras.splice(at, 1);
+              b.setAttribute("aria-pressed", String(at < 0)); drawBars();
+            });
+            c.classList.add("tickable"); c.prepend(icon("check")); list.append(c);
+          });
+          var go = make("button", "btn btn-primary", t("Show my plan")); go.type = "button"; go.append(icon("arrow")); go.addEventListener("click", function () { showFinder(3); }); foot.append(go);
+        } else {
+          var lv = levelOf(), plan = FP[lv], full = plan.name + " (" + plan.price + ")", facts = make("dl", "f-facts");
+          var extras = fPick.extras.slice().sort();
+          fBody.insertBefore(make("p", "f-count", t("Our suggestion for you")), head);
+          head.className = "f-plan"; head.append(plan.name, " "); var pr = make("span", "", plan.price + " "); pr.append(make("small", "", t("/ 30 days"))); head.append(pr);
+          [F_MARKETS, F_PRODUCTS].concat(extras.map(function (x) { return F_EXTRAS[x]; })).forEach(function (r) {
+            var dd = make("dd"); if (r.cells[lv] === "Y") { dd.append(icon("check")); dd.setAttribute("aria-label", t("Included")); } else dd.textContent = t(r.cells[lv]);
+            var line = make("div"); line.append(make("dt", "", t(r.label)), dd); facts.append(line);
+          });
+          list = facts;
+          // be honest when a single extra is what pushes the price up
+          var top = extras.filter(function (x) { return levelOf(x) < lv; })[0];
+          if (fPick.products === FP.length) foot.append(make("p", "f-note", t("This plan covers {a} products in 30 days. Message us and we'll discuss the rest.", { a: F_PRODUCTS.max[lv] })));
+          else if (top !== undefined) { var low = FP[levelOf(top)]; foot.append(make("p", "f-note", t("Only “{x}” needs this plan. Without it, {p} would be enough.", { x: t(F_EXTRAS[top].label), p: low.name + " (" + low.price + ")" }))); }
+          var wa = make("a", "btn btn-wa", t("Send on WhatsApp")); wa.prepend(icon("wa")); wa.target = "_blank"; wa.rel = "noopener";
+          wa.href = waLink([t("Hi, I used the plan finder on your website."), "", t("Suggested plan") + ": " + full, t("Marketplaces") + ": " + rangeName(F_MARKETS.max, fPick.markets), t("Products to list") + ": " + productName(fPick.products)]
+            .concat(extras.length ? [t("Also need") + ": " + extras.map(function (x) { return t(F_EXTRAS[x].label); }).join(", ")] : [], ["", t("Please share more details.")]).join("\n"));
+          var see = make("button", "btn btn-outline", t("See this plan")); see.type = "button"; see.addEventListener("click", function () { finder.close("card"); });
+          foot.append(wa, see); form.plan.selectedIndex = lv + 1; // the enquiry form remembers it too
+        }
+        fBody.append(list, foot);
+        if (step) {
+          var back = make("button", "f-back", t(step === 3 ? "Start again" : "Back")); back.type = "button";
+          back.addEventListener("click", function () { if (step === 3) { fPick = {}; showFinder(0); } else showFinder(step - 1); }); fBody.append(back);
+        }
+        fBody.classList.remove("turn"); void fBody.offsetWidth; fBody.classList.add("turn");
+        if (!quiet) head.focus({ preventScroll: true });
+        finder.scrollTop = 0;
+      }
+      FP.forEach(function (p) { var b = make("i"); b.append(make("span", "", p.name)); fBars.append(b); });
+      all("[data-finder]").forEach(function (b) { b.addEventListener("click", function () { finder.returnValue = ""; finder.showModal(); showFinder(fStep === 3 ? 3 : 0); }); });
+      $("finderClose").addEventListener("click", function () { finder.close(); });
+      finder.addEventListener("click", function (e) { if (e.target === finder) finder.close(); });
+      finder.addEventListener("close", function () {
+        if (finder.returnValue !== "card") return;
+        var card = FP[levelOf()].card; all(".plan.picked").forEach(function (c) { c.classList.remove("picked"); }); card.classList.add("picked");
+        card.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: card.offsetHeight > innerHeight - 200 ? "start" : "center" });
+        card.querySelector(".plan-btn").focus({ preventScroll: true });
       });
 
       // Compare table ✓ / ✗ icons
@@ -1355,6 +1612,11 @@
         if (st.vel && Math.hypot(st.vel[0], st.vel[1], st.vel[2]) > 0.05) { gl.uniform1f(u.uPt, 0); gl.uniform3f(u.uVel, st.vel[0], st.vel[1], st.vel[2]); gl.drawArrays(gl.LINES, 0, G.dust.n); }
         if (st.orbA > 0.01) {
           var op = linePoint(st.orbDay, C.R > 0.5 ? 0 : 1); op[1] += C.R * 0.32;
+          var oq = project(op); // the glowing head dims while it passes behind text
+          quiet.forEach(function (r) {
+            var far = Math.hypot(Math.max(r[0] - oq[0], oq[0] - r[2], 0), Math.max(r[1] - sy - oq[1], oq[1] - r[3] + sy, 0));
+            st.orbA = Math.min(st.orbA, lerp(0.16, 1, step01(0, 60, far)));
+          });
           if (C.R < 0.5) gl.disable(gl.DEPTH_TEST);
           u = use(G.orb); gl.uniform3f(u.uO, op[0], op[1], op[2]); gl.uniform1f(u.uR, lerp(3, 0.6, C.R)); gl.uniform1f(u.uOa, st.orbA * Math.min(1, C.a * 1.4)); gl.drawArrays(gl.TRIANGLES, 0, G.orb.n);
         }
@@ -1393,12 +1655,16 @@
 
       // Hero headline: split into words that rise in 3D
       var title = $("heroTitle");
-      var wordNo = 0;
-      title.querySelectorAll(".ln").forEach(function (ln) {
-        ln.innerHTML = ln.textContent.trim().split(/\s+/).map(function (w) {
-          return '<span class="word"><span style="transition-delay:' + (120 + wordNo++ * 70) + 'ms">' + w + "</span></span>";
-        }).join(" ");
-      });
+      var titleLines = all(".ln", title).map(function (ln) { return ln.textContent.trim(); });
+      function splitTitle() {
+        var no = 0;
+        all(".ln", title).forEach(function (ln, i) {
+          ln.innerHTML = t(titleLines[i]).split(/\s+/).map(function (w) {
+            return '<span class="word"><span style="transition-delay:' + (120 + no++ * 70) + 'ms">' + w + "</span></span>";
+          }).join(" ");
+        });
+      }
+      splitTitle();
       requestAnimationFrame(function () { requestAnimationFrame(function () { title.classList.add("words-in"); }); });
 
       // Scroll reveals with a small stagger, then hand the element back to its normal styles
@@ -1562,7 +1828,7 @@
         ruler.style.setProperty("--p", ((day - 1) / (DAYS - 1)).toFixed(4));
         if (Math.floor(day) !== shownDay) {
           if (sound && shownDay) sound.note(Math.floor(day));
-          shownDay = Math.floor(day); rulerTag.textContent = "Day " + shownDay;
+          shownDay = Math.floor(day); rulerTag.textContent = t("Day") + " " + shownDay;
         }
       }
 
@@ -1595,6 +1861,48 @@
         });
         requestAnimationFrame(frame);
       }
+
+      // ---------- language switch ----------
+      var langBtn = $("langBtn"), words = null, waLinks = all('a[href*="wa.me"][href*="text="]:not(.plan-btn)').map(function (a) { return [a, decodeURIComponent(a.href.split("text=")[1])]; });
+      function findWords() { // every piece of text and label that has a Hindi version
+        words = [];
+        var skip = "script,style,svg,#heroTitle,.ruler,.finder,.lang-btn,.count", w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
+        while ((n = w.nextNode())) {
+          var raw = n.data, en = raw.replace(/\s+/g, " ").trim();
+          if (HI[en] && !n.parentNode.closest(skip)) words.push({ node: n, en: raw, hi: raw.match(/^\s*/)[0] + HI[en] + raw.match(/\s*$/)[0] });
+        }
+        all("[placeholder],[aria-label],[title]").forEach(function (el) {
+          ["placeholder", "aria-label", "title"].forEach(function (a) { var v = el.getAttribute(a); if (HI[v]) words.push({ el: el, attr: a, en: v, hi: HI[v] }); });
+        });
+      }
+      function setLang(next) {
+        if (!words) findWords();
+        LANG = next; root.lang = next;
+        words.forEach(function (w) { if (w.node) w.node.data = w[next]; else w.el.setAttribute(w.attr, w[next]); });
+        splitTitle();
+        all(".plan-btn").forEach(function (b) { b.href = waLink(t("Hi, I'm interested in the {p} plan. Please share more details.", { p: b.dataset.plan + " (" + b.dataset.price + ")" })); });
+        waLinks.forEach(function (l) { l[0].href = waLink(t(l[1])); });
+        langBtn.textContent = next === "hi" ? "English" : "हिन्दी"; langBtn.lang = next === "hi" ? "en" : "hi";
+        document.title = next === "hi" ? "Growvia Digital — ई-कॉमर्स और सोशल मीडिया ग्रोथ एजेंसी" : pageTitle;
+        shownDay = 0; measureAll();
+        if (next === "hi" && !$("hiFonts")) { // Hindi letters are only downloaded when they are needed
+          var l = document.createElement("link"); l.id = "hiFonts"; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&family=Rozha+One&display=swap";
+          l.onload = function () { Promise.all([document.fonts.load('40px "Rozha One"', "अ"), document.fonts.load('16px "Mukta"', "अ")]).then(measureAll, measureAll); };
+          document.head.appendChild(l);
+        }
+        if (reduceMotion) render(0, window.scrollY, DAYS, 0);
+      }
+      var pageTitle = document.title, saved = null;
+      try { saved = localStorage.getItem("lang"); } catch (e) {}
+      langBtn.addEventListener("click", function () {
+        // stay at the same place in the page, even though the text gets longer or shorter
+        var here = all("main > *").filter(function (s) { return s.getBoundingClientRect().bottom > 100; })[0], r = here && here.getBoundingClientRect(), part = r ? (100 - r.top) / r.height : 0;
+        setLang(LANG === "hi" ? "en" : "hi");
+        try { localStorage.setItem("lang", LANG); } catch (e) {}
+        if (here) { r = here.getBoundingClientRect(); window.scrollBy({ top: r.top + part * r.height - 100, behavior: "instant" }); }
+      });
+      var asked = (location.search.match(/[?&]lang=(hi|en)/) || [])[1];
+      setLang(asked || saved || (/^hi\b/i.test(navigator.language || "") ? "hi" : "en"));
 
       // ---------- 8D sound: off until the visitor turns it on ----------
       // Made live in the browser, no audio files. A soft chord and a tune circle around the

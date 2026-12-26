@@ -7,9 +7,11 @@ Everything (HTML, CSS, JS) is in **`index.html`**, so there is no build step.
 - Hero with the 3D growth line and city, then a ticker tape of marketplaces and services
 - Services, shown as a 3D ride (account setup, listings, creatives, ads, social media, account health)
 - 4 plans: **Basic ₹10,999 · Grow ₹15,999 · Plus ₹21,999 · Advanced ₹28,999** (30 days each, no GST added)
+- **Plan finder:** three questions, then the smallest plan that covers every answer, with a ready WhatsApp message
 - Full feature comparison table
 - How it works, Why choose us, FAQ
 - Contact: Raghwendra (+91 72751 98910, raghwendrasingh408@gmail.com) and Shivam (+91 73984 45880, yesterdayinsance@gmail.com): call, WhatsApp and email
+- **Hindi / English switch** in the header. The choice is remembered, and phones set to Hindi start in Hindi. On your own web address, add `?lang=hi` to the link to share the Hindi page
 - Enquiry form that opens WhatsApp with the customer's details pre-filled (no server needed)
 
 ## The idea: you ride the growth line
@@ -31,6 +33,8 @@ To change the shape of the line, edit `trend()` and the `wob` numbers. To change
 |---|---|
 | Agency name | Search for `Growvia` (logo, title, footer) |
 | Prices / plan features | Section `id="plans"` (cards) and `id="compare"` (table). In the table, `Y` = ✓ and `N` = ✗ |
+| Plan finder | It reads its limits from the comparison table (rows with `data-k`), so editing the table updates it. Prices come from `data-price` on the plan buttons |
+| Hindi text | The `HI` list in the `<script>`: English on the left, Hindi on the right. If you change an English sentence on the page, change the same English text in this list too, or it will stay in English |
 | Names, phone numbers & emails | Search for `Raghwendra` / `Shivam` / `7275198910` / `7398445880` / `@gmail.com` |
 | Number that receives form & plan enquiries | `WA_NUMBER` in the `<script>` at the bottom |
 | Colours (black & maroon theme) | CSS variables at the top of the `<style>` block (`--black`, `--maroon`, `--rose`, `--gold` …) |
