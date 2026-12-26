@@ -36,7 +36,7 @@ To change the shape of the line, edit `trend()` and the `wob` numbers. To change
 | Prices / plan features | Section `id="plans"` (cards) and `id="compare"` (table). In the table, `Y` = ✓ and `N` = ✗ |
 | Plan finder | It reads its limits from the comparison table (rows with `data-k`), so editing the table updates it. Prices come from `data-price` on the plan buttons |
 | What each plan's ride shows | It reads the comparison table, so edit the table. `data-board` on a table row (0 to 5) says which billboard it appears on |
-| Speed of the ride | `selfDrive()` in the `<script>`: `read` is the seconds spent at each billboard, `0.24` is the speed between them, and `AGAIN` is the wait before it restarts (in thousandths of a second) |
+| Speed of the ride | `selfDrive()` in the `<script>`: `read` is the seconds spent at each billboard, `0.38` is the speed between them, and `AGAIN` is the wait before it restarts (in thousandths of a second) |
 | Hindi text | The `HI` list in the `<script>`: English on the left, Hindi on the right. If you change an English sentence on the page, change the same English text in this list too, or it will stay in English |
 | Names, phone numbers & emails | Search for `Raghwendra` / `Shivam` / `7275198910` / `7398445880` / `@gmail.com` |
 | Number that receives form & plan enquiries | `WA_NUMBER` in the `<script>` at the bottom |

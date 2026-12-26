@@ -1954,7 +1954,7 @@
       // It rolls slowly and lingers at every board. Any touch, click, key or scroll stops it at once;
       // it starts again by itself a moment after the visitor lets go. Stop holds it until Go is pressed.
       var auto = { on: false, off: false, held: false, at: 0, y: 0, v: 0, seen: window.scrollY, shown: "" };
-      var AGAIN = 2600, rideStop = $("rideStop"), rideMsg = $("rideMsg");
+      var AGAIN = 2000, rideStop = $("rideStop"), rideMsg = $("rideMsg");
       function letGo(ms) { auto.on = false; auto.held = false; auto.at = performance.now() + ms; }
       function hold() { auto.on = false; auto.held = true; }
       window.addEventListener("touchstart", hold, { passive: true });
@@ -1979,9 +1979,9 @@
         if (!go) auto.on = false;
         if (auto.on) {
           var u = (auto.y - rideTop) / rideStep, at = Math.max(Math.round(u), 0);
-          var read = at === 0 ? 1.8 : ridePlan < 0 ? 3 : 1.6 + 0.5 * (INSIDE[at - 1] || []).length; // seconds to linger at this board
+          var read = at === 0 ? 1.2 : ridePlan < 0 ? 2 : 1.1 + 0.36 * (INSIDE[at - 1] || []).length; // seconds to linger at this board
           auto.v += (1 - auto.v) * Math.min(1, dt * 1.6);
-          auto.y = Math.min(last, auto.y + rideStep * dt * auto.v * lerp(0.14 / read, 0.24, step01(0.05, 0.2, Math.abs(u - at))));
+          auto.y = Math.min(last, auto.y + rideStep * dt * auto.v * lerp(0.14 / read, 0.38, step01(0.05, 0.2, Math.abs(u - at))));
           window.scrollTo({ top: auto.y, behavior: "instant" }); auto.seen = window.scrollY; y = auto.y;
         }
         if (near) {
