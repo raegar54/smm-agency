@@ -7,6 +7,7 @@ Everything (HTML, CSS, JS) is in **`index.html`**, so there is no build step.
 - Hero with the 3D growth line and city, then a ticker tape of marketplaces and services
 - Services, shown as a 3D ride (account setup, listings, creatives, ads, social media, account health)
 - 4 plans: **Basic ₹10,999 · Grow ₹15,999 · Plus ₹21,999 · Advanced ₹28,999** (30 days each, no GST added)
+- **Free store check:** a seller pastes their store link and WhatsApp opens with it filled in. You reply with three things to improve. To stop the offer, delete the `id="check"` section and the links to `#check` (first screen, end of the ride, footer) and its question in the FAQ
 - **Plan finder:** three questions, then the smallest plan that covers every answer, with a ready WhatsApp message
 - Full feature comparison table
 - How it works, Why choose us, FAQ
