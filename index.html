@@ -62,6 +62,7 @@
     ::selection { background: var(--maroon-400); color: #fff; }
 
     .container { width: min(var(--container), 100% - 40px); margin-inline: auto; }
+    main, .footer { overflow-x: clip; } /* moving cards may never widen the page on tablets */
     .section { padding: 150px 0; position: relative; }
     .section-head { max-width: 720px; margin-bottom: 64px; }
     .section-head h2, .climb h2, .contact-info h2 { font-family: var(--display); font-weight: 400; letter-spacing: -.012em; line-height: 1.06; word-spacing: .11em; text-wrap: balance; }
@@ -382,6 +383,35 @@
     #heroTitle .word > span { display: inline-block; transform-origin: 50% 100%; transform: translate3d(0, 45%, 0) rotateX(-80deg); opacity: 0; transition: transform 1s cubic-bezier(.16, .84, .24, 1), opacity 1s ease; }
     #heroTitle.words-in .word > span { transform: none; opacity: 1; }
 
+    /* Services as a ride: billboards stand beside the track and fly past (only with WebGL and motion on) */
+    .ride-skip { display: none; }
+    .riding #services { height: 590vh; padding: 0; }
+    .riding #services > .container { position: sticky; top: 0; width: 100%; height: 100vh; height: 100svh; overflow: hidden; }
+    .riding .ledger { border: 0; }
+    .riding #services .section-head, .riding .ledger-row { position: absolute; left: 0; top: 0; margin: 0; visibility: hidden; will-change: transform, opacity; }
+    .riding #services .section-head { width: min(760px, 88vw); max-width: none; text-align: center; }
+    .riding #services .section-head p { margin-inline: auto; color: #efe6e8; text-shadow: 0 0 4px #070707, 0 0 14px #070707, 0 0 30px #070707; }
+    .riding .ledger-row { display: block; width: min(440px, 84vw); padding: 32px 34px 30px; background: rgba(14, 7, 9, .9); border: 1px solid rgba(236, 192, 115, .42); border-radius: var(--radius); box-shadow: 0 40px 90px -30px #000; }
+    .riding .ledger-row::before, .riding .ledger-row::after { content: ""; position: absolute; top: 100%; width: 3px; height: 60vh; background: linear-gradient(rgba(236, 192, 115, .5), transparent 80%); }
+    .riding .ledger-row::before { left: 22%; } .riding .ledger-row::after { right: 22%; }
+    .riding .ledger-row h3 { font-size: clamp(27px, 2.6vw, 36px); }
+    .riding .ledger-row p { margin: 12px 0 16px; }
+    .riding .ledger-row li { border-top: 1px solid var(--line); padding: 8px 0; }
+    .riding .ride-skip { display: block; position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 2; padding: 10px 16px; font-size: 14px; font-weight: 600; color: #fff; border-radius: var(--radius); border: 1px solid var(--line-2); background: rgba(14, 7, 9, .88); white-space: nowrap; }
+    .ride-skip:hover { color: var(--gold-light); }
+
+    /* 8D sound switch */
+    .sound-btn { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 14px; border-radius: var(--radius); border: 1px solid var(--line-2); background: transparent; color: #fff; font: inherit; font-size: 14.5px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: border-color .2s, color .2s, background .2s; }
+    .sound-btn[hidden] { display: none; }
+    .sound-btn svg { width: 20px; height: 20px; }
+    @media (min-width: 981px) and (max-width: 1240px), (max-width: 359px) { .sound-btn { width: 46px; padding: 0; justify-content: center; } .sound-btn span { display: none; } }
+    .sound-btn:hover { border-color: var(--gold-light); }
+    .sound-btn[aria-pressed="true"] { background: var(--gold-light); border-color: var(--gold-light); color: #1a0d05; }
+
+    /* Section names at the end */
+    .flag.mark span { bottom: 64px; padding: 0 0 6px; background: none; border: 0; }
+    .flag.mark::before { height: 64px; }
+
     /* Ticker tape, like a stock exchange board */
     .tape { position: relative; z-index: 1; border-block: 1px solid var(--line-2); background: rgba(7, 7, 7, .82); overflow: hidden; }
     .tape-row { overflow: hidden; padding: 15px 0; }
@@ -454,6 +484,10 @@
       .flag:last-of-type { display: none; }
       .flag span { font-size: 13px; padding: 5px 9px; bottom: 34px; }
       .flag::before { height: 34px; }
+      .flag.mark span { bottom: 40px; padding: 0 0 4px; } .flag.mark::before { height: 40px; }
+      .riding #services { height: 520vh; }
+      .riding .ledger-row { display: block; padding: 24px 24px 20px; }
+      .riding .ledger-row p { font-size: 15.5px; }
       .steps, .why-list, .plans, .form-grid, .footer-grid, .ledger-row { grid-template-columns: 1fr; }
       .facts { padding-top: 64px; }
       .fact { padding: 2px 14px; }
@@ -509,6 +543,7 @@
       <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5L3 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
       <symbol id="i-seed" viewBox="0 0 24 24"><path d="M12 21v-8M12 13c0-4 3-7 8-7 0 4-3 7-8 7zM12 15c0-3-2.5-5.5-7-5.5 0 3 2.5 5.5 7 5.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
       <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 14.5A1.5 1.5 0 0 1 5.5 13H7v7H5.5A1.5 1.5 0 0 1 4 18.5zM20 14.5A1.5 1.5 0 0 0 18.5 13H17v7h1.5a1.5 1.5 0 0 0 1.5-1.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -535,6 +570,7 @@
       </nav>
 
       <div class="nav-cta">
+        <button class="sound-btn" id="soundBtn" aria-label="8D sound" title="8D sound, best with headphones" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#i-phones"/></svg><span>8D sound</span></button>
         <a href="tel:+917275198910" class="btn btn-ghost btn-call"><svg><use href="#i-phone"/></svg>Call us</a>
         <a href="#contact" class="btn btn-primary">Get started</a>
         <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><svg><use href="#i-menu"/></svg></button>
@@ -586,6 +622,7 @@
           <h2>Everything your online store needs to grow</h2>
           <p>One team for your marketplace accounts, product content, ads and social media, so you can focus on your products and orders.</p>
         </div>
+        <a class="ride-skip" href="#plans">Skip the ride</a>
         <div class="ledger">
           <article class="ledger-row reveal"><h3>Seller Account Setup</h3><p>Get started on the right marketplaces without the paperwork stress.</p><ul><li>New account creation &amp; onboarding</li><li>Brand store setup</li><li>Fulfilment (FBA / Flipkart) preparation</li></ul></article>
           <article class="ledger-row reveal"><h3>Catalogue &amp; Listings</h3><p>Product listings written and structured so buyers can find them easily.</p><ul><li>Bulk product listing</li><li>Keyword research &amp; listing SEO</li><li>Titles, bullets &amp; descriptions</li></ul></article>
@@ -996,17 +1033,366 @@
       });
 
       /* =====================================================
-         THE CLIMB
-         One growth line, 30 days long, drawn in 3D behind the whole page.
-         Hero: the full line. Scroll: the camera dives to day 1 and follows
-         the line up. Finale: it pulls back to show the whole climb.
+         THE CLIMB: one 3D world behind the whole page
+         A growth line, 30 days long, over a city of day towers.
+         Hero: the whole line. Services: you ride it. Then the camera
+         circles it section by section, and pulls back at the end.
+         Drawn with WebGL2, no libraries.
          ===================================================== */
+      var root = document.documentElement;
       var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      function $(id) { return document.getElementById(id); }
+      function all(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
+      function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function ease(t) { t = clamp(t, 0, 1); return t * t * t * (t * (t * 6 - 15) + 10); }
+      function pageTop(el) { var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }
+      function pageLeft(el) { var x = 0; while (el) { x += el.offsetLeft; el = el.offsetParent; } return x; }
+
+      var hero = $("hero"), services = $("services"), climb = $("climb");
+
+      // ---------- the line: 30 days, two points a day, with real-looking pullbacks ----------
+      var DAYS = 30, SUB = 2, N = DAYS * SUB;
+      var wob = [0, 5, 2, 9, 4, 1, 8, 13, 7, 3, 10, 6, -2, 3, 11, 15, 8, 4, -3, 2, 9, 5, 14, 17, 9, 3, -4, 1, 8, 4, 12, 18, 13, 5, -1, -7, 2, 8, 3, 12, 19, 14, 6, 10, 2, -5, -9, 0, 9, 4, 13, 7, -2, -8, 1, 6, -1, -9, -4, -7, 0];
+      function trend(d) { return 0.04 + 0.96 * Math.pow(clamp(d, 0, DAYS) / DAYS, 1.35); }
+      function wobAt(d) { var f = clamp(d, 0, DAYS) * SUB, i = Math.min(Math.floor(f), N - 1); return lerp(wob[i], wob[i + 1], f - i) * 0.0062; }
+      // hills, curves and banking only exist while riding (scaled by R)
+      function hill(d) { return Math.sin(d * 1.15) * 0.55 + Math.sin(d * 0.6 + 1) * 0.4; }
+      function curve(d) { return Math.sin(d * 0.72) * 1.5 + Math.sin(d * 0.31) * 1.3; }
+      function bank(d) { return -(Math.cos(d * 0.72) * 1.08 + Math.cos(d * 0.31) * 0.4) * 0.26; }
+
+      // ---------- camera ----------
+      var W = 1, H = 1, wide = true, C = null, eye = [0, 0, 0], VP = new Float32Array(16), basis = null;
+      function smoothPoint(d, p) { return [d * p.X, trend(d) * p.H + hill(d) * p.R, curve(d) * p.R]; }
+      function linePoint(d, side) {
+        var b = bank(d) * C.R;
+        return [d * C.X, (trend(d) + wobAt(d) * C.A) * C.H + hill(d) * C.R + side * 1.2 * Math.sin(b), curve(d) * C.R + side * 1.2 * Math.cos(b)];
+      }
+      function setCamera() {
+        var s = smoothPoint(C.day, C), t = [s[0] + C.lx, s[1] + C.ly, s[2] + C.lz];
+        var ce = Math.cos(C.el), b = [ce * Math.sin(C.az), Math.sin(C.el), ce * Math.cos(C.az)]; // from target to eye
+        eye = [t[0] + b[0] * C.dist, t[1] + b[1] * C.dist, t[2] + b[2] * C.dist];
+        var rl = Math.hypot(b[0], b[2]) || 1, r = [b[2] / rl, 0, -b[0] / rl];
+        var u = [b[1] * r[2] - b[2] * r[1], b[2] * r[0] - b[0] * r[2], b[0] * r[1] - b[1] * r[0]];
+        var cr = Math.cos(C.roll), sr = Math.sin(C.roll);
+        var R = [0, 1, 2].map(function (i) { return r[i] * cr + u[i] * sr; }), U = [0, 1, 2].map(function (i) { return u[i] * cr - r[i] * sr; });
+        var f = 1 / Math.tan(C.fov / 2), fx = f / (W / H), near = 0.12, far = 260, za = (far + near) / (near - far), zb = 2 * far * near / (near - far);
+        basis = { R: R, U: U, b: b, f: f, fx: fx };
+        var ex = -(R[0] * eye[0] + R[1] * eye[1] + R[2] * eye[2]), ey = -(U[0] * eye[0] + U[1] * eye[1] + U[2] * eye[2]), ez = -(b[0] * eye[0] + b[1] * eye[1] + b[2] * eye[2]);
+        for (var i = 0; i < 4; i++) {
+          var a = i < 3 ? R[i] : ex, c = i < 3 ? U[i] : ey, d = i < 3 ? b[i] : ez;
+          VP[i * 4] = fx * a - C.shx * d; VP[i * 4 + 1] = f * c - C.shy * d;
+          VP[i * 4 + 2] = za * d + (i === 3 ? zb : 0); VP[i * 4 + 3] = -d;
+        }
+      }
+      // the world point that lands on screen point (x, y) at a given depth
+      function unproject(x, y, depth) {
+        var a = (2 * x / W - 1) * depth / basis.fx, c = (1 - 2 * y / H) * depth / basis.f;
+        return [0, 1, 2].map(function (i) { return eye[i] - basis.b[i] * depth + basis.R[i] * a + basis.U[i] * c; });
+      }
+      function project(p) {
+        var w = VP[3] * p[0] + VP[7] * p[1] + VP[11] * p[2] + VP[15];
+        return [(1 + (VP[0] * p[0] + VP[4] * p[1] + VP[8] * p[2] + VP[12]) / w) * W / 2, (1 - (VP[1] * p[0] + VP[5] * p[1] + VP[9] * p[2] + VP[13]) / w) * H / 2, w];
+      }
+      function blend(a, b, t) {
+        var o = {};
+        for (var k in a) o[k] = (k === "dist" || k === "X" || k === "H") ? Math.exp(lerp(Math.log(a[k]), Math.log(b[k]), t)) : lerp(a[k], b[k], t);
+        return o;
+      }
+      // The two wide shots fit themselves: day 0 and day 30 land on chosen screen points
+      function fitShot(az, el, x0, y0, x1, y1) {
+        C = { day: 15, lx: 0, ly: 0, lz: 0, az: az, el: el, dist: 40, fov: 0.62, roll: 0, shx: 0, shy: 0, X: 1, H: 14, A: 1, R: 0, F: 0, post: 1, fog: 0, a: 1, left: 0.75, ahead: 0 };
+        for (var i = 0; i < 160; i++) {
+          setCamera();
+          var a = project(linePoint(0, 1)), b = project(linePoint(DAYS, 1));
+          C.dist *= Math.pow(clamp((b[0] - a[0]) / ((x1 - x0) * W), 0.5, 2), 0.5);
+          C.H *= Math.pow(clamp((y0 - y1) * H / Math.max(a[1] - b[1], 1), 0.5, 2), 0.35);
+          C.shx += ((x0 + x1) - (a[0] + b[0]) / W) * 0.6;
+          C.shy -= ((y0 + y1) - (a[1] + b[1]) / H) * 0.6;
+        }
+        return C;
+      }
+      function sideShot(day, az, el, units, sx, sy, a) {
+        return { day: day, lx: 0, ly: 0.4, lz: 0, az: az, el: el, dist: units / (2 * Math.tan(0.35) * (W / H)), fov: 0.7, roll: 0, shx: sx, shy: sy, X: 1, H: 15, A: 1, R: 0, F: 0, post: 1, fog: 0, a: a, left: 0.35, ahead: 0 };
+      }
+      function rideShot(day) {
+        var p = { X: 2.3, H: 9, R: 1 }, s = smoothPoint(day, p), e = [s[0], s[1] + 1.5, s[2] * 0.92], t = smoothPoint(day + 5.2 / p.X, p);
+        t[1] += wide ? 0.75 : 0.55;
+        var dx = e[0] - t[0], dy = e[1] - t[1], dz = e[2] - t[2], dist = Math.hypot(dx, dy, dz);
+        return { day: day, lx: t[0] - s[0], ly: t[1] - s[1], lz: t[2] - s[2], az: Math.atan2(dx, dz), el: Math.asin(dy / dist), dist: dist, fov: wide ? 1.02 : 1.18, roll: -bank(day) * 0.45, shx: 0, shy: 0, X: p.X, H: p.H, A: 0.45, R: 1, F: 1, post: 0, fog: 0.042, a: 1, left: 1, ahead: 3.4 };
+      }
+
+      // ---------- where on the page each camera shot lives ----------
+      var STOPS = 7, heroCam, finalCam, keys = [], marks = [], quiet = [], copyBox = { r: 0, b: 0 };
+      var yDive = 1, yTop = 2, yFull = 3, yEnd = 4, rideTop = 0, rideStep = 1, rideEnd = 0, riding = false;
+      function dayLine(y) { return clamp(1 + (DAYS - 1) * (y - yDive) / (yTop - yDive), 1, DAYS); }
+      function rideStation(y) { // slows down at every sign so it can be read
+        var u = clamp((y - rideTop) / rideStep, 0, STOPS), i = Math.floor(u), f = u - i;
+        return i + 0.16 * f + 0.84 * ease(f);
+      }
+      function dayAt(y) { return riding && y > rideTop && y < rideEnd ? dayLine(rideTop + rideStation(y) * rideStep) : dayLine(y); }
+
+      function measureScene() {
+        W = cv.clientWidth; H = cv.clientHeight; wide = W >= 980;
+        riding = !!gl && !reduceMotion && H >= 520;
+        root.classList.toggle("riding", riding);
+        yDive = H * 0.5;
+        rideTop = pageTop(services); rideEnd = rideTop + services.offsetHeight - H; rideStep = Math.max(rideEnd - rideTop, 1) / (STOPS - 0.5);
+        var ct = pageTop(climb);
+        yTop = ct - H * 0.55; yFull = ct + H * 0.15; yEnd = ct + climb.offsetHeight - H * 0.55;
+        marks.forEach(function (m) { m.day = dayAt(pageTop(m.section) - H * 0.3); });
+
+        // on phones the hero line sits between the buttons and the "scroll" note
+        var grid = hero.querySelector(".hero-grid"), act = hero.querySelector(".hero-actions"), cue = hero.querySelector(".hero-cue");
+        var high = (grid.offsetTop + act.offsetTop + act.offsetHeight + 40) / H, low = (grid.offsetTop + cue.offsetTop - 18) / H;
+        var lead = hero.querySelector(".hero-lead"), start = clamp((grid.offsetLeft + lead.offsetWidth) / W - 0.04, 0.49, 0.6);
+        heroCam = fitShot(0.5, 0.24, wide ? start : 0.06, wide ? 0.86 : low, wide ? 0.925 : 0.88, wide ? 0.21 : high);
+        var box = climb.querySelector(".container"), last = box.lastElementChild;
+        copyBox = { r: box.offsetLeft + Math.max(last.offsetWidth, box.querySelector("p").offsetWidth), b: last.offsetTop + last.offsetHeight };
+        finalCam = fitShot(0.34, 0.24, wide ? 0.09 : 0.06, wide ? 0.84 : 0.85, wide ? 0.92 : 0.88, wide ? 0.22 : clamp((copyBox.b + 70) / H, 0.5, 0.72));
+
+        // camera list: from .. to = stretch of page where the shot holds; between two shots the camera flies
+        var sx = wide ? 0.55 : 0.45, u = wide ? 15 : 8.5, dim = wide ? 0.62 : 0.5;
+        function at(id, before, after) { var e = $(id), t = pageTop(e); return [t - H * before, t + e.offsetHeight - H * after]; }
+        keys = [{ s: [0, H * 0.06], f: function () { return heroCam; } }];
+        if (riding) keys.push({ s: [rideTop - H * 0.3, rideEnd], f: rideShot });
+        else keys.push({ s: at("services", 0.12, 0.85), f: function (d) { return sideShot(d, 0.6, 0.12, u, sx, 0.1, dim * 0.8); } });
+        [["plans", 0.42, 0.18, u, sx, 0.12], ["compare", -0.35, 0.62, u * 1.25, sx * 0.8, 0.1], ["process", 0.78, 0.05, u, sx, 0.05], ["why", -0.7, 0.3, u, sx * 0.7, -0.05], ["faq", 1.0, 0.4, u * 1.3, -0.35, 0]].forEach(function (q) {
+          keys.push({ s: at(q[0], 0.12, 0.85), f: function (d) { return sideShot(d, q[1], q[2], q[3], q[4], q[5], dim); } });
+        });
+        keys.push({ s: [yFull, 1e9], f: function () { return finalCam; } });
+        for (var i = 1; i < keys.length; i++) if (keys[i].s[0] < keys[i - 1].s[1]) { var m = (keys[i].s[0] + keys[i - 1].s[1]) / 2; keys[i - 1].s[1] = m; keys[i].s[0] = m + 1; }
+
+        // the world steps back behind small text
+        quiet = all((riding ? "" : ".ledger-row p, .ledger-row ul, #services .section-head p, ") + "#compare .section-head p, #plans .section-head p, #process .section-head p, #why .section-head p, .step, .why-card, .fact, .plans-note").map(function (el) {
+          return [pageLeft(el) - 8, pageTop(el) - 6, pageLeft(el) + el.offsetWidth + 8, pageTop(el) + el.offsetHeight + 6];
+        });
+        placeSigns();
+        drawPlanLine();
+      }
+
+      // ---------- services: billboards beside the track ----------
+      var signs = all("#services .section-head, .ledger-row").map(function (el, i) { return { el: el, side: i === 0 ? 0 : i % 2 ? -1 : 1, p: null }; }), signDepth = 4;
+      function placeSigns() {
+        if (!riding) { signs.forEach(function (s) { s.el.style.transform = s.el.style.opacity = s.el.style.visibility = ""; }); return; }
+        signDepth = clamp((dayLine(rideTop + rideStep) - dayLine(rideTop)) * 2.3 * 1.1, 2.4, 5);
+        signs.forEach(function (s, i) { // stand each one so it reads at full size when the ride slows down for it
+          C = rideShot(dayLine(rideTop + i * rideStep)); setCamera();
+          var yAt = Math.max(H * (s.side ? (wide ? 0.49 : 0.4) : 0.27), (s.side ? 104 : 96) + s.el.offsetHeight / 2);
+          s.p = unproject(W * (wide ? 0.5 + s.side * 0.235 : 0.5), yAt, signDepth);
+        });
+      }
+      function step01(a, b, v) { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); }
+      function moveSigns() {
+        signs.forEach(function (s) {
+          var q = project(s.p), r = q[2] / signDepth, o = r > 0.3 ? (wide ? step01(0.4, 0.74, r) * (1 - step01(1.22, 1.72, r)) : step01(0.56, 0.84, r) * (1 - step01(1.08, 1.42, r))) : 0;
+          if (o < 0.01) { if (s.on !== 0) { s.el.style.visibility = "hidden"; s.on = 0; } return; }
+          s.on = 1; s.el.style.visibility = "visible"; s.el.style.opacity = o.toFixed(3);
+          s.el.style.transform = "translate3d(" + q[0].toFixed(1) + "px," + q[1].toFixed(1) + "px,0) translate(-50%,-50%) rotate(" + (C.roll * 0.4).toFixed(4) + "rad) scale(" + (1 / r).toFixed(4) + ") perspective(1100px) rotateY(" + (-s.side * (wide ? 11 : 5) / r).toFixed(2) + "deg)";
+        });
+      }
+      function shotAt(y, day) {
+        for (var i = 0; i < keys.length; i++) {
+          if (y <= keys[i].s[1]) {
+            if (y >= keys[i].s[0] || !i) return blend(keys[i].f(day), keys[i].f(day), 0);
+            return blend(keys[i - 1].f(day), keys[i].f(day), ease((y - keys[i - 1].s[1]) / (keys[i].s[0] - keys[i - 1].s[1])));
+          }
+        }
+        return blend(finalCam, finalCam, 0);
+      }
+
+      // ---------- WebGL ----------
+      var cv = $("climbChart"), gl = null, G = null, quality = 1;
+      var VS = "#version 300 es\nprecision highp float;uniform mat4 uVP;uniform vec4 uS;uniform vec2 uRes;uniform vec3 uEye;uniform float uDpr,uT,uGrow,uF;" +
+        "float hill(float d){return sin(d*1.15)*.55+sin(d*.6+1.)*.4;}float curve(float d){return sin(d*.72)*1.5+sin(d*.31)*1.3;}" +
+        "float bank(float d){return -(cos(d*.72)*1.08+cos(d*.31)*.4)*.26*uS.w;}" +
+        "vec3 path(vec4 a){float b=bank(a.x);return vec3(a.x*uS.x,(a.y+a.z*uS.z)*uS.y+hill(a.x)*uS.w+a.w*1.2*sin(b),curve(a.x)*uS.w+a.w*1.2*cos(b));}\n";
+      var FS = "#version 300 es\nprecision highp float;out vec4 o;uniform vec2 uRes;uniform vec3 uEye;uniform vec4 uS;uniform float uDpr,uT,uA,uLeft,uDay,uRest,uEnd,uFog,uPost;uniform vec4 uQ[10];uniform int uQn;" +
+        "const vec3 GOLD=vec3(.925,.753,.451),ROSE=vec3(.878,.337,.435),MAROON=vec3(.5,0.,.125);" +
+        // veil: fades the world behind text, towards the text side, and into the distance
+        "float veil(vec3 p){vec2 s=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)/uDpr;float k=uA*mix(uLeft,1.,smoothstep(.12,.62,s.x*uDpr/uRes.x));" +
+        "for(int i=0;i<10;i++){if(i>=uQn)break;vec2 d=max(uQ[i].xy-s,s-uQ[i].zw);k*=mix(.2,1.,smoothstep(0.,46.,length(max(d,0.))));}" +
+        "return k*exp(-pow(distance(p,uEye)*uFog,2.));}" +
+        "float lit(float d){return max(1.-smoothstep(uDay-.05,uDay+.05,d),uRest);}\n";
+      var SRC = {
+        ribbon: ["in vec4 aP;out vec3 vP;out vec2 vD;void main(){vP=path(aP);vD=aP.xw;gl_Position=uVP*vec4(vP,1.);}",
+          "in vec3 vP;in vec2 vD;uniform sampler2D uNum;void main(){if(vD.x>uEnd)discard;vec3 n=normalize(cross(dFdx(vP),dFdy(vP))),v=normalize(uEye-vP);if(dot(n,v)<0.)n=-n;" +
+          "vec3 l=normalize(vec3(-.74,.56,.36)),h=normalize(l+v);float d=dot(n,l)*.5+.5;" +
+          "vec3 c=mix(vec3(.13,.012,.045),MAROON,smoothstep(.3,.66,d));c=mix(c,vec3(.86,.2,.31),smoothstep(.66,.9,d));c+=vec3(1.,.62,.6)*(pow(max(dot(n,h),0.),26.)*.5+pow(1.-max(dot(n,v),0.),4.)*.22);" +
+          "c=mix(c,c*vec3(.56,.42,.48)+vec3(.05,0.,.012),uS.w);c*=1.-(.07-.07*sin(vD.y*46.))*(1.-uS.w*.7);float e=(vD.y*.5+.5);c*=mix(.62,1.08,e);" +
+          "float f=fract(vD.x*.16-uT*.16);c+=ROSE*smoothstep(0.,.06,f)*(1.-smoothstep(.06,.42,f))*(.42-.2*uS.w);" +            // light running up the line
+          "float w=fwidth(vD.x);float m=1.-smoothstep(w*.4,w*1.6,abs(fract(vD.x+.5)-.5));c+=GOLD*m*(.14+.5*uS.w);" + // one mark per day
+          "if(uS.w>.02){float x=(vD.y*.5)*1.3+.5,k=floor(vD.x);vec2 g=vec2(x/5.,-vD.x/6.);" +                        // day number on the track
+          "c=mix(c,GOLD*.92,textureGrad(uNum,vec2((mod(k,5.)+clamp(x,0.,1.))/5.,(floor(k/5.)+1.-fract(vD.x))/6.),dFdx(g),dFdy(g)).a*.62*uS.w);}" +
+          "float L=lit(vD.x),a=veil(vP)*mix(.3,1.,L);c*=mix(.35,1.,L);o=vec4(c*a,a);}"],
+        wall: ["in vec4 aP;in float aY;out vec3 vP;out vec2 vD;void main(){vec3 p=path(vec4(aP.xyz,1.));vD=vec2(aP.x,aY);p.y*=aY;vP=p;gl_Position=uVP*vec4(p,1.);}",
+          "in vec3 vP;in vec2 vD;void main(){if(vD.x>uEnd)discard;float a=veil(vP)*lit(vD.x)*uPost,w=fwidth(vD.x);float k=pow(vD.y,1.7);" +
+          "float m=1.-smoothstep(w*.3,w*1.4,abs(fract(vD.x+.5)-.5));float s=a*k*.46;o=vec4(vec3(.42,.02,.11)*s+ROSE*m*k*a*.4,s);}"],
+        line: ["in vec4 aP;in vec3 aA;in vec3 aB;in float aE;out vec3 vP;out vec3 vD;out float vC;void main(){vP=path(aP);vec4 p=uVP*vec4(vP,1.),a=uVP*vec4(path(vec4(aA,aP.w)),1.),b=uVP*vec4(path(vec4(aB,aP.w)),1.);" +
+          "vec2 r=uRes,s=p.xy/p.w*r;vec2 t=a.w<.1?b.xy/b.w*r-s:b.w<.1?s-a.xy/a.w*r:normalize(b.xy/b.w*r-s+1e-4)+normalize(s-a.xy/a.w*r+1e-4);t=normalize(t+1e-5);" +
+          "float c=clamp(uRes.y/uDpr*.056/max(p.w,.1),mix(1.9,1.2,uS.w),6.);float w=c*8.;vC=c/w;p.xy+=vec2(-t.y,t.x)*aE*w*uDpr/r*2.*.5*p.w;vD=vec3(aP.x,aP.w,aE);gl_Position=p;}",
+          "in vec3 vP;in vec3 vD;in float vC;void main(){if(vD.x>uEnd)discard;float x=abs(vD.z),core=1.-smoothstep(vC*.7,vC*1.25,x),g=pow(1.-x,2.6)*.34;" +
+          "float hot=mix(smoothstep(uDay-6.,uDay,vD.x),smoothstep(4.,28.,vD.x),uRest);vec3 c=mix(ROSE,GOLD,max(hot,uS.w));float f=fract(vD.x*.16-uT*.16);c+=vec3(1.,.8,.6)*smoothstep(0.,.05,f)*(1.-smoothstep(.05,.2,f))*.7;" +
+          "float L=lit(vD.x),dash=step(.5,fract(vD.x*3.));float a=veil(vP)*mix(.55,1.,step(0.,vD.y)+uS.w)*mix(dash*.45,1.,L);o=vec4(c*(core+g*L)*a,core*a);}"],
+        tower: ["in vec3 aP;in vec3 aN;in vec4 iT;out vec3 vP;out vec3 vN;out vec4 vD;void main(){float top=(iT.w*(.05+.95*pow(iT.x/30.,1.35)*uS.y)+.5)*uGrow*(iT.y>0.?uF:1.);" +
+          "vec3 q=vec3(iT.x*uS.x+aP.x*iT.z*mix(1.,1.7,uS.w),aP.y*top,iT.y*mix(1.,1.15,uS.w)+aP.z*iT.z);vP=q;vN=aN;vD=vec4(iT.x,aP.y,top,aP.x+aP.z);gl_Position=uVP*vec4(q,1.);}",
+          "in vec3 vP;in vec3 vN;in vec4 vD;void main(){if(vD.z<.06)discard;float L=lit(vD.x);float h=vP.y/vD.z;vec3 c=vN.y>.5?mix(vec3(.3,.03,.09),vec3(.62,.12,.2),L):mix(vec3(.05,.006,.018),vec3(.27,.018,.075),h*h)*(abs(vN.x)>.5?.72:1.);" +
+          "float e=min(1.-h,1.)*vD.z;if(vN.y<.5){float w=fwidth(vP.y);float fl=1.-smoothstep(w*.4,w*1.6,abs(fract(vP.y*1.6)-.5)/1.6);c+=ROSE*fl*.10*h*L;c+=mix(ROSE,GOLD,.6)*(1.-smoothstep(0.,max(w*2.,.05),e))*L*.75;}" +
+          "float a=veil(vP)*smoothstep(0.,.55,h)*mix(.35,.9,L);o=vec4(c*a,a);}"],
+        floor: ["in vec2 aP;out vec3 vP;void main(){vP=vec3(uEye.x+aP.x*90.,0.,aP.y*90.);gl_Position=uVP*vec4(vP,1.);}",
+          "in vec3 vP;void main(){vec2 g=vec2(vP.x/uS.x,vP.z*.5),w=fwidth(g);vec2 l=1.-smoothstep(w*.3,w*1.4,abs(fract(g+.5)-.5));float k=max(l.x,l.y)*(1.-smoothstep(.12,.6,max(w.x,w.y)));" +
+          "float a=veil(vP)*k*.17*(1.-smoothstep(14.,46.,abs(vP.z)))*smoothstep(-6.,2.,vP.x/uS.x)*(1.-smoothstep(30.,38.,vP.x/uS.x));o=vec4(mix(vec3(1.),ROSE,.55)*a,0.);}"],
+        dust: ["in vec4 aP;in float aE;uniform vec3 uVel;out vec3 vP;out float vK;void main(){vec3 B=vec3(34.,18.,26.);vec3 q=aP.xyz*B;q.y+=uT*.25*(.4+aP.w);q=mod(q-uEye,B)-B*.5+uEye;q+=uVel*aE;vP=q;gl_Position=uVP*vec4(q,1.);" +
+          "float w=gl_Position.w;vK=smoothstep(.3,1.6,w)*(1.-smoothstep(9.,17.,w))*(.35+.65*aP.w);gl_PointSize=clamp((.9+aP.w*1.6)*uRes.y*.0032/max(w*.32,.2),1.,7.*uDpr);}",
+          "in vec3 vP;in float vK;uniform float uPt;void main(){float d=uPt>.5?1.-smoothstep(.1,.5,length(gl_PointCoord-.5)):.7;o=vec4(mix(ROSE,GOLD,fract(vK*7.))*d*vK*veil(vP)*.85,0.);}"],
+        orb: ["in vec2 aP;uniform vec3 uO;uniform float uR;out vec2 vC;void main(){vec4 p=uVP*vec4(uO,1.);vC=aP;float r=clamp(uRes.y*uR/max(p.w,.2),46.*uDpr,150.*uDpr);p.xy+=aP*r/uRes*2.*p.w;gl_Position=p;}",
+          "in vec2 vC;uniform float uOa;void main(){float d=length(vC);float k=1.-smoothstep(.055,.085,d),g=pow(max(1.-d,0.),3.)*.75,p=fract(uT*.45),r=(1.-smoothstep(0.,.022,abs(d-.08-p*.45)))*(1.-p);" +
+          "float a=uOa;o=vec4((vec3(1.,.96,.88)*k+GOLD*(g+r*.8))*a,k*a);}"]
+      };
+      function initGL() {
+        gl = cv.getContext("webgl2", { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: "high-performance", failIfMajorPerformanceCaveat: true });
+        if (!gl) return false;
+        G = {};
+        for (var name in SRC) {
+          var prog = gl.createProgram();
+          [[gl.VERTEX_SHADER, VS + SRC[name][0]], [gl.FRAGMENT_SHADER, FS + SRC[name][1]]].forEach(function (q) {
+            var sh = gl.createShader(q[0]); gl.shaderSource(sh, q[1]); gl.compileShader(sh);
+            if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS) && !gl.isContextLost()) console.error(name, gl.getShaderInfoLog(sh));
+            gl.attachShader(prog, sh);
+          });
+          gl.linkProgram(prog);
+          if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { gl = null; return false; }
+          G[name] = { p: prog, u: {}, vao: gl.createVertexArray(), n: 0 };
+          for (var i = 0, cnt = gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS); i < cnt; i++) { var nm = gl.getActiveUniform(prog, i).name; G[name].u[nm.replace("[0]", "")] = gl.getUniformLocation(prog, nm); }
+        }
+        // one interleaved buffer per object: layout = [[attribute, size], ...]
+        function mesh(o, data, layout, div) {
+          gl.bindVertexArray(o.vao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+          var stride = layout.reduce(function (s, l) { return s + l[1]; }, 0), off = 0;
+          layout.forEach(function (l) {
+            var loc = gl.getAttribLocation(o.p, l[0]);
+            if (loc >= 0) { gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, l[1], gl.FLOAT, false, stride * 4, off * 4); if (div) gl.vertexAttribDivisor(loc, 1); }
+            off += l[1];
+          });
+          return data.length / stride;
+        }
+        var FINE = 4, M = N * FINE, P = [], i2;
+        for (i2 = 0; i2 <= M; i2++) { var d = i2 / (SUB * FINE); P.push([d, trend(d), wobAt(d)]); }
+        var rib = [], wall = [], line = [], quad = [[0, 0], [1, 0], [0, 1], [0, 1], [1, 0], [1, 1]];
+        for (i2 = 0; i2 < M; i2++) quad.forEach(function (q) { var v = P[i2 + q[0]]; rib.push(v[0], v[1], v[2], q[1] * 2 - 1); wall.push(v[0], v[1], v[2], 0, q[1]); });
+        [-1, 1].forEach(function (side) {
+          for (i2 = 0; i2 < N; i2++) quad.forEach(function (q) { // edges bend only at real chart points
+            var k = i2 + q[0], v = P[k * FINE], a = P[Math.max(k - 1, 0) * FINE], b = P[Math.min(k + 1, N) * FINE];
+            line.push(v[0], v[1], v[2], side, a[0], a[1], a[2], b[0], b[1], b[2], q[1] * 2 - 1);
+          });
+        });
+        G.ribbon.n = mesh(G.ribbon, rib, [["aP", 4]]);
+        G.wall.n = mesh(G.wall, wall, [["aP", 4], ["aY", 1]]);
+        G.line.n = mesh(G.line, line, [["aP", 4], ["aA", 3], ["aB", 3], ["aE", 1]]);
+        G.floor.n = mesh(G.floor, [-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1], [["aP", 2]]);
+        G.orb.n = mesh(G.orb, [-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1], [["aP", 2]]);
+        var box = [], F = [[0, 1], [0, -1], [1, 1], [2, 1], [2, -1]];
+        F.forEach(function (f) {
+          [[-1, -1], [1, -1], [-1, 1], [-1, 1], [1, -1], [1, 1]].forEach(function (q) {
+            var p = [0, 0, 0], n = [0, 0, 0], o1 = (f[0] + 1) % 3, o2 = (f[0] + 2) % 3;
+            p[f[0]] = f[1] * 0.5; p[o1] = q[0] * 0.5; p[o2] = q[1] * 0.5; n[f[0]] = f[1]; p[1] += 0.5; box.push(p[0], p[1], p[2], n[0], n[1], n[2]);
+          });
+        });
+        G.tower.n = mesh(G.tower, box, [["aP", 3], ["aN", 3]]);
+        var tw = [], seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+        [-3.3, -5.3, -7.9, -11, 3.7, 6, 9].forEach(function (z, r) { for (var k = 0; k < 30; k++) tw.push(k + 0.5, z + (rnd() - 0.5) * 0.5, 0.42 + rnd() * 0.2, 0.32 + rnd() * (r % 4 === 0 ? 0.42 : 0.62)); });
+        G.tower.count = mesh(G.tower, tw, [["iT", 4]], true);
+        var dust = []; for (i2 = 0; i2 < 520; i2++) { var s = [rnd(), rnd(), rnd(), rnd()]; dust.push(s[0], s[1], s[2], s[3], 0, s[0], s[1], s[2], s[3], 1); }
+        G.dust.n = mesh(G.dust, dust, [["aP", 4], ["aE", 1]]);
+        gl.bindVertexArray(null);
+        gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        paintDays();
+        if (document.fonts && document.fonts.load) document.fonts.load("200px Gloock").then(paintDays);
+        return true;
+      }
+      function paintDays() { // 1 to 30 on one sheet, five across
+        if (!gl) return;
+        var sheet = document.createElement("canvas"), q = sheet.getContext("2d"), S = 256;
+        sheet.width = S * 5; sheet.height = S * 6;
+        q.font = "200px Gloock, Georgia, serif"; q.textAlign = "center"; q.textBaseline = "alphabetic"; q.fillStyle = "#fff";
+        for (var k = 0; k < DAYS; k++) q.fillText(k + 1, (k % 5 + 0.5) * S, (Math.floor(k / 5) + 0.79) * S, S * 0.84);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sheet); gl.generateMipmap(gl.TEXTURE_2D);
+      }
+      function sizeGL() {
+        var dpr = Math.min(window.devicePixelRatio || 1, W < 700 ? 2 : 1.75) * quality, w = Math.round(W * dpr), h = Math.round(H * dpr);
+        if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+        return dpr;
+      }
+      // st = { day, rest, end, grow, t, orbDay, orbA, vel }
+      function drawWorld(st) {
+        var dpr = sizeGL(), sy = window.scrollY, q = [], n = 0;
+        quiet.forEach(function (r) { if (n < 10 && r[3] > sy - 50 && r[1] < sy + H + 50) { q.push(r[0], r[1] - sy, r[2], r[3] - sy); n++; } });
+        while (q.length < 40) q.push(0);
+        gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.depthMask(true); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        function use(o) {
+          var u = o.u; gl.useProgram(o.p); gl.bindVertexArray(o.vao);
+          gl.uniformMatrix4fv(u.uVP, false, VP); gl.uniform4f(u.uS, C.X, C.H, C.A, C.R); gl.uniform2f(u.uRes, cv.width, cv.height); gl.uniform3f(u.uEye, eye[0], eye[1], eye[2]);
+          gl.uniform1f(u.uDpr, dpr); gl.uniform1f(u.uT, st.t); gl.uniform1f(u.uGrow, st.grow); gl.uniform1f(u.uF, C.F); gl.uniform1f(u.uA, C.a); gl.uniform1f(u.uLeft, C.left);
+          gl.uniform1f(u.uDay, st.day); gl.uniform1f(u.uRest, st.rest); gl.uniform1f(u.uEnd, st.end); gl.uniform1f(u.uFog, C.fog); gl.uniform1f(u.uPost, C.post);
+          gl.uniform4fv(u.uQ, q); gl.uniform1i(u.uQn, n);
+          return u;
+        }
+        gl.depthMask(false); use(G.floor); gl.drawArrays(gl.TRIANGLES, 0, G.floor.n);
+        gl.depthMask(true); use(G.tower); gl.drawArraysInstanced(gl.TRIANGLES, 0, G.tower.n, G.tower.count);
+        use(G.ribbon); gl.drawArrays(gl.TRIANGLES, 0, G.ribbon.n);
+        gl.depthMask(false);
+        if (C.post > 0.02) { use(G.wall); gl.drawArrays(gl.TRIANGLES, 0, G.wall.n); }
+        gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(-3, -6); use(G.line);
+        gl.drawArrays(gl.TRIANGLES, 0, G.line.n / 2);
+        if (C.R < 0.5) gl.disable(gl.DEPTH_TEST); // the front edge and the glowing head always shine through
+        gl.drawArrays(gl.TRIANGLES, G.line.n / 2, G.line.n / 2);
+        gl.disable(gl.POLYGON_OFFSET_FILL); gl.enable(gl.DEPTH_TEST);
+        var u = use(G.dust); gl.uniform1f(u.uPt, 1); gl.uniform3f(u.uVel, 0, 0, 0); gl.drawArrays(gl.POINTS, 0, G.dust.n);
+        if (st.vel && Math.hypot(st.vel[0], st.vel[1], st.vel[2]) > 0.05) { gl.uniform1f(u.uPt, 0); gl.uniform3f(u.uVel, st.vel[0], st.vel[1], st.vel[2]); gl.drawArrays(gl.LINES, 0, G.dust.n); }
+        if (st.orbA > 0.01) {
+          var op = linePoint(st.orbDay, C.R > 0.5 ? 0 : 1); op[1] += C.R * 0.32;
+          if (C.R < 0.5) gl.disable(gl.DEPTH_TEST);
+          u = use(G.orb); gl.uniform3f(u.uO, op[0], op[1], op[2]); gl.uniform1f(u.uR, lerp(3, 0.6, C.R)); gl.uniform1f(u.uOa, st.orbA * Math.min(1, C.a * 1.4)); gl.drawArrays(gl.TRIANGLES, 0, G.orb.n);
+        }
+        gl.bindVertexArray(null);
+      }
+
+      // Very old browsers without WebGL2: the same line, drawn flat
+      var pen = null;
+      function drawFlat(st) {
+        var dpr = sizeGL(), i, a, b, c, d;
+        pen.setTransform(dpr, 0, 0, dpr, 0, 0); pen.clearRect(0, 0, W, H);
+        pen.globalAlpha = clamp(C.a, 0, 1); pen.lineWidth = 2.5; pen.lineJoin = "round";
+        for (i = 0; i < N && i / SUB < st.end; i++) {
+          a = linePoint(i / SUB, 1); b = linePoint((i + 1) / SUB, 1); c = b[1] > a[1];
+          var pa = project(a), pb = project(b), pc = project(linePoint((i + 1) / SUB, -1)); d = project(linePoint(i / SUB, -1));
+          pen.fillStyle = c ? "#a3162f" : "#3d0a17"; pen.beginPath(); pen.moveTo(pa[0], pa[1]); pen.lineTo(pb[0], pb[1]); pen.lineTo(pc[0], pc[1]); pen.lineTo(d[0], d[1]); pen.fill();
+          pen.strokeStyle = i > N / 2 ? "#ecc073" : "#e0566f"; pen.beginPath(); pen.moveTo(pa[0], pa[1]); pen.lineTo(pb[0], pb[1]); pen.stroke();
+        }
+      }
+      function goFlat() { // a canvas can only ever hold one kind of drawing, so start with a fresh one
+        var fresh = cv.cloneNode(false); cv.replaceWith(fresh); cv = fresh; gl = null; quality = 1; pen = cv.getContext("2d");
+      }
+      if (!initGL()) goFlat();
+      cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); lost = true; });
+      cv.addEventListener("webglcontextrestored", function () { lost = !initGL(); });
+      var lost = false;
+      if (gl && !reduceMotion) signs.forEach(function (s) { s.el.classList.remove("reveal"); });
+      // names of the sections you passed, pinned to the line at the end
+      marks = all("[data-flag]").map(function (el) {
+        var tag = document.createElement("div"); tag.className = "flag mark"; tag.setAttribute("aria-hidden", "true");
+        tag.appendChild(document.createElement("span")).textContent = el.dataset.flag; climb.appendChild(tag);
+        return { section: el, el: tag, day: 1 };
+      });
+
       var hasIO = "IntersectionObserver" in window;
 
       // Hero headline: split into words that rise in 3D
-      var hero = document.getElementById("hero"), title = document.getElementById("heroTitle");
+      var title = $("heroTitle");
       var wordNo = 0;
       title.querySelectorAll(".ln").forEach(function (ln) {
         ln.innerHTML = ln.textContent.trim().split(/\s+/).map(function (w) {
@@ -1100,229 +1486,6 @@
         pio.observe(planGrid);
       } else planLine.classList.add("in");
 
-      // ---------- small maths helpers ----------
-      function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
-      function lerp(a, b, t) { return a + (b - a) * t; }
-      function ease(t) { t = clamp(t, 0, 1); return t * t * t * (t * (t * 6 - 15) + 10); }
-      function mix(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]; }
-      function rgba(c, a) { return "rgba(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + "," + a.toFixed(3) + ")"; }
-
-      // ---------- the line itself: 30 days, two points a day, with real-looking pullbacks ----------
-      var DAYS = 30, SUB = 2, N = DAYS * SUB, vals = [];
-      function trend(d) { return 0.04 + 0.96 * Math.pow(clamp(d, 0, DAYS) / DAYS, 1.35); }
-      (function () {
-        var wob = [0, 5, 2, 9, 4, 1, 8, 13, 7, 3, 10, 6, -2, 3, 11, 15, 8, 4, -3, 2, 9, 5, 14, 17, 9, 3, -4, 1, 8, 4, 12, 18, 13, 5, -1, -7, 2, 8, 3, 12, 19, 14, 6, 10, 2, -5, -9, 0, 9, 4, 13, 7, -2, -8, 1, 6, -1, -9, -4, -7, 0];
-        for (var i = 0; i <= N; i++) vals.push(Math.max(0.015, trend(i / SUB) + wob[i] * 0.0062));
-      })();
-      function valAt(d) {
-        var f = clamp(d, 0, DAYS) * SUB, i = Math.min(Math.floor(f), N - 1);
-        return lerp(vals[i], vals[i + 1], f - i);
-      }
-
-      // ---------- camera ----------
-      var cv = document.getElementById("climbChart"), ctx = cv.getContext("2d");
-      var W = 0, H = 0, dpr = 1, wide = true, F = 1500;
-      var marks = [], quiet = [], yDive = 1, yTop = 2, yFull = 3, yEnd = 4;
-      var climb = document.getElementById("climb");
-      var flags = Array.prototype.map.call(document.querySelectorAll(".flag"), function (el) { return { el: el, day: +el.dataset.day }; });
-      function docTop(el) { return el.getBoundingClientRect().top + window.scrollY; }
-      function dayAt(y) { return clamp(1 + (DAYS - 1) * (y - yDive) / (yTop - yDive), 1, DAYS); }
-      function measureScene() {
-        var w = cv.clientWidth, h = cv.clientHeight;
-        dpr = Math.min(window.devicePixelRatio || 1, w < 700 ? 2 : 1.75);
-        if (w !== W || h !== H || cv.width !== Math.round(w * dpr)) {
-          W = w; H = h; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-        }
-        wide = W >= 980;
-        yDive = hero.offsetHeight * 0.85;
-        yTop = docTop(climb) - H * 0.55;
-        yFull = docTop(climb) + H * 0.12;
-        yEnd = docTop(climb) + climb.offsetHeight - H * 0.6;
-        marks = Array.prototype.map.call(document.querySelectorAll("[data-flag]"), function (el) {
-          return { name: el.dataset.flag, day: dayAt(docTop(el) - H * 0.35) };
-        });
-        fitShots();
-        quiet = Array.prototype.map.call(document.querySelectorAll(".section-head p, .ledger-row p, .ledger-row ul, .step, .why-card, .fact, .plans-note"), function (el) {
-          var x = 0, y = 0, e = el;
-          while (e) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
-          return { x: x, y: y, w: el.offsetWidth, h: el.offsetHeight };
-        });
-        drawPlanLine();
-      }
-
-      // The two wide shots fit themselves to the screen: day 0 and day 30 land on fixed screen points
-      var heroCam, finalCam, copyBox = { r: 0, b: 0 };
-      function heroShot() { return blend(heroCam, heroCam, 0); }
-      function finalShot() { return blend(finalCam, finalCam, 0); }
-      function fitShot(shot, x0, y0, x1, y1) {
-        c = shot;
-        for (var i = 0; i < 80; i++) {
-          setAngles();
-          var a = project(0, vals[0], 0), b = project(DAYS, 1, 0);
-          c.zx *= Math.pow(clamp((x1 - x0) * W / (b[0] - a[0]), 0.5, 2), 0.4);
-          c.zy *= Math.pow(clamp((y0 - y1) * H / (a[1] - b[1]), 0.5, 2), 0.4);
-          a = project(0, vals[0], 0); b = project(DAYS, 1, 0);
-          c.ax += ((x0 + x1) * W - a[0] - b[0]) / 2;
-          c.ay += ((y0 + y1) * H - a[1] - b[1]) / 2;
-        }
-        return c;
-      }
-      function fitShots() {
-        var d = wide ? W * 0.105 : W * 0.15;
-        // on phones the hero line sits between the buttons and the "scroll to start" note
-        var act = hero.querySelector(".hero-actions"), cue = hero.querySelector(".hero-cue"), grid = hero.querySelector(".hero-grid");
-        var high = (grid.offsetTop + act.offsetTop + act.offsetHeight + 34) / H, low = (grid.offsetTop + cue.offsetTop - 16) / H;
-        heroCam = fitShot({ fx: 15, fy: 0.45, zx: W * 0.02, zy: H * 0.5, zd: d, yaw: 0.46, pitch: 0.3, ax: W / 2, ay: H / 2, a: 1, left: wide ? 0.55 : 0.8 },
-          wide ? 0.5 : 0.05, wide ? 0.87 : low, wide ? 0.935 : 0.88, wide ? 0.2 : high);
-        var pin = climb.querySelector(".climb-pin"), box = pin.querySelector(".container"), last = box.lastElementChild;
-        copyBox = { r: box.offsetLeft + Math.max(last.offsetWidth, box.querySelector("p").offsetWidth), b: last.offsetTop + last.offsetHeight };
-        finalCam = fitShot({ fx: 15, fy: 0.45, zx: W * 0.02, zy: H * 0.5, zd: d, yaw: 0.34, pitch: 0.3, ax: W / 2, ay: H / 2, a: 1, left: 0.8 },
-          wide ? 0.09 : 0.05, wide ? 0.85 : 0.86, wide ? 0.93 : 0.88, wide ? 0.21 : clamp((copyBox.b + 64) / H, 0.5, 0.72));
-      }
-      function followShot(day) {
-        var k = ease((day - 1) / 7);
-        return wide
-          ? { fx: day, fy: trend(day) + 0.03, zx: W * 0.085, zy: H * 1.9, zd: W * 0.13, yaw: 0.3, pitch: 0.34, ax: W * lerp(0.42, 0.8, k), ay: H * 0.4, a: 0.62, left: 0.3 }
-          : { fx: day, fy: trend(day) + 0.03, zx: W * 0.17, zy: H * 1.15, zd: W * 0.26, yaw: 0.3, pitch: 0.36, ax: W * lerp(0.4, 0.78, k), ay: H * 0.36, a: 0.42, left: 0.4 };
-      }
-      function blend(a, b, t) {
-        var o = {};
-        for (var k in a) o[k] = (k === "zx" || k === "zy") ? Math.exp(lerp(Math.log(a[k]), Math.log(b[k]), t)) : lerp(a[k], b[k], t);
-        return o;
-      }
-
-      // ---------- drawing ----------
-      var c = null, cosY, sinY, cosP, sinP;
-      function setAngles() { cosY = Math.cos(c.yaw); sinY = Math.sin(c.yaw); cosP = Math.cos(c.pitch); sinP = Math.sin(c.pitch); }
-      function project(day, val, z) {
-        var x = (day - c.fx) * c.zx, y = (val - c.fy) * c.zy, d = z - c.zd / 2;
-        var x1 = x * cosY + d * sinY, z1 = d * cosY - x * sinY;
-        var y2 = y * cosP + z1 * sinP, z2 = z1 * cosP - y * sinP;
-        var s = F / Math.max(F + z2, 90);
-        return [c.ax + x1 * s, c.ay - y2 * s, s];
-      }
-      var FALL = [58, 8, 22], FLAT = [128, 0, 32], RISE = [214, 48, 76], HOT = [255, 150, 160], GOLD = [236, 192, 115], ROSE = [224, 86, 111];
-      function line(a, b) { ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
-
-      // draws one frame; day = where the visitor is, rest = how visible the not-yet-reached part is, drawn = intro progress in days
-      function drawScene(day, rest, drawn, pulse, finale) {
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, W, H);
-        if (c.a < 0.01) return;
-        setAngles();
-        ctx.lineCap = "round"; ctx.lineJoin = "round";
-        var i, a, b, m;
-
-        // back wall: value lines
-        ctx.lineWidth = 1;
-        for (i = 0; i <= 12; i++) {
-          a = project(-3, i / 10, c.zd); b = project(DAYS + 4, i / 10, c.zd);
-          if (Math.min(a[1], b[1]) > H + 40 || Math.max(a[1], b[1]) < -40) continue;
-          ctx.strokeStyle = rgba([255, 255, 255], 0.075 * c.a); line(a, b);
-        }
-
-        // points on the line, front edge and back edge
-        var pts = [];
-        for (i = 0; i <= N; i++) {
-          var d0 = i / SUB;
-          pts.push({ d: d0, v: vals[i], f: project(d0, vals[i], 0), k: project(d0, vals[i], c.zd) });
-        }
-        // strength of a stretch: lit once reached, softer towards the text side of the screen
-        function strength(d, x) {
-          var on = d < day ? 1 : rest;
-          return on * c.a * lerp(c.left, 1, ease((x - W * 0.12) / (c.ax - W * 0.12 || 1)));
-        }
-        var end = Math.min(drawn, rest > 0.02 ? DAYS : day);
-
-        // day posts down to the floor + soft curtain under the line
-        for (i = 0; i < N; i++) {
-          var p = pts[i], q = pts[i + 1];
-          if (p.d >= end) break;
-          if (q.f[0] < -60 || p.f[0] > W + 60) continue;
-          var t1 = clamp((end - p.d) * SUB, 0, 1);
-          var qf = t1 < 1 ? project(lerp(p.d, q.d, t1), lerp(p.v, q.v, t1), 0) : q.f;
-          var qk = t1 < 1 ? project(lerp(p.d, q.d, t1), lerp(p.v, q.v, t1), c.zd) : q.k;
-          var al = strength(p.d, (p.f[0] + qf[0]) / 2);
-          if (al < 0.004) continue;
-          var g0 = project(p.d, 0, 0), g1 = project(q.d, 0, 0);
-          var top = Math.min(p.f[1], qf[1]), bot = Math.min(Math.max(g0[1], g1[1]), top + H * 0.62);
-          var cg = ctx.createLinearGradient(0, top, 0, bot);
-          cg.addColorStop(0, rgba([150, 12, 42], 0.4 * al)); cg.addColorStop(1, rgba([60, 4, 18], 0));
-          ctx.fillStyle = cg;
-          ctx.beginPath(); ctx.moveTo(p.f[0], p.f[1]); ctx.lineTo(qf[0], qf[1]); ctx.lineTo(lerp(g0[0], g1[0], t1), g1[1]); ctx.lineTo(g0[0], g0[1]); ctx.fill();
-          if (i % SUB === 0 && i) {
-            var pg = ctx.createLinearGradient(0, p.f[1], 0, bot);
-            pg.addColorStop(0, rgba(ROSE, 0.4 * al)); pg.addColorStop(1, rgba(ROSE, 0));
-            ctx.strokeStyle = pg; ctx.lineWidth = 1; line(p.f, [g0[0], bot]);
-          }
-
-          // the ribbon: every stretch is a folded facet that catches light when it rises
-          var slope = (q.v - p.v) * SUB * 9, lit = clamp(0.38 + slope * 1.05, 0, 1);
-          var col = lit < 0.4 ? mix(FALL, FLAT, lit / 0.4) : lit < 0.8 ? mix(FLAT, RISE, (lit - 0.4) / 0.4) : mix(RISE, HOT, (lit - 0.8) / 0.2 * 0.55);
-          var fg = ctx.createLinearGradient((p.f[0] + qf[0]) / 2, (p.f[1] + qf[1]) / 2, (p.k[0] + qk[0]) / 2, (p.k[1] + qk[1]) / 2);
-          fg.addColorStop(0, rgba(col, al)); fg.addColorStop(1, rgba(mix(col, [20, 3, 8], 0.62), al));
-          ctx.fillStyle = fg; ctx.strokeStyle = fg; ctx.lineWidth = 0.8;
-          ctx.beginPath(); ctx.moveTo(p.f[0], p.f[1]); ctx.lineTo(qf[0], qf[1]); ctx.lineTo(qk[0], qk[1]); ctx.lineTo(p.k[0], p.k[1]); ctx.closePath(); ctx.fill(); ctx.stroke();
-        }
-        // bright leading edge, warming from rose to gold
-        for (i = 0; i < N; i++) {
-          p = pts[i]; q = pts[i + 1];
-          if (p.d >= end) break;
-          if (q.f[0] < -60 || p.f[0] > W + 60) continue;
-          t1 = clamp((end - p.d) * SUB, 0, 1);
-          qf = t1 < 1 ? project(lerp(p.d, q.d, t1), lerp(p.v, q.v, t1), 0) : q.f;
-          al = strength(p.d, (p.f[0] + qf[0]) / 2);
-          var ec = mix(ROSE, GOLD, ease((p.d - (finale ? 12 : day - 5)) / (finale ? 18 : 5)));
-          ctx.strokeStyle = rgba(ec, 0.16 * al); ctx.lineWidth = 9 * p.f[2]; line(p.f, qf);
-          ctx.strokeStyle = rgba(ec, al); ctx.lineWidth = 2.4 * p.f[2]; line(p.f, qf);
-        }
-        // the road ahead: dashed
-        if (rest < 0.5 && day < DAYS) {
-          ctx.setLineDash([3, 9]); ctx.lineWidth = 1.6; ctx.strokeStyle = rgba(GOLD, 0.5 * c.a * (1 - rest * 2));
-          ctx.beginPath(); m = project(day, valAt(day), 0); ctx.moveTo(m[0], m[1]);
-          for (i = Math.ceil(day * SUB); i <= Math.min(N, (day + 9) * SUB); i++) ctx.lineTo(pts[i].f[0], pts[i].f[1]);
-          ctx.stroke(); ctx.setLineDash([]);
-        }
-
-        // the head of the line
-        var hd = rest > 0.5 ? end : day, ha = (rest > 0.5 ? rest : 1 - rest) * Math.min(1, c.a * 1.5);
-        if (hd > 0) {
-          m = project(hd, valAt(hd), 0);
-          var r = (wide ? 5.5 : 4.5) * Math.max(1, m[2]);
-          var gl = ctx.createRadialGradient(m[0], m[1], 0, m[0], m[1], r * 9);
-          gl.addColorStop(0, rgba(GOLD, 0.5 * ha)); gl.addColorStop(1, rgba(GOLD, 0));
-          ctx.fillStyle = gl; ctx.fillRect(m[0] - r * 9, m[1] - r * 9, r * 18, r * 18);
-          ctx.strokeStyle = rgba(GOLD, (1 - pulse) * 0.8 * ha); ctx.lineWidth = 1.5;
-          ctx.beginPath(); ctx.arc(m[0], m[1], r * (1 + pulse * 3.6), 0, 7); ctx.stroke();
-          ctx.fillStyle = rgba([255, 246, 228], ha); ctx.beginPath(); ctx.arc(m[0], m[1], r, 0, 7); ctx.fill();
-        }
-
-        // the line steps back softly behind small text so every word stays easy to read
-        var sy = window.scrollY, off = 6000;
-        ctx.save(); ctx.globalCompositeOperation = "destination-out"; ctx.fillStyle = "rgba(0,0,0,.8)";
-        ctx.shadowColor = "rgba(0,0,0,.8)"; ctx.shadowBlur = 48 * dpr; ctx.shadowOffsetX = off * dpr;
-        quiet.forEach(function (r) { if (r.y + r.h > sy - 40 && r.y < sy + H + 40) ctx.fillRect(r.x - 10 - off, r.y - 8 - sy, r.w + 20, r.h + 16); });
-        ctx.restore();
-
-        // finale: the sections you passed, pinned to the day you passed them
-        if (finale > 0.02 && c.a > 0.3) {
-          ctx.font = "600 " + (wide ? 14 : 12) + "px 'Plus Jakarta Sans', sans-serif"; ctx.textAlign = "center";
-          var lastX = -999;
-          marks.forEach(function (mk, n) {
-            m = project(mk.day, valAt(mk.day), 0);
-            if (m[0] - lastX < (wide ? 96 : 74)) return;
-            var up = (wide ? 62 : 40) + Math.max(0, m[1] - project(mk.day, valAt(mk.day), c.zd)[1]);
-            var ly = m[1] - up - 24;
-            if (ly < copyBox.b + 6 && m[0] - 40 < copyBox.r) return;
-            lastX = m[0];
-            var show = ease(finale * 2.2 - n * 0.16) * clamp((c.a - 0.3) / 0.6, 0, 1), half = ctx.measureText(mk.name).width / 2 + 10;
-            ctx.strokeStyle = rgba(GOLD, 0.75 * show); ctx.lineWidth = 1; line(m, [m[0], m[1] - up * show]);
-            ctx.fillStyle = rgba(GOLD, show); ctx.beginPath(); ctx.arc(m[0], m[1], 3.5, 0, 7); ctx.fill();
-            ctx.fillStyle = rgba([255, 255, 255], show); ctx.fillText(mk.name, clamp(m[0], half, W - half), m[1] - up * show - 9);
-          });
-        }
-      }
-
       // ---------- ticker tape ----------
       var tapes = Array.prototype.map.call(document.querySelectorAll(".tape-row"), function (row) {
         var track = row.querySelector(".tape-track"), html = track.innerHTML;
@@ -1345,40 +1508,83 @@
         mouse.x = e.clientX / innerWidth - 0.5; mouse.y = e.clientY / innerHeight - 0.5;
       }, { passive: true });
 
-      var camY = window.scrollY, lastY = camY, vel = 0, t0 = performance.now(), lastT = t0;
-      function render(now, y, drawn) {
-        var day = dayAt(y), dive = ease(y / yDive), out = ease((y - yTop) / (yFull - yTop));
-        c = out > 0 ? blend(followShot(day), finalShot(), out) : blend(heroShot(), followShot(day), dive);
-        if (reduceMotion) { // still version: no camera moves, just the full line, quiet behind the text sections
-          dive = dive > 0.5 ? 1 : 0; out = y > yTop + H * 0.2 ? 1 : 0;
-          c = dive ? finalShot() : heroShot();
-          if (dive) { drawn = day = DAYS; if (!out) c.a = 0.28; }
-        }
-        c.a *= 1 - 0.88 * ease((y - yEnd) / (H * 0.6));
-        c.yaw += mouse.sx * 0.16; c.pitch += mouse.sy * 0.08;
-        drawScene(day, 1 - dive, drawn, reduceMotion ? 0 : (now % 2200) / 2200, out);
+      if (!finePointer && !reduceMotion) { // phones: tilting the phone looks around (it re-centres slowly)
+        var rest0 = null;
+        window.addEventListener("deviceorientation", function (e) {
+          if (e.gamma === null || e.beta === null) return;
+          if (!rest0) rest0 = [e.gamma, e.beta];
+          rest0[0] += (e.gamma - rest0[0]) * 0.01; rest0[1] += (e.beta - rest0[1]) * 0.01;
+          mouse.x = clamp((e.gamma - rest0[0]) / 40, -0.5, 0.5); mouse.y = clamp((e.beta - rest0[1]) / 40, -0.5, 0.5);
+        });
+      }
 
-        // flags ride on the hero line
-        flags.forEach(function (f, i) {
-          var o = clamp((drawn - f.day) / 1.5, 0, 1) * clamp(1 - dive * 6, 0, 1);
-          f.el.style.opacity = o.toFixed(2);
-          if (o) { var q = project(f.day, valAt(f.day), 0); f.el.style.transform = "translate3d(" + q[0].toFixed(1) + "px," + q[1].toFixed(1) + "px,0)"; }
+      var flags = all(".hero .flag").map(function (el) { return { el: el, day: +el.dataset.day }; });
+      function pin(tag, day, o, dy) {
+        tag.style.opacity = o.toFixed(2);
+        if (o > 0) { var q = project(linePoint(day, 1)); tag.style.transform = "translate3d(" + q[0].toFixed(1) + "px," + (q[1] + (dy || 0)).toFixed(1) + "px,0)"; }
+      }
+
+      var camY = window.scrollY, lastY = camY, vel = 0, t0 = performance.now(), lastT = t0, lastEye = null;
+      function render(now, y, drawn, dt) {
+        var day = dayAt(y), dive = ease(y / (H * 0.55)), out = ease((y - yTop) / (yFull - yTop));
+        if (reduceMotion) { // still version: no camera moves, just the full line, quiet behind the text sections
+          dive = y > H * 0.5 ? 1 : 0; out = y > yTop + H * 0.2 ? 1 : 0;
+          C = blend(dive ? finalCam : heroCam, dive ? finalCam : heroCam, 0);
+          if (dive) { day = DAYS; if (!out) C.a = 0.28; }
+        } else if (pen) { C = blend(heroCam, finalCam, dive); C.a = Math.max(1 - dive * 0.8, out); if (dive > 0.5) day = DAYS; }
+        else C = shotAt(y, day);
+        C.a *= 1 - 0.9 * ease((y - yEnd) / (H * 0.6));
+        C.az += mouse.sx * lerp(0.3, 0.1, C.R); C.el += mouse.sy * lerp(0.14, 0.06, C.R);
+        C.fov *= 1 + clamp(Math.abs(vel) / 9000, 0, 0.16) * C.R; // speed stretches the view
+        setCamera();
+        var rush = lastEye && dt ? eye.map(function (v, i) { return clamp((v - lastEye[i]) / dt * 0.045, -2.4, 2.4) * C.R; }) : null;
+        lastEye = eye.slice();
+        var end = Math.min(drawn, DAYS), lead = Math.min(day + C.ahead, DAYS);
+        var st = { day: lead, rest: Math.max(1 - dive, out), end: drawn >= DAYS ? DAYS + 1 : drawn, grow: reduceMotion ? 1 : ease((now - t0) / 2400), t: reduceMotion ? 0.6 : (now - t0) / 1000, orbDay: lerp(end, lead, dive), orbA: drawn > 0.05 ? 1 : 0, vel: rush };
+        if (pen) drawFlat(st); else if (!lost) drawWorld(st);
+        if (riding) moveSigns();
+
+        // labels ride on the line: three in the hero, every section at the end
+        flags.forEach(function (f) { pin(f.el, f.day, clamp((drawn - f.day) / 1.5, 0, 1) * clamp(1 - dive * 6, 0, 1)); });
+        var lastX = -999, fade = clamp((C.a - 0.3) / 0.6, 0, 1);
+        marks.forEach(function (m, n) {
+          var o = ease(out * 2.4 - 0.9 - n * 0.1) * fade;
+          if (o > 0) {
+            var q = project(linePoint(m.day, 1)), gap = wide ? 96 : 74;
+            if (q[0] - lastX < gap || (q[1] - 96 < copyBox.b && q[0] - 50 < copyBox.r)) o = 0; else lastX = q[0];
+          }
+          pin(m.el, m.day, o);
         });
 
         // ruler: which day of the 30 the visitor has reached
-        ruler.classList.toggle("on", y > yDive * 0.45);
+        ruler.classList.toggle("on", y > H * 0.35);
         day = dayAt(y);
         ruler.style.setProperty("--p", ((day - 1) / (DAYS - 1)).toFixed(4));
-        if (Math.floor(day) !== shownDay) { shownDay = Math.floor(day); rulerTag.textContent = "Day " + shownDay; }
+        if (Math.floor(day) !== shownDay) {
+          if (sound && shownDay) sound.note(Math.floor(day));
+          shownDay = Math.floor(day); rulerTag.textContent = "Day " + shownDay;
+        }
+      }
+
+      // keeps it smooth on every phone: if frames get slow, the picture gets a little softer,
+      // and if that is still not enough the page changes to the light version before the ride starts
+      var slowSum = 0, slowN = 0;
+      function keepSmooth(ms) {
+        slowSum += ms; if (++slowN < 45 && slowSum < 1200) return;
+        var avg = slowSum / slowN; slowSum = slowN = 0;
+        if (avg > 23 && quality > 0.45) quality = Math.max(0.45, quality * clamp(20 / avg, 0.55, 0.85));
+        else if (avg > 60 && window.scrollY < rideTop) { goFlat(); measureAll(); }
       }
       function frame(now) {
-        var dt = Math.min(now - lastT, 64) / 1000; lastT = now;
+        var ms = now - lastT, dt = Math.min(ms, 64) / 1000; lastT = now;
+        if (gl && ms < 400 && now - t0 > 1500) keepSmooth(ms);
         var y = window.scrollY;
         vel += ((y - lastY) / Math.max(dt, 0.001) - vel) * 0.12; lastY = y;
         camY += (y - camY) * (1 - Math.pow(0.0006, dt));
         if (Math.abs(y - camY) < 0.3) camY = y;
         mouse.sx += (mouse.x - mouse.sx) * 0.06; mouse.sy += (mouse.y - mouse.sy) * 0.06;
-        render(now, camY, DAYS * ease((now - t0 - 250) / 2600));
+        render(now, camY, DAYS * ease((now - t0 - 250) / 2600), dt);
+        if (sound) sound.move(now, vel);
 
         // tape: always running, faster (or backwards) with the scroll
         var boost = clamp(vel * 0.35, -900, 900);
@@ -1389,8 +1595,69 @@
         });
         requestAnimationFrame(frame);
       }
+
+      // ---------- 8D sound: off until the visitor turns it on ----------
+      // Made live in the browser, no audio files. A soft chord and a tune circle around the
+      // listener's head, the wind follows the scroll, and each new day plays the next note up.
+      var sound = null, soundBtn = $("soundBtn"), AC = window.AudioContext || window.webkitAudioContext;
+      function makeSound() {
+        var a = new AC(), out = a.createGain(), soft = a.createDynamicsCompressor(), next = 0, beat = 0;
+        out.gain.value = 0; out.connect(soft); soft.connect(a.destination);
+        function spot() {
+          var n = a.createPanner(); n.panningModel = "HRTF"; n.refDistance = 1;
+          if (a.createStereoPanner) { n.side = a.createStereoPanner(); n.connect(n.side); n.side.connect(out); } else n.connect(out);
+          return n;
+        }
+        function place(n, ang, r, h) {
+          var x = Math.cos(ang) * r, z = Math.sin(ang) * r;
+          if (n.positionX) { n.positionX.value = x; n.positionY.value = h; n.positionZ.value = z; } else n.setPosition(x, h, z);
+          if (n.side) n.side.pan.value = Math.cos(ang) * 0.6;
+        }
+        function gain(v, to) { var g = a.createGain(); g.gain.value = v; g.connect(to); return g; }
+        var pad = spot(), tune = spot(), air = spot(), echo = a.createDelay(1), back = gain(0.38, echo);
+        echo.delayTime.value = 0.36; echo.connect(back); echo.connect(tune);
+        var warm = a.createBiquadFilter(); warm.type = "lowpass"; warm.frequency.value = 620; warm.connect(gain(0.5, pad));
+        [110, 164.81, 220, 277.18, 329.63].forEach(function (f, i) {
+          [-4, 4].forEach(function (cents) { var o = a.createOscillator(); o.type = i ? "triangle" : "sine"; o.frequency.value = f; o.detune.value = cents; o.connect(gain(i ? 0.07 : 0.16, warm)); o.start(); });
+        });
+        var len = a.sampleRate * 2, buf = a.createBuffer(1, len, a.sampleRate), data = buf.getChannelData(0);
+        for (var i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+        var wind = a.createBufferSource(), band = a.createBiquadFilter(), gust = gain(0, air);
+        wind.buffer = buf; wind.loop = true; band.type = "bandpass"; band.Q.value = 0.8; band.frequency.value = 500; wind.connect(band); band.connect(gust); wind.start();
+        var SCALE = [0, 2, 4, 7, 9]; // A major pentatonic: every step sounds good after any other
+        function pluck(step, when, vol) {
+          var o = a.createOscillator(), g = a.createGain(); o.type = "sine";
+          o.frequency.value = 220 * Math.pow(2, Math.floor(step / 5) + SCALE[step % 5] / 12);
+          g.gain.setValueAtTime(0, when); g.gain.linearRampToValueAtTime(vol, when + 0.012); g.gain.exponentialRampToValueAtTime(0.0005, when + 0.9);
+          o.connect(g); g.connect(tune); g.connect(echo); o.start(when); o.stop(when + 1);
+        }
+        return {
+          ctx: a,
+          fade: function (on) { out.gain.cancelScheduledValues(a.currentTime); out.gain.setTargetAtTime(on ? 0.85 : 0, a.currentTime, on ? 0.5 : 0.12); },
+          note: function (day) { pluck(4 + Math.floor(day / 3), a.currentTime + 0.01, 0.16); },
+          move: function (now, v) {
+            var turn = now * 0.00078; // one full circle every 8 seconds
+            place(tune, turn, 1.3, 0.2); place(pad, turn - 0.7, 1.5, 0); place(air, turn + Math.PI, 1.2, 0.5);
+            var rush = clamp(Math.abs(v) / 4000, 0, 1);
+            gust.gain.setTargetAtTime(0.02 + rush * 0.3, a.currentTime, 0.12); band.frequency.setTargetAtTime(420 + rush * 1500, a.currentTime, 0.15);
+            if (next < a.currentTime) next = a.currentTime + 0.05;
+            while (next < a.currentTime + 0.2) { pluck([0, 2, 4, 7, 5, 3, 4, 2][beat % 8] + (beat % 32 > 15 ? 2 : 0), next, beat % 4 ? 0.06 : 0.1); beat++; next += 0.36; }
+          }
+        };
+      }
+      if (AC && !reduceMotion) {
+        soundBtn.hidden = false;
+        var playing = false, engine = null;
+        soundBtn.addEventListener("click", function () {
+          playing = !playing; engine = engine || makeSound(); sound = playing ? engine : null;
+          if (playing) engine.ctx.resume();
+          engine.fade(playing); soundBtn.setAttribute("aria-pressed", String(playing));
+        });
+        document.addEventListener("visibilitychange", function () { if (engine) { if (document.hidden) engine.ctx.suspend(); else if (playing) engine.ctx.resume(); } });
+      }
+
       if (reduceMotion) {
-        var still = function () { render(0, window.scrollY, DAYS); };
+        var still = function () { render(0, window.scrollY, DAYS, 0); };
         still(); window.addEventListener("scroll", still, { passive: true }); window.addEventListener("resize", still);
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(still);
       } else requestAnimationFrame(frame);

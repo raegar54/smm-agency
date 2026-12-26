@@ -4,21 +4,27 @@ A single-page, mobile-friendly website for an e-commerce & social media growth a
 Everything (HTML, CSS, JS) is in **`index.html`**, so there is no build step.
 
 ## Sections
-- Hero with the full 3D growth line, then a ticker tape of marketplaces and services
-- Services (account setup, listings, creatives, ads, social media, account health)
+- Hero with the 3D growth line and city, then a ticker tape of marketplaces and services
+- Services, shown as a 3D ride (account setup, listings, creatives, ads, social media, account health)
 - 4 plans: **Basic ₹10,999 · Grow ₹15,999 · Plus ₹21,999 · Advanced ₹28,999** (30 days each, no GST added)
 - Full feature comparison table
 - How it works, Why choose us, FAQ
 - Contact: Raghwendra (+91 72751 98910, raghwendrasingh408@gmail.com) and Shivam (+91 73984 45880, yesterdayinsance@gmail.com): call, WhatsApp and email
 - Enquiry form that opens WhatsApp with the customer's details pre-filled (no server needed)
 
-## The idea: the page is a growth chart
-- One 3D growth line, 30 days long like every plan, runs behind the whole page (`<canvas id="climbChart">`, drawn by the script block titled **THE CLIMB**)
-- Hero: the full line. Scrolling dives to day 1 and follows the line up. The end pulls back to show the whole climb, with each section pinned to it
+## The idea: you ride the growth line
+One real 3D world runs behind the whole page: a growth line, 30 days long like every plan, over a city of day towers. It is drawn live with WebGL2 in `<canvas id="climbChart">`, with no libraries. The script block is titled **THE CLIMB**.
+
+- **Hero:** the whole line and city, seen from the side. Move the mouse (or tilt an Android phone) to look around
+- **Services:** the camera drops onto the line and the visitor rides it like a roller coaster. Each service is a billboard beside the track, and day numbers are painted on the track. "Skip the ride" jumps to the plans
+- **Plans to FAQ:** the camera circles the line to a new angle for every section
+- **End:** it pulls back to show the whole climb, with each section pinned to its day
+- **8D sound:** a button in the header, off by default. Music circles the listener's head, wind follows the scroll speed, and each new day plays a note. It is made live in the browser, with no audio files
 - A 30-day ruler under the header shows which day the visitor has reached
-- The four plans stand as a staircase with a line running over them, and the four steps are drawn as real stairs
-- The line dims behind small text, and visitors who turn on "reduce motion" get a still version
-- To change the shape of the line, edit `trend()` and the `wob` numbers in the script
+
+**It adapts by itself:** picture sharpness drops if a phone is slow. Visitors who turn on "reduce motion" get a still version with a plain services list. Browsers without WebGL2 get a simpler flat line.
+
+To change the shape of the line, edit `trend()` and the `wob` numbers. To change the hills and curves of the ride, edit `hill()` and `curve()` in **both** places (JavaScript and the `VS` shader text), because they must match.
 
 ## Common edits (all in `index.html`)
 | What | Where to look |
