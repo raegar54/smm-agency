@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Growvia Digital — E-commerce & Social Media Growth Agency</title>
-  <meta name="claude:search" content="A one-page website for an e-commerce and social media growth agency, in black and maroon with a rotating 3D globe, running tickers and 3D scroll effects. Visitors read about marketplace services, compare four 30-day plans, and contact the team by call, WhatsApp or email. Like an agency landing page or pricing page." />
+  <meta name="claude:search" content="A one-page website for an e-commerce and social media growth agency, in black and maroon. The page itself is a growth chart: a folded 3D ribbon line climbs from day 1 to day 30 behind the content as the visitor scrolls. Visitors read about marketplace services, compare four 30-day plans, and contact the team by call, WhatsApp or email. Like an agency landing page or pricing page." />
   <meta name="description" content="Growvia Digital helps sellers grow on Amazon, Flipkart, Meesho, Myntra and social media — account setup, listings, creatives, ads and reports. Plans from ₹10,999." />
   <meta name="theme-color" content="#070707" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23800020'/%3E%3Cstop offset='1' stop-color='%23c2243f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M16 42l12-12 8 8 12-14' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -36,11 +36,11 @@
       --muted: #a89a9e;
       --line: rgba(255, 255, 255, .08);
       --line-2: rgba(255, 255, 255, .14);
-      --radius: 18px;
+      --radius: 8px;
+      --display: "Gloock", "Playfair Display", Georgia, serif;
       --shadow-sm: 0 2px 10px rgba(0, 0, 0, .35);
       --shadow: 0 24px 60px -24px rgba(0, 0, 0, .8);
       --grad: linear-gradient(120deg, #800020 0%, #c2243f 100%);
-      --grad-text: linear-gradient(120deg, #ff8a9b 0%, #e0566f 45%, #ecc073 100%);
       --container: 1180px;
     }
 
@@ -62,32 +62,25 @@
     ::selection { background: var(--maroon-400); color: #fff; }
 
     .container { width: min(var(--container), 100% - 40px); margin-inline: auto; }
-    .section { padding: 96px 0; position: relative; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-      color: var(--rose-light);
-    }
-    .eyebrow::before { content: ""; width: 22px; height: 2px; background: currentColor; border-radius: 2px; }
-    .section-head { max-width: 680px; margin-bottom: 52px; }
-    .section-head.center { margin-inline: auto; text-align: center; }
-    .section-head.center .eyebrow::after { content: ""; width: 22px; height: 2px; background: currentColor; border-radius: 2px; }
-    .section-head h2 { font-size: clamp(30px, 4vw, 44px); font-weight: 800; margin: 14px 0 14px; }
-    .section-head p { color: var(--muted); font-size: 17px; }
-    .grad-text { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .section { padding: 150px 0; position: relative; }
+    .section-head { max-width: 720px; margin-bottom: 64px; }
+    .section-head h2, .climb h2, .contact-info h2 { font-family: var(--display); font-weight: 400; letter-spacing: -.012em; line-height: 1.06; word-spacing: .11em; text-wrap: balance; }
+    .section-head h2 { font-size: clamp(36px, 5vw, 62px); margin: 0 0 20px; }
+    .section-head p { color: #b9adb0; font-size: 18px; max-width: 58ch; }
 
     /* ---------- Buttons ---------- */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      padding: 14px 24px; border-radius: 999px; font-weight: 700; font-size: 15px;
+      padding: 15px 26px; border-radius: var(--radius); font-weight: 700; font-size: 15px;
       border: 1.5px solid transparent; cursor: pointer; font-family: inherit;
       transition: transform .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
       white-space: nowrap;
     }
     .btn svg { width: 18px; height: 18px; flex: none; }
     .btn:hover { transform: translateY(-2px); }
-    .btn-primary, .btn-blue { background: var(--grad); color: #fff; box-shadow: 0 12px 28px -12px rgba(194, 36, 63, .9); }
-    .btn-primary:hover, .btn-blue:hover { box-shadow: 0 16px 34px -12px rgba(194, 36, 63, 1); }
+    .btn-primary, .btn-blue { background: var(--grad); color: #fff; }
+    .btn-primary:hover, .btn-blue:hover { background: linear-gradient(120deg, #9a0f33 0%, #d6304c 100%); }
+    :where(a, button, summary, input, select, textarea):focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
     .btn-ghost { border-color: var(--line-2); color: #fff; }
     .btn-ghost:hover { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .3); }
     .btn-outline { border-color: var(--line-2); color: #fff; background: transparent; }
@@ -100,10 +93,10 @@
       position: fixed; inset: 0 0 auto 0; z-index: 50;
       transition: background .3s ease, box-shadow .3s ease, backdrop-filter .3s ease;
     }
-    .header.scrolled { background: rgba(7, 7, 7, .86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 rgba(194, 36, 63, .35), 0 8px 24px rgba(0, 0, 0, .4); }
+    .header.scrolled { background: rgba(7, 7, 7, .86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 rgba(255, 255, 255, .08); }
     .nav { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 24px; }
     .logo { display: inline-flex; align-items: center; gap: 10px; color: #fff; }
-    .logo-mark { width: 38px; height: 38px; border-radius: 11px; background: var(--grad); display: grid; place-items: center; flex: none; box-shadow: 0 6px 18px -6px rgba(194, 36, 63, .8); }
+    .logo-mark { width: 38px; height: 38px; border-radius: var(--radius); background: var(--grad); display: grid; place-items: center; flex: none; }
     .logo-mark svg { width: 22px; height: 22px; }
     .logo-text { display: flex; flex-direction: column; line-height: 1; }
     .logo-text strong { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
@@ -123,96 +116,31 @@
         radial-gradient(900px 560px at 88% 8%, rgba(160, 18, 50, .45), transparent 60%),
         radial-gradient(700px 520px at -5% 105%, rgba(128, 0, 32, .4), transparent 60%),
         var(--black);
-      padding: 150px 0 110px;
-    }
-    .hero::before {
-      content: ""; position: absolute; inset: 0;
-      background-image: linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%);
-      -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%);
-      pointer-events: none;
+      min-height: max(640px, 100vh); min-height: max(640px, 100svh); display: grid; padding: 120px 0 38px;
     }
     .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 220px; background: linear-gradient(180deg, rgba(7, 7, 7, 0), var(--black)); pointer-events: none; }
-    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.08fr .92fr; gap: 64px; align-items: center; }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 14px;
-      border-radius: 999px; background: rgba(128, 0, 32, .22); border: 1px solid rgba(224, 86, 111, .35);
-      font-size: 13.5px; font-weight: 600; color: rgba(255, 255, 255, .92);
-    }
-    .hero-badge .dot { background: var(--rose); animation-name: pulse-rose; }
-    .hero h1 { font-size: clamp(38px, 5.4vw, 64px); font-weight: 800; margin: 22px 0 20px; }
-    .hero-lead { font-size: 18px; color: rgba(255, 255, 255, .72); max-width: 560px; }
-    .hero-points { display: grid; gap: 12px; margin: 28px 0 34px; }
-    .hero-points li { display: flex; align-items: center; gap: 12px; font-weight: 600; color: rgba(255, 255, 255, .92); }
-    .tick { width: 24px; height: 24px; border-radius: 50%; background: rgba(224, 86, 111, .18); color: var(--rose-light); display: grid; place-items: center; flex: none; }
-    .tick svg { width: 14px; height: 14px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
-
-    .platforms { margin-top: 44px; }
-    .platforms p { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .45); margin-bottom: 14px; }
-    .platform-list { display: flex; flex-wrap: wrap; gap: 10px; }
-    .platform-list li { padding: 8px 14px; border-radius: 10px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line-2); font-weight: 700; font-size: 14px; color: rgba(255, 255, 255, .86); }
-
-    /* Hero visual (dashboard mock) */
-    .hero-visual { position: relative; }
-    .dash {
-      position: relative; background: linear-gradient(180deg, #1a1215, #110d0e); color: var(--text); border-radius: 24px; padding: 24px;
-      border: 1px solid rgba(224, 86, 111, .22);
-      box-shadow: 0 40px 90px -30px rgba(128, 0, 32, .7), 0 0 0 1px rgba(0, 0, 0, .4); transform: rotate(-1.5deg);
-    }
-    .dash-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-    .dash-top h4 { font-size: 16px; font-weight: 800; }
-    .dash-top small { display: block; color: var(--muted); font-size: 12.5px; font-weight: 600; margin-top: 2px; }
-    .pill { font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 999px; background: rgba(224, 86, 111, .16); color: var(--rose-light); }
-    .chart { height: 150px; display: flex; align-items: flex-end; gap: 10px; padding: 14px 14px 0; border-radius: 14px; background: linear-gradient(180deg, rgba(128, 0, 32, .12), rgba(128, 0, 32, .28)); border: 1px solid var(--line); position: relative; overflow: hidden; }
-    .chart::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px); background-size: 100% 36px; }
-    .bar { flex: 1; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, #e0566f, #800020); position: relative; transform-origin: bottom; animation: grow 1.2s cubic-bezier(.2, .8, .2, 1) both; }
-    .bar:nth-child(odd) { background: linear-gradient(180deg, #ecc073, #a8732a); }
-    .bar:nth-child(1) { height: 26%; animation-delay: .1s; } .bar:nth-child(2) { height: 34%; animation-delay: .18s; }
-    .bar:nth-child(3) { height: 31%; animation-delay: .26s; } .bar:nth-child(4) { height: 46%; animation-delay: .34s; }
-    .bar:nth-child(5) { height: 52%; animation-delay: .42s; } .bar:nth-child(6) { height: 64%; animation-delay: .5s; }
-    .bar:nth-child(7) { height: 74%; animation-delay: .58s; } .bar:nth-child(8) { height: 90%; animation-delay: .66s; }
-    @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-    .dash-rows { display: grid; gap: 12px; margin-top: 18px; }
-    .dash-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); background: rgba(255, 255, 255, .02); border-radius: 14px; }
-    .dash-ico { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; flex: none; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-rows: 1fr auto; gap: 32px; }
+    .hero-copy { align-self: center; max-width: 740px; }
+    .hero-kicker { font-size: 15px; font-weight: 600; color: var(--gold-light); }
+    .hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(39px, min(5.7vw, 10.4vh), 82px); line-height: 1.03; letter-spacing: -.015em; word-spacing: .07em; margin: 18px 0 24px; }
+    .hero-lead { font-size: 18px; color: rgba(255, 255, 255, .78); max-width: 46ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+    .hero-cue { display: flex; align-items: center; gap: 14px; font-size: 14.5px; font-weight: 500; color: rgba(255, 255, 255, .66); }
+    .hero-cue b { color: #fff; font-weight: 700; }
+    .hero-cue svg { width: 18px; height: 18px; flex: none; color: var(--gold-light); transform: rotate(90deg); animation: nudge 2.2s ease-in-out infinite; }
+    @keyframes nudge { 0%, 100% { translate: 0 -3px; } 50% { translate: 0 4px; } }
+    .dash-ico { width: 36px; height: 36px; border-radius: var(--radius); display: grid; place-items: center; flex: none; }
     .dash-ico svg { width: 18px; height: 18px; }
-    .dash-row .grow { flex: 1; min-width: 0; }
-    .dash-row strong { font-size: 14px; display: block; }
-    .progress { height: 6px; background: rgba(255, 255, 255, .08); border-radius: 6px; margin-top: 7px; overflow: hidden; }
-    .progress i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #a3162f, #e0566f, #ecc073); }
-    .status { font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px; }
-    .status.good { background: rgba(74, 222, 128, .14); color: var(--green); }
-    .status.live { background: rgba(217, 165, 74, .16); color: var(--gold-light); }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); flex: none; }
+    .tick { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; flex: none; }
 
-    .float-chip {
-      position: absolute; display: flex; align-items: center; gap: 10px; padding: 12px 16px;
-      background: #1d1518; color: #fff; border-radius: 14px; font-size: 13.5px; font-weight: 700;
-      border: 1px solid var(--line-2);
-      box-shadow: 0 20px 40px -14px rgba(0, 0, 0, .8); animation: bob 5s ease-in-out infinite;
-    }
-    .float-chip small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 600; }
-    .float-chip .dash-ico { width: 32px; height: 32px; }
-    .chip-1 { top: -26px; right: -18px; }
-    .chip-2 { bottom: -28px; left: -30px; animation-delay: -2.5s; }
-    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); flex: none; animation: pulse 1.8s infinite; }
-    @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
-    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, .55); } 70% { box-shadow: 0 0 0 10px rgba(74, 222, 128, 0); } 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); } }
-    @keyframes pulse-rose { 0% { box-shadow: 0 0 0 0 rgba(224, 86, 111, .6); } 70% { box-shadow: 0 0 0 10px rgba(224, 86, 111, 0); } 100% { box-shadow: 0 0 0 0 rgba(224, 86, 111, 0); } }
-
-    /* ---------- Highlights strip ---------- */
-    .strip { margin-top: -46px; position: relative; z-index: 2; }
-    .strip-inner {
-      display: grid; grid-template-columns: repeat(4, 1fr); background: linear-gradient(180deg, #171113, #110d0f); border-radius: 20px;
-      box-shadow: var(--shadow); border: 1px solid var(--line-2); overflow: hidden;
-    }
-    .strip-item { display: flex; align-items: center; gap: 14px; padding: 24px 26px; }
-    .strip-item + .strip-item { border-left: 1px solid var(--line); }
-    .strip-item .dash-ico { width: 46px; height: 46px; border-radius: 13px; }
-    .strip-item .dash-ico svg { width: 22px; height: 22px; }
-    .strip-item strong { font-size: 18px; font-weight: 800; display: block; line-height: 1.2; color: #fff; }
-    .strip-item span { font-size: 13.5px; color: var(--muted); font-weight: 500; }
+    /* ---------- Facts row ---------- */
+    .facts { position: relative; z-index: 1; padding: 92px 0 0; }
+    .facts-row { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .fact { padding: 4px 28px; border-left: 1px solid var(--line-2); }
+    .fact strong { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(34px, 3.8vw, 50px); line-height: 1.1; color: #fff; }
+    .fact span { font-size: 15px; color: #b9adb0; }
+    .fact strong span { font: inherit; color: inherit; }
 
     /* Icon tints (maroon / rose / gold family) */
     .t-blue { background: rgba(224, 86, 111, .14); color: var(--rose-light); }
@@ -223,20 +151,13 @@
     .t-pink { background: rgba(224, 86, 111, .14); color: var(--rose-light); }
 
     /* ---------- Services ---------- */
-    #services { background: radial-gradient(900px 400px at 50% 0%, rgba(128, 0, 32, .18), transparent 70%), var(--black); }
-    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    .service {
-      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px;
-      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
-    }
-    .service:hover { transform: translateY(-6px); box-shadow: 0 24px 50px -24px rgba(128, 0, 32, .8); border-color: rgba(224, 86, 111, .4); }
-    .service .dash-ico { width: 54px; height: 54px; border-radius: 15px; margin-bottom: 22px; }
-    .service .dash-ico svg { width: 26px; height: 26px; }
-    .service h3 { font-size: 20px; font-weight: 800; margin-bottom: 10px; }
-    .service p { color: var(--muted); font-size: 15.5px; }
-    .service ul { margin-top: 16px; display: grid; gap: 8px; }
-    .service li { display: flex; gap: 10px; font-size: 14.5px; font-weight: 600; color: #ddd2d5; }
-    .service li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--rose); margin-top: 9px; flex: none; }
+    #services { background: radial-gradient(900px 420px at 50% 460px, rgba(128, 0, 32, .18), transparent 70%), var(--black); }
+    .ledger { border-top: 1px solid var(--line-2); }
+    .ledger-row { display: grid; grid-template-columns: 1.05fr 1fr .95fr; gap: 40px; align-items: baseline; padding: 38px 0; border-bottom: 1px solid var(--line-2); }
+    .ledger-row h3 { font-family: var(--display); font-weight: 400; font-size: clamp(26px, 2.9vw, 38px); line-height: 1.1; letter-spacing: -.01em; transition: transform .5s cubic-bezier(.16, .84, .24, 1), color .3s ease; }
+    .ledger-row p { color: #cfc4c7; font-size: 16px; }
+    .ledger-row li { font-size: 15px; font-weight: 600; color: #f0e7e9; padding: 3px 0; }
+    @media (hover: hover) { .ledger-row:hover h3 { transform: translateX(14px); color: var(--gold-light); } }
 
     /* ---------- Pricing ---------- */
     .pricing {
@@ -247,79 +168,88 @@
       border-top: 1px solid rgba(224, 86, 111, .2);
     }
     .pricing .section-head p { color: rgba(255, 255, 255, .7); }
-    .plans { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; align-items: stretch; }
+    .plans { --rise: 46px; position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: stretch; padding-top: 40px; }
+    /* each plan stands one step higher than the last, and the line runs over the top */
+    @media (min-width: 1101px) {
+      .plan.basic { margin: calc(var(--rise) * 3) 0 0; }
+      .plan.grow { margin: calc(var(--rise) * 2) 0 var(--rise); }
+      .plan.plus { margin: var(--rise) 0 calc(var(--rise) * 2); }
+      .plan.advanced { margin: 0 0 calc(var(--rise) * 3); }
+    }
+    .plan-line { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+    .plan-line path { fill: none; stroke: url(#planStroke); stroke-width: 2.5; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.9s cubic-bezier(.3, .1, .2, 1) .25s; }
+    .plan-line circle { fill: var(--gold-light); opacity: 0; transition: opacity .4s ease; }
+    .plan-line.in path { stroke-dashoffset: 0; }
+    .plan-line.in circle { opacity: 1; }
     .plan {
       --accent: #8f8487;
       position: relative; display: flex; flex-direction: column; color: var(--text);
-      background: rgba(14, 10, 11, .88);
+      background: rgba(12, 8, 9, .93);
       border: 1px solid var(--line-2);
-      border-radius: 22px; padding: 30px 26px 28px; border-top: 4px solid var(--accent);
-      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      border-radius: var(--radius); padding: 30px 24px 24px;
       transition: transform .25s ease, box-shadow .25s ease;
     }
     .plan:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -25px rgba(0, 0, 0, .9); }
     .plan.basic { --accent: #8f8487; }
     .plan.grow { --accent: var(--rose); }
-    .plan.plus { --accent: var(--maroon-400); background: linear-gradient(180deg, rgba(128, 0, 32, .35), rgba(14, 10, 11, .92) 45%); border-color: rgba(224, 86, 111, .55); box-shadow: 0 0 0 1px rgba(224, 86, 111, .45), 0 30px 70px -25px rgba(194, 36, 63, .8); }
+    .plan.plus { --accent: #ffc2cc; background: linear-gradient(180deg, #7d0a26, #4b0b1b); border-color: #a3162f; box-shadow: 0 40px 80px -40px rgba(194, 36, 63, .8); }
+    .plan.plus .plan-tag, .plan.plus .price span { color: #f0cfd6; }
+    .plan.plus .price { border-color: rgba(255, 255, 255, .28); }
+    .plan.plus li { color: #fbe9ed; }
     .plan.advanced { --accent: var(--gold); }
-    .ribbon { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: linear-gradient(120deg, #ecc073, #d9a54a); color: #1a0d05; font-size: 12px; font-weight: 800; padding: 6px 14px; border-radius: 999px; letter-spacing: .04em; white-space: nowrap; box-shadow: 0 8px 20px -8px rgba(217, 165, 74, .8); }
-    .plan-name { display: flex; align-items: center; gap: 10px; }
-    .plan-name .dash-ico { width: 40px; height: 40px; border-radius: 12px; }
-    .plan-name h3 { font-size: 21px; font-weight: 800; }
+    .ribbon { margin-left: auto; background: var(--gold-light); color: #1a0d05; font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 4px; white-space: nowrap; }
+    .plan-name { display: flex; align-items: center; gap: 10px; min-height: 30px; }
+    .plan-name h3 { font-family: var(--display); font-size: 27px; font-weight: 400; letter-spacing: 0; }
     .plan-tag { color: var(--muted); font-size: 14px; margin: 12px 0 20px; min-height: 44px; }
-    .price { display: flex; align-items: baseline; gap: 6px; padding-bottom: 20px; border-bottom: 1px dashed var(--line-2); }
-    .price strong { font-size: 38px; font-weight: 800; letter-spacing: -0.03em; color: #fff; }
+    .price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 8px; padding-bottom: 20px; border-bottom: 1px solid var(--line-2); }
+    .price strong { font-family: var(--display); font-size: 42px; font-weight: 400; line-height: 1.15; color: #fff; }
     .price span { color: var(--muted); font-weight: 600; font-size: 14px; }
     .plan ul { display: grid; gap: 11px; margin: 22px 0 26px; flex: 1; }
     .plan li { display: flex; gap: 10px; font-size: 14.5px; font-weight: 500; color: #d9cfd2; }
     .plan li .tick { width: 20px; height: 20px; margin-top: 1px; background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--accent); }
     .plan.basic li .tick { color: #cfc4c7; }
-    .plan.plus li .tick { color: var(--rose-light); }
     .plan li .tick svg { width: 12px; height: 12px; }
     .plan li b { font-weight: 800; color: #fff; }
     .plan .btn { width: 100%; }
-    .plan.plus .btn { background: var(--grad); border-color: transparent; color: #fff; box-shadow: 0 12px 28px -10px rgba(194, 36, 63, .9); }
+    .plan.plus .btn { background: #fff; border-color: transparent; color: #5c0f22; }
+    .plan.plus .btn:hover { background: var(--gold-light); color: #1a0d05; }
     .plans-note { position: relative; text-align: center; color: rgba(255, 255, 255, .6); font-size: 14px; margin-top: 34px; }
     .plans-note a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
     /* ---------- Compare table ---------- */
-    .compare-wrap { background: var(--card); border: 1px solid var(--line-2); border-radius: 22px; box-shadow: var(--shadow-sm); overflow: hidden; }
+    .compare-wrap { background: var(--card); border: 1px solid var(--line-2); border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden; }
     .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .compare { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 820px; font-size: 15px; }
     .compare th, .compare td { padding: 14px 18px; text-align: center; border-bottom: 1px solid var(--line); }
     .compare th:first-child, .compare td:first-child { text-align: left; position: sticky; left: 0; background: var(--card); z-index: 1; width: 34%; font-weight: 600; color: #d9cfd2; }
     .compare thead th { position: sticky; top: 0; background: var(--card); padding: 22px 14px 18px; vertical-align: bottom; border-bottom: 1px solid var(--line-2); }
-    .compare thead th:first-child { z-index: 2; color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+    .compare thead th:first-child { z-index: 2; color: var(--muted); font-size: 14px; font-weight: 600; }
     .col-head { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-    .col-head .badge { width: 34px; height: 6px; border-radius: 6px; margin-bottom: 8px; }
-    .col-head strong { font-size: 17px; font-weight: 800; color: #fff; }
+    .col-head strong { font-family: var(--display); font-size: 21px; font-weight: 400; color: #fff; }
     .col-head span { font-size: 13px; color: var(--muted); font-weight: 600; }
     .compare td:nth-child(4), .compare th:nth-child(4) { background: #1f1215; }
-    .compare .group td { background: var(--maroon-900) !important; text-align: left; font-size: 12.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--rose-light); padding-top: 12px; padding-bottom: 12px; border-bottom-color: rgba(224, 86, 111, .2); }
+    .compare .group td { background: var(--maroon-900) !important; text-align: left; font-size: 14px; font-weight: 700; color: var(--rose-light); padding-top: 12px; padding-bottom: 12px; border-bottom-color: rgba(224, 86, 111, .2); }
     .compare td { font-weight: 700; color: #fff; }
     .yes, .no { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; }
     .yes { background: rgba(74, 222, 128, .14); color: var(--green); }
     .no { background: rgba(248, 113, 113, .12); color: var(--red); }
     .yes svg, .no svg { width: 14px; height: 14px; }
     .compare tr.price-row td { border-bottom: 0; padding-top: 20px; padding-bottom: 22px; }
-    .compare tr.price-row td strong { font-size: 20px; font-weight: 800; color: var(--gold-light); }
+    .compare tr.price-row td strong { font-family: var(--display); font-size: 23px; font-weight: 400; color: var(--gold-light); }
     .compare tbody tr:not(.group):not(.price-row):hover td { background: #1b1618; }
     .compare tbody tr:not(.group):not(.price-row):hover td:nth-child(4) { background: #26161a; }
     .scroll-hint { display: none; text-align: center; font-size: 13px; color: var(--muted); padding: 10px; border-top: 1px solid var(--line); font-weight: 600; }
 
     /* ---------- Process ---------- */
-    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; counter-reset: step; }
-    .step { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 26px; }
-    .step::before {
-      counter-increment: step; content: "0" counter(step);
-      display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 14px;
-      background: var(--maroon); color: #fff; font-weight: 800; font-size: 16px; margin-bottom: 20px;
-    }
-    .step:nth-child(2)::before { background: var(--maroon-500); }
-    .step:nth-child(3)::before { background: var(--maroon-400); }
-    .step:nth-child(4)::before { background: var(--gold); color: #1a0d05; }
-    .step h3 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
-    .step p { color: var(--muted); font-size: 15px; }
+    .steps { --rise: 46px; display: grid; grid-template-columns: repeat(4, 1fr); counter-reset: step; }
+    /* four steps drawn as a real staircase */
+    .step { position: relative; padding: 24px 28px 0 0; border-top: 2px solid var(--gold); margin-top: calc(var(--rise) * var(--up)); }
+    .step + .step { padding-left: 24px; }
+    .step + .step::after { content: ""; position: absolute; left: 0; top: -2px; width: 2px; height: calc(var(--rise) + 2px); background: var(--gold); }
+    .step:nth-child(1) { --up: 3; } .step:nth-child(2) { --up: 2; } .step:nth-child(3) { --up: 1; } .step:nth-child(4) { --up: 0; }
+    .step::before { counter-increment: step; content: counter(step); display: block; font-family: var(--display); font-size: 58px; line-height: 1; color: var(--gold-light); margin-bottom: 18px; }
+    .step h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+    .step p { color: #cfc4c7; font-size: 15.5px; }
 
     /* ---------- Why us ---------- */
     .why {
@@ -327,17 +257,19 @@
       border-top: 1px solid rgba(224, 86, 111, .15); border-bottom: 1px solid rgba(224, 86, 111, .15);
     }
     .why-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: center; }
-    .why-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .why-card { padding: 24px; border-radius: var(--radius); background: rgba(255, 255, 255, .03); border: 1px solid var(--line-2); }
-    .why-card .dash-ico { margin-bottom: 14px; width: 44px; height: 44px; }
-    .why-card h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
-    .why-card p { color: var(--muted); font-size: 14.5px; }
-    .why .section-head { margin-bottom: 30px; }
+    .why-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 40px; }
+    .why-card { padding: 26px 0 34px; border-top: 1px solid var(--line-2); }
+    .why-card h3 { font-size: 19px; font-weight: 700; margin-bottom: 8px; }
+    .why-card p { color: #cfc4c7; font-size: 15.5px; }
+    .why .section-head { margin-bottom: 0; }
+    .why-actions { margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap; }
 
     /* ---------- FAQ ---------- */
-    .faq-list { max-width: 820px; margin-inline: auto; display: grid; gap: 14px; }
-    .faq-item { background: var(--card); border: 1px solid var(--line); border-radius: 16px; transition: border-color .2s, box-shadow .2s; }
-    .faq-item[open] { border-color: rgba(224, 86, 111, .45); box-shadow: 0 16px 40px -24px rgba(128, 0, 32, .9); }
+    .faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; align-items: start; }
+    .faq-grid .section-head { position: sticky; top: 130px; margin: 0; }
+    .faq-list { display: grid; gap: 10px; }
+    .faq-item { background: rgba(19, 16, 17, .94); border: 1px solid var(--line); border-radius: var(--radius); transition: border-color .2s, box-shadow .2s; }
+    .faq-item[open] { border-color: rgba(224, 86, 111, .45); }
     .faq-item summary {
       list-style: none; cursor: pointer; padding: 20px 24px; font-weight: 700; font-size: 16.5px; color: #fff;
       display: flex; justify-content: space-between; align-items: center; gap: 18px;
@@ -348,24 +280,30 @@
     .faq-item[open] summary .plus { transform: rotate(45deg); background: var(--maroon-400); color: #fff; }
     .faq-item p { padding: 0 24px 22px; color: var(--muted); font-size: 15.5px; }
 
+    /* ---------- Finale: the whole climb ---------- */
+    .climb { position: relative; height: 190vh; }
+    .climb-pin { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; z-index: 1; padding-top: 128px; }
+    .climb h2 { font-size: clamp(35px, min(6.4vw, 11.5vh), 92px); line-height: 1.02; margin-bottom: 22px; }
+    .climb p { color: rgba(255, 255, 255, .8); font-size: 18px; max-width: 46ch; }
+    .climb .btn { margin-top: 28px; }
+    .climb small { position: absolute; left: 0; right: 0; bottom: 26px; font-size: 13px; color: #8f8387; }
+
     /* ---------- Contact ---------- */
     .contact { background: linear-gradient(180deg, var(--black) 0%, var(--black) 30%, var(--maroon-950) 60%); padding-bottom: 0; }
     .contact-card {
-      display: grid; grid-template-columns: 1fr 1fr; background: var(--card); border-radius: 26px; overflow: hidden;
+      display: grid; grid-template-columns: 1fr 1fr; background: var(--card); border-radius: 12px; overflow: hidden;
       border: 1px solid var(--line-2);
-      box-shadow: 0 40px 90px -40px rgba(128, 0, 32, .9);
     }
     .contact-info {
       padding: 48px; color: #fff; position: relative; overflow: hidden;
       background: radial-gradient(520px 320px at 100% 0%, rgba(224, 86, 111, .35), transparent 60%), linear-gradient(160deg, var(--maroon-700), var(--maroon-900) 60%, #160509);
     }
-    .contact-info h2 { font-size: clamp(28px, 3.4vw, 38px); font-weight: 800; margin: 14px 0 12px; }
+    .contact-info h2 { font-size: clamp(34px, 4vw, 48px); margin: 0 0 14px; }
     .contact-info > p { color: rgba(255, 255, 255, .78); }
-    .contact-info .eyebrow { color: var(--gold-light); }
     .phones { display: grid; gap: 16px; margin-top: 32px; }
-    .phone-card { display: flex; align-items: center; gap: 16px; padding: 18px; border-radius: 16px; background: rgba(0, 0, 0, .25); border: 1px solid rgba(255, 255, 255, .14); flex-wrap: wrap; }
+    .phone-card { display: flex; align-items: center; gap: 16px; padding: 18px; border-radius: var(--radius); background: rgba(0, 0, 0, .25); border: 1px solid rgba(255, 255, 255, .14); flex-wrap: wrap; }
     .phone-card .grow { flex: 1; min-width: 160px; }
-    .avatar { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #ecc073, #b37f2c); color: #1a0d05; display: grid; place-items: center; font-weight: 800; font-size: 16px; letter-spacing: .02em; flex: none; box-shadow: 0 0 0 3px rgba(255, 255, 255, .12); }
+    .avatar { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #ecc073, #b37f2c); color: #1a0d05; display: grid; place-items: center; font-family: var(--display); font-size: 22px; flex: none; }
     .phone-card .pname { display: block; font-size: 18px; font-weight: 800; color: #fff; line-height: 1.3; }
     .phone-card a.num { font-size: 15.5px; font-weight: 600; color: rgba(255, 255, 255, .8); letter-spacing: .02em; }
     .phone-card a.num:hover { color: #fff; }
@@ -373,7 +311,7 @@
     .phone-card a.mail svg { width: 15px; height: 15px; flex: none; color: var(--gold-light); }
     .phone-card a.mail:hover { color: #fff; }
     .phone-actions { display: flex; gap: 8px; }
-    .icon-btn { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; transition: transform .2s ease; }
+    .icon-btn { width: 44px; height: 44px; border-radius: var(--radius); display: grid; place-items: center; transition: transform .2s ease; }
     .icon-btn:hover { transform: translateY(-2px); }
     .icon-btn svg { width: 20px; height: 20px; }
     .icon-btn span { display: none; }
@@ -382,14 +320,14 @@
     .hours { margin-top: 26px; display: flex; align-items: center; gap: 10px; font-size: 14px; color: rgba(255, 255, 255, .75); font-weight: 600; }
 
     .contact-form { padding: 48px; }
-    .contact-form h3 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+    .contact-form h3 { font-family: var(--display); font-size: 30px; font-weight: 400; margin-bottom: 8px; }
     .contact-form > p { color: var(--muted); margin-bottom: 26px; font-size: 15px; }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .field { display: grid; gap: 7px; }
     .field.full { grid-column: 1 / -1; }
     .field label { font-size: 13.5px; font-weight: 700; color: #d9cfd2; }
     .field input, .field select, .field textarea {
-      width: 100%; font: inherit; font-size: 15px; color: #fff; padding: 13px 15px; border-radius: 12px;
+      width: 100%; font: inherit; font-size: 16px; color: #fff; padding: 13px 15px; border-radius: var(--radius);
       border: 1.5px solid var(--line-2); background: #0b0809; transition: border-color .2s, box-shadow .2s, background .2s;
     }
     .field input::placeholder, .field textarea::placeholder { color: #75686c; }
@@ -400,6 +338,7 @@
 
     /* ---------- Footer ---------- */
     .footer { background: linear-gradient(180deg, var(--maroon-950) 0%, #090506 60%, #050505 100%); color: rgba(255, 255, 255, .66); padding: 120px 0 0; margin-top: -1px; }
+    .footer > .container { position: relative; z-index: 1; }
     .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 40px; padding-bottom: 50px; }
     .footer h4 { color: #fff; font-size: 15px; font-weight: 800; margin-bottom: 18px; }
     .footer ul { display: grid; gap: 11px; font-size: 14.5px; overflow-wrap: anywhere; }
@@ -418,125 +357,62 @@
 
 
     /* =====================================================
-       MOTION & 3D LAYER
+       THE CLIMB: one 3D growth line behind the whole page
        ===================================================== */
     body { overflow-x: clip; }
     .section > .container { position: relative; z-index: 1; }
+    .climb-chart { position: fixed; inset: 0; width: 100%; height: 100%; height: 100lvh; z-index: 0; pointer-events: none; }
 
-    /* Scroll progress bar */
-    .scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 70; pointer-events: none; }
-    .scroll-progress span { display: block; height: 100%; background: linear-gradient(90deg, #800020, #e0566f 60%, #ecc073); transform-origin: 0 50%; transform: scaleX(0); box-shadow: 0 0 14px rgba(224, 86, 111, .8); }
+    /* 30-day ruler under the header: one tick per day */
+    .ruler { position: absolute; left: 0; right: 0; bottom: -7px; height: 7px; opacity: 0; transition: opacity .4s ease; pointer-events: none; }
+    .ruler.on { opacity: 1; }
+    .ruler::before, .ruler i { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255, 255, 255, .3) 1px, transparent 1px) 0 0 / calc(100% / 30) 100% repeat-x; }
+    .ruler i { background: linear-gradient(90deg, var(--gold-light) 2px, transparent 2px) 0 0 / calc(100% / 30) 100% repeat-x, linear-gradient(var(--maroon-400), var(--maroon-400)) 0 0 / 100% 2px no-repeat; clip-path: inset(0 calc(100% - var(--p, 0) * 100%) 0 0); }
+    .ruler b { position: absolute; top: -9px; left: clamp(34px, calc(var(--p, 0) * 100%), 100% - 34px); transform: translateX(-50%); font-size: 13px; font-weight: 700; line-height: 1; padding: 6px 9px; border-radius: 4px; background: var(--gold-light); color: #1a0d05; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
-    /* Soft light that follows the mouse */
-    .cursor-glow { position: fixed; left: 0; top: 0; width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%; pointer-events: none; z-index: 45; background: radial-gradient(circle, rgba(194, 36, 63, .16), rgba(194, 36, 63, .05) 40%, transparent 68%); mix-blend-mode: screen; opacity: 0; transition: opacity .5s ease; will-change: transform; }
-    .cursor-glow.on { opacity: 1; }
-
-    /* Hero 3D globe */
-    .hero-globe-wrap { position: absolute; top: 50%; right: -8%; width: min(820px, 64vw); aspect-ratio: 1; transform: translateY(-46%); pointer-events: none; z-index: 0; }
-    .hero-globe-wrap canvas { width: 100%; height: 100%; display: block; will-change: transform; }
+    /* Labels pinned to points on the hero line */
+    .flag { position: fixed; left: 0; top: 0; z-index: 1; pointer-events: none; opacity: 0; will-change: transform; }
+    .flag span { position: absolute; left: 0; bottom: 46px; transform: translateX(-50%); padding: 7px 12px; border-radius: 4px; background: #150d0f; border: 1px solid rgba(236, 192, 115, .5); font-size: 14px; font-weight: 600; color: #fff; white-space: nowrap; }
+    .flag::before { content: ""; position: absolute; left: -.5px; bottom: 0; width: 1px; height: 46px; background: rgba(236, 192, 115, .7); }
+    .flag::after { content: ""; position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold-light); }
 
     /* Hero headline: words rise in 3D */
+    #heroTitle .ln { display: block; }
     #heroTitle .word { display: inline-block; perspective: 700px; }
     #heroTitle .word > span { display: inline-block; transform-origin: 50% 100%; transform: translate3d(0, 45%, 0) rotateX(-80deg); opacity: 0; transition: transform 1s cubic-bezier(.16, .84, .24, 1), opacity 1s ease; }
     #heroTitle.words-in .word > span { transform: none; opacity: 1; }
 
-    /* Hero dashboard in 3D space */
-    .hero-visual { perspective: 1400px; }
-    .hero-stage { position: relative; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); will-change: transform; }
-    .hero-stage .dash { transform-style: preserve-3d; }
-    .hero-stage .chart { transform: translateZ(26px); }
-    .hero-stage .dash-rows { transform: translateZ(44px); }
-    .hero-stage .dash-top { transform: translateZ(20px); }
-    .hero-stage .chip-1 { transform: translateZ(110px); }
-    .hero-stage .chip-2 { transform: translateZ(80px); }
-
-    /* Running ticker */
-    .ticker { position: relative; padding: 78px 0 6px; overflow: hidden; }
-    .ticker-row { width: 112%; margin-left: -6%; overflow: hidden; transform: rotate(-2deg); background: linear-gradient(90deg, #5c0f22, #a3162f 50%, #5c0f22); padding: 16px 0; border-block: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 24px 50px -22px rgba(128, 0, 32, .9); position: relative; z-index: 2; }
-    .ticker-row.alt { transform: rotate(1.6deg); margin-top: -6px; background: #110c0e; border-color: rgba(224, 86, 111, .25); box-shadow: none; z-index: 1; }
-    .ticker-track { display: flex; width: max-content; will-change: transform; }
-    .ticker-track span { display: inline-flex; align-items: center; gap: 30px; padding-right: 30px; font-size: clamp(20px, 2.8vw, 32px); font-weight: 800; letter-spacing: -.01em; color: #fff; white-space: nowrap; }
-    .ticker-track span::after { content: "✦"; color: var(--gold-light); font-size: .62em; }
-    .ticker-row.alt .ticker-track span { color: transparent; -webkit-text-stroke: 1.2px rgba(255, 255, 255, .6); }
-    .ticker-row.alt .ticker-track span::after { -webkit-text-stroke: 0; color: var(--rose); }
+    /* Ticker tape, like a stock exchange board */
+    .tape { position: relative; z-index: 1; border-block: 1px solid var(--line-2); background: rgba(7, 7, 7, .82); overflow: hidden; }
+    .tape-row { overflow: hidden; padding: 15px 0; }
+    .tape-row + .tape-row { border-top: 1px solid var(--line); }
+    .tape-track { display: flex; width: max-content; will-change: transform; }
+    .tape-track span { display: inline-flex; align-items: center; gap: 12px; padding-right: 46px; font-size: 17px; font-weight: 700; color: #fff; white-space: nowrap; }
+    .tape-track span::after { content: ""; width: 0; height: 0; border: 5px solid transparent; border-top: 0; border-bottom: 9px solid var(--gold-light); }
+    .tape-row.alt .tape-track span { color: #b9adb0; font-weight: 500; }
+    .tape-row.alt .tape-track span::after { border-bottom-color: var(--rose); }
 
     /* 3D scroll reveals */
     .reveal { opacity: 0; transform: perspective(1100px) translate3d(0, 50px, 0) rotateX(14deg); transform-origin: 50% 50%; transition: opacity .95s cubic-bezier(.16, .84, .24, 1), transform .95s cubic-bezier(.16, .84, .24, 1); }
-    .reveal.from-left { transform: perspective(1100px) translate3d(-80px, 0, 0) rotateY(20deg); transform-origin: 0 50%; }
-    .reveal.from-right { transform: perspective(1100px) translate3d(80px, 0, 0) rotateY(-20deg); transform-origin: 100% 50%; }
     .reveal.zoom { transform: perspective(1100px) translate3d(0, 50px, -120px) rotateX(16deg); }
     .reveal.flat { transform: translate3d(0, 50px, 0); }
     .reveal.in { opacity: 1; transform: none; }
 
-    /* Step numbers flip in */
-    .step::before { transition: transform .9s cubic-bezier(.16, .84, .24, 1) .35s; }
-    .step.reveal:not(.in)::before { transform: perspective(400px) rotateY(110deg) scale(.6); }
+    /* Plan cards tilt in 3D under the mouse */
+    .tilt.tilting { transition: transform .12s ease-out, box-shadow .25s ease; }
 
-    /* Cards that tilt in 3D under the mouse */
-    .tilt { position: relative; transform-style: preserve-3d; }
-    .tilt.tilting { transition: transform .12s ease-out, box-shadow .25s ease, border-color .25s ease; }
-    .tilt .dash-ico, .tilt h3 { transition: transform .3s ease; }
-    .tilt.tilting .dash-ico { transform: translateZ(46px); }
-    .tilt.tilting h3 { transform: translateZ(28px); }
-    .tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .1), transparent 45%); opacity: 0; transition: opacity .35s ease; }
-    .tilt.tilting::after { opacity: 1; }
-
-    /* Floating 3D shapes */
-    .deco-rings { position: absolute; width: 540px; height: 540px; right: -170px; top: 40px; perspective: 1000px; pointer-events: none; opacity: .6; z-index: 0; }
-    .deco-rings.left { right: auto; left: -220px; top: auto; bottom: 60px; width: 420px; height: 420px; opacity: .45; }
-    .deco-rings i { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(224, 86, 111, .5); box-shadow: 0 0 40px rgba(194, 36, 63, .25), inset 0 0 40px rgba(194, 36, 63, .18); animation: ring-a 16s linear infinite; }
-    .deco-rings i::after { content: ""; position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--gold-light); box-shadow: 0 0 16px 4px rgba(236, 192, 115, .7); }
-    .deco-rings i:nth-child(2) { inset: 60px; border-color: rgba(236, 192, 115, .45); animation: ring-b 22s linear infinite; }
-    .deco-rings i:nth-child(3) { inset: 128px; animation: ring-c 12s linear infinite; }
-    @keyframes ring-a { from { transform: rotateX(72deg) rotateZ(0deg); } to { transform: rotateX(72deg) rotateZ(360deg); } }
-    @keyframes ring-b { from { transform: rotateY(64deg) rotateZ(0deg); } to { transform: rotateY(64deg) rotateZ(-360deg); } }
-    @keyframes ring-c { from { transform: rotateX(30deg) rotateY(0deg); } to { transform: rotateX(30deg) rotateY(360deg); } }
-
-    .deco-cube { position: absolute; right: 8%; top: 110px; width: 130px; height: 130px; perspective: 900px; pointer-events: none; opacity: .75; z-index: 0; }
-    .deco-cube.small { right: auto; left: 5%; top: 60px; width: 84px; height: 84px; opacity: .55; }
-    .cube { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; animation: cube-spin 18s linear infinite; }
-    .cube i { position: absolute; inset: 0; border: 1.5px solid rgba(224, 86, 111, .6); background: linear-gradient(135deg, rgba(194, 36, 63, .22), rgba(128, 0, 32, .04)); box-shadow: inset 0 0 26px rgba(224, 86, 111, .22); }
-    .cube i:nth-child(1) { transform: translateZ(65px); }
-    .cube i:nth-child(2) { transform: rotateY(180deg) translateZ(65px); }
-    .cube i:nth-child(3) { transform: rotateY(90deg) translateZ(65px); }
-    .cube i:nth-child(4) { transform: rotateY(-90deg) translateZ(65px); }
-    .cube i:nth-child(5) { transform: rotateX(90deg) translateZ(65px); border-color: rgba(236, 192, 115, .55); }
-    .cube i:nth-child(6) { transform: rotateX(-90deg) translateZ(65px); border-color: rgba(236, 192, 115, .55); }
-    .deco-cube.small .cube i:nth-child(1) { transform: translateZ(42px); }
-    .deco-cube.small .cube i:nth-child(2) { transform: rotateY(180deg) translateZ(42px); }
-    .deco-cube.small .cube i:nth-child(3) { transform: rotateY(90deg) translateZ(42px); }
-    .deco-cube.small .cube i:nth-child(4) { transform: rotateY(-90deg) translateZ(42px); }
-    .deco-cube.small .cube i:nth-child(5) { transform: rotateX(90deg) translateZ(42px); }
-    .deco-cube.small .cube i:nth-child(6) { transform: rotateX(-90deg) translateZ(42px); }
-    @keyframes cube-spin { from { transform: rotateX(-24deg) rotateY(0deg) rotateZ(8deg); } to { transform: rotateX(-24deg) rotateY(360deg) rotateZ(8deg); } }
-
-    /* Glowing border sweep on the most popular plan */
-    .plan.plus { overflow: visible; }
-    .plan.plus::before { content: ""; position: absolute; inset: -2px; border-radius: 24px; padding: 2px; background: conic-gradient(from var(--sweep, 0deg), transparent 0 70%, #ecc073 80%, #e0566f 88%, transparent 96%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; animation: sweep 4s linear infinite; }
-    @property --sweep { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
-    @keyframes sweep { to { --sweep: 360deg; } }
-
-    @media (max-width: 980px) {
-      .hero-globe-wrap { top: auto; bottom: -4%; right: 50%; width: 620px; max-width: 160vw; transform: translateX(50%); opacity: .6; }
-      .deco-rings { width: 380px; height: 380px; right: -200px; }
-      .deco-rings.left { display: none; }
-      .deco-cube { display: none; }
-    }
-    @media (max-width: 640px) {
-      .ticker { padding-top: 64px; }
-      .ticker-row { padding: 12px 0; }
-      .hero-stage .chip-1 { transform: translateZ(60px); }
-      .hero-stage .chip-2 { transform: translateZ(40px); }
-    }
     @media (prefers-reduced-motion: reduce) {
       #heroTitle .word > span { opacity: 1; transform: none; }
-      .step.reveal:not(.in)::before { transform: none; }
-      .cursor-glow { display: none; }
+      .plan-line path { stroke-dashoffset: 0; }
+      .plan-line circle { opacity: 1; }
+      .climb { height: auto; }
+      .climb-pin { position: relative; }
     }
 
     /* ---------- Responsive ---------- */
     @media (max-width: 1100px) {
-      .plans { grid-template-columns: repeat(2, 1fr); row-gap: 34px; }
+      .plans { grid-template-columns: repeat(2, 1fr); padding-top: 0; }
+      .plan-line { display: none; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 980px) {
@@ -549,32 +425,46 @@
       }
       .nav-links.open a { padding: 14px 4px; border-bottom: 1px solid var(--line); font-size: 16px; }
       .header.menu-open { background: var(--black); }
-      .hero { padding: 120px 0 100px; }
-      .hero-grid { grid-template-columns: 1fr; gap: 70px; }
-      .hero-visual { max-width: 520px; width: 100%; margin-inline: auto; }
-      .services-grid { grid-template-columns: repeat(2, 1fr); }
-      .steps { grid-template-columns: repeat(2, 1fr); }
-      .why-grid { grid-template-columns: 1fr; gap: 10px; }
+      .section { padding: 110px 0; }
+      .hero { padding: 104px 0 26px; }
+      .hero-grid { gap: 190px; }
+      .hero-copy { align-self: start; }
+      .ledger-row { grid-template-columns: 1fr 1fr; gap: 14px 32px; }
+      .ledger-row h3 { grid-column: 1 / -1; }
+      .steps { --rise: 30px; }
+      .step { padding-right: 16px; }
+      .step + .step { padding-left: 16px; }
+      .why-grid, .faq-grid { grid-template-columns: 1fr; gap: 44px; }
+      .faq-grid .section-head { position: static; }
       .contact-card { grid-template-columns: 1fr; }
-      .strip-inner { grid-template-columns: repeat(2, 1fr); }
-      .strip-item:nth-child(3) { border-left: 0; }
-      .strip-item:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .facts-row { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
       .scroll-hint { display: block; }
     }
     @media (max-width: 640px) {
-      .section { padding: 72px 0; }
+      .section { padding: 92px 0; }
+      .section-head { margin-bottom: 40px; }
+      .section-head p, .climb p { font-size: 17px; }
       .container { width: min(var(--container), 100% - 32px); }
       .nav-cta .btn { display: none; }
       .hero-lead { font-size: 16.5px; }
       .hero-actions .btn { flex: 1; }
-      .chip-1 { right: -6px; top: -58px; }
-      .chip-2 { left: -6px; bottom: -32px; }
-      .dash { padding: 18px; transform: none; }
-      .chart { height: 120px; }
-      .services-grid, .steps, .why-list, .plans, .form-grid, .footer-grid { grid-template-columns: 1fr; }
-      .strip-inner { grid-template-columns: 1fr 1fr; }
-      .strip-item { padding: 18px 16px; flex-direction: column; align-items: flex-start; gap: 10px; }
-      .strip-item strong { font-size: 16px; }
+      .hero-actions { margin-top: 24px; }
+      .hero-actions .btn { padding-inline: 14px; }
+      .hero-cue { font-size: 14px; max-width: calc(100% - 78px); }
+      .flag:last-of-type { display: none; }
+      .flag span { font-size: 13px; padding: 5px 9px; bottom: 34px; }
+      .flag::before { height: 34px; }
+      .steps, .why-list, .plans, .form-grid, .footer-grid, .ledger-row { grid-template-columns: 1fr; }
+      .facts { padding-top: 64px; }
+      .fact { padding: 2px 14px; }
+      .fact strong { font-size: 32px; }
+      .ledger-row { padding: 28px 0; gap: 10px; }
+      /* on phones the staircase climbs sideways */
+      .step, .step + .step { margin: 0 0 0 calc((3 - var(--up)) * 18px); padding: 20px 0 30px 18px; border-top: 2px solid var(--gold); border-left: 2px solid var(--gold); }
+      .step + .step::after { display: none; }
+      .step::before { font-size: 44px; margin-bottom: 10px; }
+      .climb { height: 160vh; }
+      .climb-pin { padding-top: 112px; }
       .plan-tag { min-height: 0; }
       .contact-info, .contact-form { padding: 32px 22px; }
       .phone-card .pname { font-size: 17px; }
@@ -586,7 +476,7 @@
       .compare { min-width: 600px; }
       .compare th, .compare td { padding: 11px 8px; font-size: 13.5px; }
       .compare th:first-child, .compare td:first-child { width: 150px; min-width: 150px; padding-left: 14px; box-shadow: 4px 0 10px -6px rgba(0, 0, 0, .8); }
-      .col-head strong { font-size: 15px; }
+      .col-head strong { font-size: 17px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -650,169 +540,76 @@
         <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><svg><use href="#i-menu"/></svg></button>
       </div>
     </div>
+    <div class="ruler" id="ruler" aria-hidden="true"><i></i><b>Day 1</b></div>
   </header>
-
-  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
-  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
   <main id="top">
     <!-- ================= HERO ================= -->
     <section class="hero" id="hero">
-      <div class="hero-globe-wrap" aria-hidden="true"><canvas id="heroGlobe"></canvas></div>
       <div class="container hero-grid">
-        <div>
-          <span class="hero-badge reveal"><span class="dot"></span> E-commerce &amp; Social Media Growth Agency</span>
-          <h1 id="heroTitle">Sell more on every marketplace. <span class="grad-text">Grow your brand everywhere.</span></h1>
+        <div class="hero-copy">
+          <p class="hero-kicker reveal">E-commerce &amp; social media growth agency</p>
+          <h1 id="heroTitle"><span class="ln">Sell more on every marketplace.</span> <span class="ln">Grow your brand everywhere.</span></h1>
           <p class="hero-lead reveal">From seller account setup and catalogue listings to product creatives, ads and social media, we handle the work that gets your products seen and sold.</p>
-
-          <ul class="hero-points reveal">
-            <li><span class="tick"><svg><use href="#i-check"/></svg></span>Listings optimised to rank higher in search</li>
-            <li><span class="tick"><svg><use href="#i-check"/></svg></span>A clear, practical plan to grow your sales</li>
-            <li><span class="tick"><svg><use href="#i-check"/></svg></span>Quick support on call &amp; WhatsApp</li>
-          </ul>
-
           <div class="hero-actions reveal">
             <a href="#plans" class="btn btn-primary">View plans <svg><use href="#i-arrow"/></svg></a>
             <a href="https://wa.me/917275198910?text=Hi%2C%20I%20want%20to%20know%20more%20about%20your%20services." target="_blank" rel="noopener" class="btn btn-ghost"><svg><use href="#i-wa"/></svg>WhatsApp us</a>
           </div>
-
-          <div class="platforms reveal">
-            <p>Marketplaces &amp; platforms we manage</p>
-            <ul class="platform-list">
-              <li>Amazon</li><li>Flipkart</li><li>Shopsy</li><li>Meesho</li><li>Myntra</li><li>JioMart</li><li>Instagram</li><li>Facebook</li>
-            </ul>
-          </div>
         </div>
-
-        <div class="hero-visual reveal from-right" aria-hidden="true">
-          <div class="hero-stage" id="heroStage">
-          <div class="dash">
-            <div class="dash-top">
-              <div>
-                <h4>Store Growth Overview</h4>
-                <small>All marketplaces</small>
-              </div>
-              <span class="pill">This month</span>
-            </div>
-            <div class="chart">
-              <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
-              <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
-            </div>
-            <div class="dash-rows">
-              <div class="dash-row">
-                <span class="dash-ico t-blue"><svg><use href="#i-list"/></svg></span>
-                <div class="grow"><strong>Listings optimised</strong><div class="progress"><i style="width:88%"></i></div></div>
-              </div>
-              <div class="dash-row">
-                <span class="dash-ico t-teal"><svg><use href="#i-shield"/></svg></span>
-                <div class="grow"><strong>Account health</strong></div>
-                <span class="status good">Healthy</span>
-              </div>
-              <div class="dash-row">
-                <span class="dash-ico t-orange"><svg><use href="#i-store"/></svg></span>
-                <div class="grow"><strong>Brand store</strong></div>
-                <span class="status live">Live</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="float-chip chip-1">
-            <span class="dot"></span>
-            <div>Sponsored ads running<small>Optimised daily</small></div>
-          </div>
-          <div class="float-chip chip-2">
-            <span class="dash-ico t-violet"><svg><use href="#i-chart"/></svg></span>
-            <div>Weekly report ready<small>Sent on WhatsApp</small></div>
-          </div>
-          </div>
-        </div>
+        <p class="hero-cue reveal"><svg aria-hidden="true"><use href="#i-arrow"/></svg><span>Every plan runs 30 days. So does this page. <b>Scroll to start day 1.</b></span></p>
       </div>
+      <div class="flag" data-day="10.5" aria-hidden="true"><span>Listings live</span></div>
+      <div class="flag" data-day="18.5" aria-hidden="true"><span>Ads running</span></div>
+      <div class="flag" data-day="25" aria-hidden="true"><span>Report sent</span></div>
     </section>
 
-    <!-- ================= HIGHLIGHTS ================= -->
-    <div class="strip">
-      <div class="container">
-        <div class="strip-inner reveal">
-          <div class="strip-item"><span class="dash-ico t-blue"><svg><use href="#i-layers"/></svg></span><div><strong><span class="count" data-to="4">4</span> simple plans</strong><span>Pick what fits your stage</span></div></div>
-          <div class="strip-item"><span class="dash-ico t-teal"><svg><use href="#i-store"/></svg></span><div><strong><span class="count" data-to="5">5</span>+ marketplaces</strong><span>Amazon, Flipkart, Meesho &amp; more</span></div></div>
-          <div class="strip-item"><span class="dash-ico t-orange"><svg><use href="#i-clock"/></svg></span><div><strong><span class="count" data-to="30">30</span>-day plans</strong><span>Renew or upgrade every month</span></div></div>
-          <div class="strip-item"><span class="dash-ico t-violet"><svg><use href="#i-chat"/></svg></span><div><strong>WhatsApp support</strong><span>Included in every plan</span></div></div>
-        </div>
-      </div>
+    <!-- ================= TICKER TAPE ================= -->
+    <div class="tape" aria-hidden="true">
+      <div class="tape-row" data-dir="1"><div class="tape-track"><span>Amazon</span><span>Flipkart</span><span>Meesho</span><span>Myntra</span><span>JioMart</span><span>Shopsy</span><span>Instagram</span><span>Facebook</span></div></div>
+      <div class="tape-row alt" data-dir="-1"><div class="tape-track"><span>Product listings</span><span>Listing SEO</span><span>Product photos</span><span>Sponsored ads</span><span>Brand stores</span><span>Social media</span><span>Account health</span><span>Growth reports</span></div></div>
     </div>
 
-    <!-- ================= RUNNING TICKER ================= -->
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-row" data-dir="1"><div class="ticker-track"><span>Amazon</span><span>Flipkart</span><span>Meesho</span><span>Myntra</span><span>JioMart</span><span>Shopsy</span><span>Instagram</span><span>Facebook</span></div></div>
-      <div class="ticker-row alt" data-dir="-1"><div class="ticker-track"><span>Product listings</span><span>Listing SEO</span><span>Product photos</span><span>Sponsored ads</span><span>Brand stores</span><span>Social media</span><span>Account health</span><span>Growth reports</span></div></div>
+    <!-- ================= FACTS ================= -->
+    <div class="facts">
+      <div class="container facts-row">
+        <div class="fact reveal"><strong><span class="count" data-to="4">4</span></strong><span>simple plans, one for each stage</span></div>
+        <div class="fact reveal"><strong><span class="count" data-to="5">5</span>+</strong><span>marketplaces, from Amazon to Meesho</span></div>
+        <div class="fact reveal"><strong><span class="count" data-to="30">30</span> days</strong><span>per plan, then renew or upgrade</span></div>
+        <div class="fact reveal"><strong>WhatsApp</strong><span>support included in every plan</span></div>
+      </div>
     </div>
 
     <!-- ================= SERVICES ================= -->
-    <section class="section" id="services">
-      <div class="deco-cube small" data-parallax="-0.12" aria-hidden="true"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <section class="section" id="services" data-flag="Services">
       <div class="container">
-        <div class="section-head center reveal">
-          <span class="eyebrow">What we do</span>
-          <h2>Everything your online store needs to <span class="grad-text">grow</span></h2>
+        <div class="section-head reveal">
+          <h2>Everything your online store needs to grow</h2>
           <p>One team for your marketplace accounts, product content, ads and social media, so you can focus on your products and orders.</p>
         </div>
-
-        <div class="services-grid">
-          <article class="service reveal">
-            <span class="dash-ico t-blue"><svg><use href="#i-store"/></svg></span>
-            <h3>Seller Account Setup</h3>
-            <p>Get started on the right marketplaces without the paperwork stress.</p>
-            <ul><li>New account creation &amp; onboarding</li><li>Brand store setup</li><li>Fulfilment (FBA / Flipkart) preparation</li></ul>
-          </article>
-          <article class="service reveal">
-            <span class="dash-ico t-teal"><svg><use href="#i-list"/></svg></span>
-            <h3>Catalogue &amp; Listings</h3>
-            <p>Product listings written and structured so buyers can find them easily.</p>
-            <ul><li>Bulk product listing</li><li>Keyword research &amp; listing SEO</li><li>Titles, bullets &amp; descriptions</li></ul>
-          </article>
-          <article class="service reveal">
-            <span class="dash-ico t-orange"><svg><use href="#i-image"/></svg></span>
-            <h3>Product Creatives</h3>
-            <p>Clean, marketplace-ready visuals that make shoppers stop and click.</p>
-            <ul><li>Product image editing</li><li>Infographics &amp; banners</li><li>AI product videos</li></ul>
-          </article>
-          <article class="service reveal">
-            <span class="dash-ico t-violet"><svg><use href="#i-megaphone"/></svg></span>
-            <h3>Ads &amp; Visibility</h3>
-            <p>Sponsored campaigns and organic visibility work that bring more buyers to your listings.</p>
-            <ul><li>Sponsored ads management</li><li>Competitor &amp; pricing analysis</li><li>Sale-event planning</li></ul>
-          </article>
-          <article class="service reveal">
-            <span class="dash-ico t-pink"><svg><use href="#i-heart"/></svg></span>
-            <h3>Social Media Marketing</h3>
-            <p>Build a brand people follow on Instagram and Facebook, not just a product they scroll past.</p>
-            <ul><li>Post design &amp; captions</li><li>Content calendar</li><li>Organic promotions</li></ul>
-          </article>
-          <article class="service reveal">
-            <span class="dash-ico t-gold"><svg><use href="#i-shield"/></svg></span>
-            <h3>Account Health &amp; Reports</h3>
-            <p>We keep your seller accounts in good standing and show you exactly where you're growing.</p>
-            <ul><li>Account health monitoring</li><li>Wrong-return &amp; claim filing</li><li>Sales &amp; performance reports</li></ul>
-          </article>
+        <div class="ledger">
+          <article class="ledger-row reveal"><h3>Seller Account Setup</h3><p>Get started on the right marketplaces without the paperwork stress.</p><ul><li>New account creation &amp; onboarding</li><li>Brand store setup</li><li>Fulfilment (FBA / Flipkart) preparation</li></ul></article>
+          <article class="ledger-row reveal"><h3>Catalogue &amp; Listings</h3><p>Product listings written and structured so buyers can find them easily.</p><ul><li>Bulk product listing</li><li>Keyword research &amp; listing SEO</li><li>Titles, bullets &amp; descriptions</li></ul></article>
+          <article class="ledger-row reveal"><h3>Product Creatives</h3><p>Clean, marketplace-ready visuals that make shoppers stop and click.</p><ul><li>Product image editing</li><li>Infographics &amp; banners</li><li>AI product videos</li></ul></article>
+          <article class="ledger-row reveal"><h3>Ads &amp; Visibility</h3><p>Sponsored campaigns and organic visibility work that bring more buyers to your listings.</p><ul><li>Sponsored ads management</li><li>Competitor &amp; pricing analysis</li><li>Sale-event planning</li></ul></article>
+          <article class="ledger-row reveal"><h3>Social Media Marketing</h3><p>Build a brand people follow on Instagram and Facebook, not just a product they scroll past.</p><ul><li>Post design &amp; captions</li><li>Content calendar</li><li>Organic promotions</li></ul></article>
+          <article class="ledger-row reveal"><h3>Account Health &amp; Reports</h3><p>We keep your seller accounts in good standing and show you exactly where you're growing.</p><ul><li>Account health monitoring</li><li>Wrong-return &amp; claim filing</li><li>Sales &amp; performance reports</li></ul></article>
         </div>
       </div>
     </section>
 
     <!-- ================= PRICING ================= -->
-    <section class="section pricing" id="plans">
-      <div class="deco-rings" data-parallax="-0.18" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="deco-rings left" data-parallax="0.12" aria-hidden="true"><i></i><i></i><i></i></div>
+    <section class="section pricing" id="plans" data-flag="Plans">
       <div class="container">
-        <div class="section-head center reveal">
-          <span class="eyebrow">Plans &amp; pricing</span>
+        <div class="section-head reveal">
           <h2>Simple plans for every stage of your business</h2>
           <p>Start small and upgrade as you grow. Every plan runs for 30 days.</p>
         </div>
 
-        <div class="plans">
+        <div class="plans" id="planGrid">
+          <svg class="plan-line" id="planLine" aria-hidden="true"><defs><linearGradient id="planStroke" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1180" y2="0"><stop offset="0" stop-color="#c2243f"/><stop offset=".6" stop-color="#ff8a9b"/><stop offset="1" stop-color="#ecc073"/></linearGradient></defs><path pathLength="1"/></svg>
           <!-- BASIC -->
           <article class="plan basic reveal">
-            <div class="plan-name"><span class="dash-ico" style="background:rgba(255,255,255,.07);color:#cfc4c7"><svg><use href="#i-seed"/></svg></span><h3>Basic</h3></div>
+            <div class="plan-name"><h3>Basic</h3></div>
             <p class="plan-tag">For new sellers getting started on one marketplace.</p>
             <div class="price"><strong>₹10,999</strong><span>/ 30 days</span></div>
             <ul>
@@ -830,7 +627,7 @@
 
           <!-- GROW -->
           <article class="plan grow reveal">
-            <div class="plan-name"><span class="dash-ico t-teal"><svg><use href="#i-trend"/></svg></span><h3>Grow</h3></div>
+            <div class="plan-name"><h3>Grow</h3></div>
             <p class="plan-tag">For sellers ready to expand to a second marketplace.</p>
             <div class="price"><strong>₹15,999</strong><span>/ 30 days</span></div>
             <ul>
@@ -848,8 +645,7 @@
 
           <!-- PLUS -->
           <article class="plan plus reveal">
-            <span class="ribbon">★ MOST POPULAR</span>
-            <div class="plan-name"><span class="dash-ico t-violet"><svg><use href="#i-rocket"/></svg></span><h3>Plus</h3></div>
+            <div class="plan-name"><h3>Plus</h3><span class="ribbon">Most popular</span></div>
             <p class="plan-tag">For growing brands selling across major marketplaces.</p>
             <div class="price"><strong>₹21,999</strong><span>/ 30 days</span></div>
             <ul>
@@ -867,7 +663,7 @@
 
           <!-- ADVANCED -->
           <article class="plan advanced reveal">
-            <div class="plan-name"><span class="dash-ico t-gold"><svg><use href="#i-crown"/></svg></span><h3>Advanced</h3></div>
+            <div class="plan-name"><h3>Advanced</h3></div>
             <p class="plan-tag">For established brands that want full-scale growth.</p>
             <div class="price"><strong>₹28,999</strong><span>/ 30 days</span></div>
             <ul>
@@ -889,10 +685,9 @@
     </section>
 
     <!-- ================= COMPARE ================= -->
-    <section class="section" id="compare">
+    <section class="section" id="compare" data-flag="Compare">
       <div class="container">
-        <div class="section-head center reveal">
-          <span class="eyebrow">Compare plans</span>
+        <div class="section-head reveal">
           <h2>See exactly what's included</h2>
           <p>A side-by-side look at every feature, so you know what you get before you start.</p>
         </div>
@@ -903,10 +698,10 @@
               <thead>
                 <tr>
                   <th scope="col">Features</th>
-                  <th scope="col"><div class="col-head"><span class="badge" style="background:#8f8487"></span><strong>Basic</strong><span>₹10,999</span></div></th>
-                  <th scope="col"><div class="col-head"><span class="badge" style="background:var(--rose)"></span><strong>Grow</strong><span>₹15,999</span></div></th>
-                  <th scope="col"><div class="col-head"><span class="badge" style="background:var(--maroon-400)"></span><strong>Plus</strong><span>₹21,999</span></div></th>
-                  <th scope="col"><div class="col-head"><span class="badge" style="background:var(--gold)"></span><strong>Advanced</strong><span>₹28,999</span></div></th>
+                  <th scope="col"><div class="col-head"><strong>Basic</strong><span>₹10,999</span></div></th>
+                  <th scope="col"><div class="col-head"><strong>Grow</strong><span>₹15,999</span></div></th>
+                  <th scope="col"><div class="col-head"><strong>Plus</strong><span>₹21,999</span></div></th>
+                  <th scope="col"><div class="col-head"><strong>Advanced</strong><span>₹28,999</span></div></th>
                 </tr>
               </thead>
               <tbody>
@@ -954,10 +749,9 @@
     </section>
 
     <!-- ================= PROCESS ================= -->
-    <section class="section" id="process" style="padding-top:0">
+    <section class="section" id="process" data-flag="How it works" style="padding-top:0">
       <div class="container">
-        <div class="section-head center reveal">
-          <span class="eyebrow">How it works</span>
+        <div class="section-head reveal">
           <h2>From first call to growing sales in 4 steps</h2>
           <p>A simple, transparent process, so you always know what's happening with your store.</p>
         </div>
@@ -971,33 +765,30 @@
     </section>
 
     <!-- ================= WHY US ================= -->
-    <section class="section why">
+    <section class="section why" id="why" data-flag="Why us">
       <div class="container why-grid">
         <div class="section-head reveal">
-          <span class="eyebrow">Why choose us</span>
           <h2>A growth partner that works like part of your team</h2>
           <p>We keep things simple: clear plans, honest updates and work you can actually see in your seller dashboard.</p>
-          <div style="margin-top:28px; display:flex; gap:12px; flex-wrap:wrap">
+          <div class="why-actions">
             <a href="#plans" class="btn btn-blue">See plans</a>
             <a href="#contact" class="btn btn-outline">Contact us</a>
           </div>
         </div>
         <div class="why-list">
-          <div class="why-card reveal"><span class="dash-ico t-blue"><svg><use href="#i-tag"/></svg></span><h3>Transparent pricing</h3><p>Fixed plan prices with every deliverable listed up front.</p></div>
-          <div class="why-card reveal"><span class="dash-ico t-teal"><svg><use href="#i-layers"/></svg></span><h3>Marketplace + social</h3><p>Your marketplace stores and social media handled by one team.</p></div>
-          <div class="why-card reveal"><span class="dash-ico t-orange"><svg><use href="#i-chart"/></svg></span><h3>Clear reporting</h3><p>Easy-to-read reports that show what we did and what changed.</p></div>
-          <div class="why-card reveal"><span class="dash-ico t-violet"><svg><use href="#i-chat"/></svg></span><h3>Fast responses</h3><p>Reach us directly on call or WhatsApp. No ticket queues.</p></div>
+          <div class="why-card reveal"><h3>Transparent pricing</h3><p>Fixed plan prices with every deliverable listed up front.</p></div>
+          <div class="why-card reveal"><h3>Marketplace + social</h3><p>Your marketplace stores and social media handled by one team.</p></div>
+          <div class="why-card reveal"><h3>Clear reporting</h3><p>Easy-to-read reports that show what we did and what changed.</p></div>
+          <div class="why-card reveal"><h3>Fast responses</h3><p>Reach us directly on call or WhatsApp. No ticket queues.</p></div>
         </div>
       </div>
     </section>
 
     <!-- ================= FAQ ================= -->
-    <section class="section" id="faq">
-      <div class="deco-cube" data-parallax="-0.2" aria-hidden="true"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-      <div class="container">
-        <div class="section-head center reveal">
-          <span class="eyebrow">FAQ</span>
-          <h2>Frequently asked questions</h2>
+    <section class="section" id="faq" data-flag="FAQ">
+      <div class="container faq-grid">
+        <div class="section-head reveal">
+          <h2>Questions sellers ask us</h2>
         </div>
         <div class="faq-list">
           <details class="faq-item reveal" open>
@@ -1028,12 +819,23 @@
       </div>
     </section>
 
+    <!-- ================= FINALE: THE WHOLE CLIMB ================= -->
+    <section class="climb" id="climb">
+      <div class="climb-pin">
+        <div class="container">
+          <h2 class="reveal">You scrolled down.<br />The line went up.</h2>
+          <p class="reveal">That was 30 days, the length of one plan. You look after your products and orders. We keep working on the line.</p>
+          <a href="#contact" class="btn btn-primary reveal">Start your day 1 <svg><use href="#i-arrow"/></svg></a>
+        </div>
+        <small><span class="container" style="display:block">The line is an illustration, not a sales forecast.</span></small>
+      </div>
+    </section>
+
     <!-- ================= CONTACT ================= -->
     <section class="section contact" id="contact">
       <div class="container">
         <div class="contact-card reveal">
           <div class="contact-info">
-            <span class="eyebrow">Get in touch</span>
             <h2>Let's grow your business together</h2>
             <p>Call, WhatsApp or email us to discuss your store and find the right plan.</p>
 
@@ -1120,6 +922,9 @@
     </div>
   </footer>
 
+  <!-- The growth line drawn behind every section -->
+  <canvas class="climb-chart" id="climbChart" aria-hidden="true"></canvas>
+
   <a class="wa-float" href="https://wa.me/917275198910?text=Hi%2C%20I%20want%20to%20know%20more%20about%20your%20plans." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg><use href="#i-wa"/></svg></a>
 
   <script>
@@ -1191,64 +996,38 @@
       });
 
       /* =====================================================
-         MOTION & 3D
+         THE CLIMB
+         One growth line, 30 days long, drawn in 3D behind the whole page.
+         Hero: the full line. Scroll: the camera dives to day 1 and follows
+         the line up. Finale: it pulls back to show the whole climb.
          ===================================================== */
       var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
       var hasIO = "IntersectionObserver" in window;
 
-      // Hero headline → split into words that rise in 3D
-      var title = document.getElementById("heroTitle");
-      (function splitWords(node, isGrad) {
-        Array.prototype.slice.call(node.childNodes).forEach(function (child) {
-          if (child.nodeType === 3) {
-            var frag = document.createDocumentFragment();
-            child.textContent.split(/(\s+)/).forEach(function (part) {
-              if (!part) return;
-              if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-              var w = document.createElement("span"); w.className = "word";
-              var inner = document.createElement("span"); inner.textContent = part;
-              if (isGrad) inner.className = "grad-text";
-              w.appendChild(inner); frag.appendChild(w);
-            });
-            node.replaceChild(frag, child);
-          } else if (child.nodeType === 1) {
-            var grad = child.classList.contains("grad-text");
-            if (grad) child.classList.remove("grad-text");
-            splitWords(child, isGrad || grad);
-          }
-        });
-      })(title, false);
-      title.querySelectorAll(".word > span").forEach(function (s, i) { s.style.transitionDelay = (120 + i * 70) + "ms"; });
-      // keep one continuous gradient across the highlighted words
-      function fixGrad() {
-        var tr = title.getBoundingClientRect();
-        title.querySelectorAll(".word > .grad-text").forEach(function (s) {
-          var sr = s.getBoundingClientRect();
-          s.style.backgroundSize = tr.width.toFixed(0) + "px 100%";
-          s.style.backgroundPosition = (tr.left - sr.left).toFixed(0) + "px 0";
-        });
-      }
-      fixGrad(); window.addEventListener("resize", fixGrad);
+      // Hero headline: split into words that rise in 3D
+      var hero = document.getElementById("hero"), title = document.getElementById("heroTitle");
+      var wordNo = 0;
+      title.querySelectorAll(".ln").forEach(function (ln) {
+        ln.innerHTML = ln.textContent.trim().split(/\s+/).map(function (w) {
+          return '<span class="word"><span style="transition-delay:' + (120 + wordNo++ * 70) + 'ms">' + w + "</span></span>";
+        }).join(" ");
+      });
       requestAnimationFrame(function () { requestAnimationFrame(function () { title.classList.add("words-in"); }); });
 
-      // Reveal variants + stagger, then hand the element back to normal styles
-      document.querySelectorAll(".plan, .contact-card").forEach(function (el) { el.classList.add("zoom"); });
-      var whyHead = document.querySelector(".why .section-head"); if (whyHead) whyHead.classList.add("from-left");
-      document.querySelectorAll(".why-card").forEach(function (el) { el.classList.add("from-right"); });
+      // Scroll reveals with a small stagger, then hand the element back to its normal styles
+      document.querySelectorAll(".plan").forEach(function (el) { el.classList.add("zoom"); });
       var items = document.querySelectorAll(".reveal");
-      // very tall blocks (the comparison table, stacked plans on phones) slide up flat so they appear on time
       items.forEach(function (el) {
-        if (el.offsetHeight > window.innerHeight * 0.95) { el.classList.remove("zoom", "from-left", "from-right"); el.classList.add("flat"); }
-      });
-      items.forEach(function (el) {
+        // very tall blocks (the comparison table) slide up flat so they appear on time
+        if (el.offsetHeight > window.innerHeight * 0.95) { el.classList.remove("zoom"); el.classList.add("flat"); }
         var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.classList.contains("reveal"); });
         var i = sibs.indexOf(el);
         if (i > 0) el.style.transitionDelay = Math.min(i, 6) * 90 + "ms";
         el.addEventListener("transitionend", function done(e) {
           if (e.target !== el || !el.classList.contains("in")) return;
           el.removeEventListener("transitionend", done);
-          el.classList.remove("reveal", "in", "from-left", "from-right", "zoom", "flat");
+          el.classList.remove("reveal", "in", "zoom", "flat");
           el.style.transitionDelay = "";
         });
       });
@@ -1258,204 +1037,363 @@
             if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
           });
         }, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
-        items.forEach(function (el) { io.observe(el); });
+        items.forEach(function (el) { if (hero.contains(el)) setTimeout(function () { el.classList.add("in"); }, 60); else io.observe(el); });
       } else {
-        items.forEach(function (el) { el.classList.remove("reveal", "from-left", "from-right", "zoom", "flat"); });
+        items.forEach(function (el) { el.classList.remove("reveal", "zoom", "flat"); });
       }
 
-      // Count-up numbers (highlights + plan prices)
+      // Count-up numbers (facts + plan prices)
       document.querySelectorAll(".price strong").forEach(function (el) {
-        var n = parseInt(el.textContent.replace(/[^\d]/g, ""), 10);
-        el.classList.add("count"); el.dataset.to = n; el.dataset.prefix = "₹";
+        el.classList.add("count"); el.dataset.to = el.textContent.replace(/[^\d]/g, ""); el.dataset.prefix = "₹";
       });
-      var counters = document.querySelectorAll(".count");
-      function runCount(el) {
-        var to = +el.dataset.to, prefix = el.dataset.prefix || "", start = null, dur = to > 100 ? 1600 : 1100;
-        function step(ts) {
-          if (!start) start = ts;
-          var p = Math.min((ts - start) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = prefix + Math.round(to * eased).toLocaleString("en-IN");
-          if (p < 1) requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
-      }
       if (hasIO && !reduceMotion) {
-        counters.forEach(function (el) { el.textContent = (el.dataset.prefix || "") + "0"; });
         var cio = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
-            if (entry.isIntersecting) { runCount(entry.target); cio.unobserve(entry.target); }
+            if (!entry.isIntersecting) return;
+            cio.unobserve(entry.target);
+            var el = entry.target, to = +el.dataset.to, start = null, dur = to > 100 ? 1600 : 1100;
+            requestAnimationFrame(function step(ts) {
+              if (!start) start = ts;
+              var p = Math.min((ts - start) / dur, 1);
+              el.textContent = (el.dataset.prefix || "") + Math.round(to * (1 - Math.pow(1 - p, 3))).toLocaleString("en-IN");
+              if (p < 1) requestAnimationFrame(step);
+            });
           });
         }, { threshold: 0.6 });
-        counters.forEach(function (el) { cio.observe(el); });
+        document.querySelectorAll(".count").forEach(function (el) { el.textContent = (el.dataset.prefix || "") + "0"; cio.observe(el); });
       }
 
-      // 3D tilt on cards (mouse only)
+      // Plan cards tilt in 3D (mouse only)
       if (finePointer && !reduceMotion) {
-        document.querySelectorAll(".service, .plan, .why-card, .step").forEach(function (el) {
+        document.querySelectorAll(".plan").forEach(function (el) {
           el.classList.add("tilt");
-          var max = el.classList.contains("plan") ? 7 : 10;
           el.addEventListener("pointermove", function (e) {
             if (el.classList.contains("reveal")) return;
             var r = el.getBoundingClientRect();
             var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
             el.classList.add("tilting");
-            el.style.transform = "perspective(1000px) rotateX(" + ((0.5 - py) * max).toFixed(2) + "deg) rotateY(" + ((px - 0.5) * max).toFixed(2) + "deg) translateY(-6px)";
-            el.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
-            el.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
+            el.style.transform = "perspective(1100px) rotateX(" + ((0.5 - py) * 6).toFixed(2) + "deg) rotateY(" + ((px - 0.5) * 6).toFixed(2) + "deg) translateY(-6px)";
           });
-          el.addEventListener("pointerleave", function () {
-            el.classList.remove("tilting");
-            el.style.transform = "";
-          });
+          el.addEventListener("pointerleave", function () { el.classList.remove("tilting"); el.style.transform = ""; });
         });
       }
 
-      // Rotating 3D globe of dots (canvas)
-      var globe = (function () {
-        var canvas = document.getElementById("heroGlobe");
-        if (!canvas || !canvas.getContext) return null;
-        var ctx = canvas.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0;
-        var pts = [], N = 720, golden = Math.PI * (3 - Math.sqrt(5));
-        for (var i = 0; i < N; i++) {
-          var y = 1 - (i / (N - 1)) * 2, rad = Math.sqrt(1 - y * y), th = golden * i;
-          pts.push({ x: Math.cos(th) * rad, y: y, z: Math.sin(th) * rad, gold: i % 11 === 0 });
-        }
-        var rings = [];
-        [[1.32, 0.42, 1], [1.5, -0.62, -1]].forEach(function (cfg) {
-          var list = [];
-          for (var k = 0; k < 90; k++) { var a = k / 90 * Math.PI * 2; list.push({ a: a }); }
-          rings.push({ r: cfg[0], tilt: cfg[1], dir: cfg[2], pts: list });
+      // The line that runs over the four plan cards
+      var planGrid = document.getElementById("planGrid"), planLine = document.getElementById("planLine");
+      function drawPlanLine() {
+        var cards = planGrid.querySelectorAll(".plan"), w = planGrid.offsetWidth, h = planGrid.offsetHeight, gap = 26;
+        planLine.setAttribute("width", w); planLine.setAttribute("height", h);
+        var pts = Array.prototype.map.call(cards, function (c) { return [c.offsetLeft + c.offsetWidth / 2, c.offsetTop - gap]; });
+        var rise = pts[2][1] - pts[3][1];
+        var all = [[0, pts[0][1] + rise * 0.55]].concat(pts, [[w + 40, pts[3][1] - rise * 0.7]]);
+        planLine.querySelector("path").setAttribute("d", "M" + all.map(function (q) { return q.map(Math.round).join(" "); }).join("L"));
+        planLine.querySelectorAll("circle").forEach(function (c) { c.remove(); });
+        pts.forEach(function (q, i) {
+          var c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          c.setAttribute("cx", q[0]); c.setAttribute("cy", q[1]); c.setAttribute("r", 5);
+          c.style.transitionDelay = (0.5 + i * 0.35) + "s";
+          planLine.appendChild(c);
         });
-        function size() {
-          W = canvas.clientWidth; H = canvas.clientHeight;
-          canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-        }
-        size(); window.addEventListener("resize", size);
-        var tiltX = 0.38;
-        function project(x, y, z, R, cx, cy) {
-          var cosX = Math.cos(tiltX), sinX = Math.sin(tiltX);
-          var y2 = y * cosX - z * sinX, z2 = y * sinX + z * cosX;
-          var s = 2.6 / (2.6 - z2);
-          return { X: cx + x * R * s, Y: cy + y2 * R * s, z: z2, s: s };
-        }
-        function draw(t, scrollY) {
-          if (!W) return;
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          ctx.clearRect(0, 0, W, H);
-          var cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.3;
-          var glow = ctx.createRadialGradient(cx, cy, R * 0.2, cx, cy, R * 1.6);
-          glow.addColorStop(0, "rgba(160, 18, 50, 0.28)"); glow.addColorStop(1, "rgba(160, 18, 50, 0)");
-          ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
-          var rot = t * 0.00018 + scrollY * 0.0022, c = Math.cos(rot), s = Math.sin(rot);
-          for (var i = 0; i < pts.length; i++) {
-            var p = pts[i];
-            var x = p.x * c - p.z * s, z = p.x * s + p.z * c;
-            var q = project(x, p.y, z, R, cx, cy);
-            var depth = (q.z + 1) / 2;
-            ctx.globalAlpha = 0.12 + depth * 0.88;
-            ctx.fillStyle = p.gold ? "#ecc073" : (depth > 0.55 ? "#ff8a9b" : "#c2243f");
-            var d = (p.gold ? 2.4 : 1.6) * q.s * (0.55 + depth * 0.7);
-            ctx.fillRect(q.X - d / 2, q.Y - d / 2, d, d);
-          }
-          rings.forEach(function (ring, ri) {
-            var ra = t * 0.0004 * ring.dir + scrollY * 0.003 * ring.dir;
-            var ct = Math.cos(ring.tilt), st = Math.sin(ring.tilt);
-            ring.pts.forEach(function (rp, k) {
-              var a = rp.a + ra, x = Math.cos(a) * ring.r, z0 = Math.sin(a) * ring.r;
-              var y = -z0 * st, z = z0 * ct;
-              var x2 = x * c - z * s, z2 = x * s + z * c;
-              var q = project(x2, y, z2, R, cx, cy), depth = Math.max(0, Math.min(1, (q.z + 1.5) / 3));
-              var lead = k % 30 === 0;
-              ctx.globalAlpha = lead ? 0.95 : 0.12 + depth * 0.5;
-              ctx.fillStyle = lead ? "#ecc073" : (ri ? "#e0566f" : "#ecc073");
-              var d = lead ? 5 * q.s : 1.4 * q.s;
-              ctx.beginPath(); ctx.arc(q.X, q.Y, d / 2, 0, Math.PI * 2); ctx.fill();
-            });
-          });
-          ctx.globalAlpha = 1;
-        }
-        return { draw: draw, canvas: canvas };
-      })();
+      }
+      if (hasIO && !reduceMotion) {
+        var pio = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { planLine.classList.add("in"); pio.disconnect(); } }, { rootMargin: "0px 0px -25% 0px" });
+        pio.observe(planGrid);
+      } else planLine.classList.add("in");
 
-      // Everything that moves with time / scroll runs in one animation loop
-      var bar = document.getElementById("scrollBar");
-      var stage = document.getElementById("heroStage");
-      var hero = document.getElementById("hero");
-      var glowEl = document.getElementById("cursorGlow");
-      var parallax = Array.prototype.slice.call(document.querySelectorAll("[data-parallax]"));
-      var tickers = Array.prototype.map.call(document.querySelectorAll(".ticker-row"), function (row) {
-        var track = row.querySelector(".ticker-track");
-        var html = track.innerHTML; track.innerHTML = html + html + html + html;
+      // ---------- small maths helpers ----------
+      function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function ease(t) { t = clamp(t, 0, 1); return t * t * t * (t * (t * 6 - 15) + 10); }
+      function mix(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]; }
+      function rgba(c, a) { return "rgba(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + "," + a.toFixed(3) + ")"; }
+
+      // ---------- the line itself: 30 days, two points a day, with real-looking pullbacks ----------
+      var DAYS = 30, SUB = 2, N = DAYS * SUB, vals = [];
+      function trend(d) { return 0.04 + 0.96 * Math.pow(clamp(d, 0, DAYS) / DAYS, 1.35); }
+      (function () {
+        var wob = [0, 5, 2, 9, 4, 1, 8, 13, 7, 3, 10, 6, -2, 3, 11, 15, 8, 4, -3, 2, 9, 5, 14, 17, 9, 3, -4, 1, 8, 4, 12, 18, 13, 5, -1, -7, 2, 8, 3, 12, 19, 14, 6, 10, 2, -5, -9, 0, 9, 4, 13, 7, -2, -8, 1, 6, -1, -9, -4, -7, 0];
+        for (var i = 0; i <= N; i++) vals.push(Math.max(0.015, trend(i / SUB) + wob[i] * 0.0062));
+      })();
+      function valAt(d) {
+        var f = clamp(d, 0, DAYS) * SUB, i = Math.min(Math.floor(f), N - 1);
+        return lerp(vals[i], vals[i + 1], f - i);
+      }
+
+      // ---------- camera ----------
+      var cv = document.getElementById("climbChart"), ctx = cv.getContext("2d");
+      var W = 0, H = 0, dpr = 1, wide = true, F = 1500;
+      var marks = [], quiet = [], yDive = 1, yTop = 2, yFull = 3, yEnd = 4;
+      var climb = document.getElementById("climb");
+      var flags = Array.prototype.map.call(document.querySelectorAll(".flag"), function (el) { return { el: el, day: +el.dataset.day }; });
+      function docTop(el) { return el.getBoundingClientRect().top + window.scrollY; }
+      function dayAt(y) { return clamp(1 + (DAYS - 1) * (y - yDive) / (yTop - yDive), 1, DAYS); }
+      function measureScene() {
+        var w = cv.clientWidth, h = cv.clientHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, w < 700 ? 2 : 1.75);
+        if (w !== W || h !== H || cv.width !== Math.round(w * dpr)) {
+          W = w; H = h; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+        }
+        wide = W >= 980;
+        yDive = hero.offsetHeight * 0.85;
+        yTop = docTop(climb) - H * 0.55;
+        yFull = docTop(climb) + H * 0.12;
+        yEnd = docTop(climb) + climb.offsetHeight - H * 0.6;
+        marks = Array.prototype.map.call(document.querySelectorAll("[data-flag]"), function (el) {
+          return { name: el.dataset.flag, day: dayAt(docTop(el) - H * 0.35) };
+        });
+        fitShots();
+        quiet = Array.prototype.map.call(document.querySelectorAll(".section-head p, .ledger-row p, .ledger-row ul, .step, .why-card, .fact, .plans-note"), function (el) {
+          var x = 0, y = 0, e = el;
+          while (e) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
+          return { x: x, y: y, w: el.offsetWidth, h: el.offsetHeight };
+        });
+        drawPlanLine();
+      }
+
+      // The two wide shots fit themselves to the screen: day 0 and day 30 land on fixed screen points
+      var heroCam, finalCam, copyBox = { r: 0, b: 0 };
+      function heroShot() { return blend(heroCam, heroCam, 0); }
+      function finalShot() { return blend(finalCam, finalCam, 0); }
+      function fitShot(shot, x0, y0, x1, y1) {
+        c = shot;
+        for (var i = 0; i < 80; i++) {
+          setAngles();
+          var a = project(0, vals[0], 0), b = project(DAYS, 1, 0);
+          c.zx *= Math.pow(clamp((x1 - x0) * W / (b[0] - a[0]), 0.5, 2), 0.4);
+          c.zy *= Math.pow(clamp((y0 - y1) * H / (a[1] - b[1]), 0.5, 2), 0.4);
+          a = project(0, vals[0], 0); b = project(DAYS, 1, 0);
+          c.ax += ((x0 + x1) * W - a[0] - b[0]) / 2;
+          c.ay += ((y0 + y1) * H - a[1] - b[1]) / 2;
+        }
+        return c;
+      }
+      function fitShots() {
+        var d = wide ? W * 0.105 : W * 0.15;
+        // on phones the hero line sits between the buttons and the "scroll to start" note
+        var act = hero.querySelector(".hero-actions"), cue = hero.querySelector(".hero-cue"), grid = hero.querySelector(".hero-grid");
+        var high = (grid.offsetTop + act.offsetTop + act.offsetHeight + 34) / H, low = (grid.offsetTop + cue.offsetTop - 16) / H;
+        heroCam = fitShot({ fx: 15, fy: 0.45, zx: W * 0.02, zy: H * 0.5, zd: d, yaw: 0.46, pitch: 0.3, ax: W / 2, ay: H / 2, a: 1, left: wide ? 0.55 : 0.8 },
+          wide ? 0.5 : 0.05, wide ? 0.87 : low, wide ? 0.935 : 0.88, wide ? 0.2 : high);
+        var pin = climb.querySelector(".climb-pin"), box = pin.querySelector(".container"), last = box.lastElementChild;
+        copyBox = { r: box.offsetLeft + Math.max(last.offsetWidth, box.querySelector("p").offsetWidth), b: last.offsetTop + last.offsetHeight };
+        finalCam = fitShot({ fx: 15, fy: 0.45, zx: W * 0.02, zy: H * 0.5, zd: d, yaw: 0.34, pitch: 0.3, ax: W / 2, ay: H / 2, a: 1, left: 0.8 },
+          wide ? 0.09 : 0.05, wide ? 0.85 : 0.86, wide ? 0.93 : 0.88, wide ? 0.21 : clamp((copyBox.b + 64) / H, 0.5, 0.72));
+      }
+      function followShot(day) {
+        var k = ease((day - 1) / 7);
+        return wide
+          ? { fx: day, fy: trend(day) + 0.03, zx: W * 0.085, zy: H * 1.9, zd: W * 0.13, yaw: 0.3, pitch: 0.34, ax: W * lerp(0.42, 0.8, k), ay: H * 0.4, a: 0.62, left: 0.3 }
+          : { fx: day, fy: trend(day) + 0.03, zx: W * 0.17, zy: H * 1.15, zd: W * 0.26, yaw: 0.3, pitch: 0.36, ax: W * lerp(0.4, 0.78, k), ay: H * 0.36, a: 0.42, left: 0.4 };
+      }
+      function blend(a, b, t) {
+        var o = {};
+        for (var k in a) o[k] = (k === "zx" || k === "zy") ? Math.exp(lerp(Math.log(a[k]), Math.log(b[k]), t)) : lerp(a[k], b[k], t);
+        return o;
+      }
+
+      // ---------- drawing ----------
+      var c = null, cosY, sinY, cosP, sinP;
+      function setAngles() { cosY = Math.cos(c.yaw); sinY = Math.sin(c.yaw); cosP = Math.cos(c.pitch); sinP = Math.sin(c.pitch); }
+      function project(day, val, z) {
+        var x = (day - c.fx) * c.zx, y = (val - c.fy) * c.zy, d = z - c.zd / 2;
+        var x1 = x * cosY + d * sinY, z1 = d * cosY - x * sinY;
+        var y2 = y * cosP + z1 * sinP, z2 = z1 * cosP - y * sinP;
+        var s = F / Math.max(F + z2, 90);
+        return [c.ax + x1 * s, c.ay - y2 * s, s];
+      }
+      var FALL = [58, 8, 22], FLAT = [128, 0, 32], RISE = [214, 48, 76], HOT = [255, 150, 160], GOLD = [236, 192, 115], ROSE = [224, 86, 111];
+      function line(a, b) { ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+
+      // draws one frame; day = where the visitor is, rest = how visible the not-yet-reached part is, drawn = intro progress in days
+      function drawScene(day, rest, drawn, pulse, finale) {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+        if (c.a < 0.01) return;
+        setAngles();
+        ctx.lineCap = "round"; ctx.lineJoin = "round";
+        var i, a, b, m;
+
+        // back wall: value lines
+        ctx.lineWidth = 1;
+        for (i = 0; i <= 12; i++) {
+          a = project(-3, i / 10, c.zd); b = project(DAYS + 4, i / 10, c.zd);
+          if (Math.min(a[1], b[1]) > H + 40 || Math.max(a[1], b[1]) < -40) continue;
+          ctx.strokeStyle = rgba([255, 255, 255], 0.075 * c.a); line(a, b);
+        }
+
+        // points on the line, front edge and back edge
+        var pts = [];
+        for (i = 0; i <= N; i++) {
+          var d0 = i / SUB;
+          pts.push({ d: d0, v: vals[i], f: project(d0, vals[i], 0), k: project(d0, vals[i], c.zd) });
+        }
+        // strength of a stretch: lit once reached, softer towards the text side of the screen
+        function strength(d, x) {
+          var on = d < day ? 1 : rest;
+          return on * c.a * lerp(c.left, 1, ease((x - W * 0.12) / (c.ax - W * 0.12 || 1)));
+        }
+        var end = Math.min(drawn, rest > 0.02 ? DAYS : day);
+
+        // day posts down to the floor + soft curtain under the line
+        for (i = 0; i < N; i++) {
+          var p = pts[i], q = pts[i + 1];
+          if (p.d >= end) break;
+          if (q.f[0] < -60 || p.f[0] > W + 60) continue;
+          var t1 = clamp((end - p.d) * SUB, 0, 1);
+          var qf = t1 < 1 ? project(lerp(p.d, q.d, t1), lerp(p.v, q.v, t1), 0) : q.f;
+          var qk = t1 < 1 ? project(lerp(p.d, q.d, t1), lerp(p.v, q.v, t1), c.zd) : q.k;
+          var al = strength(p.d, (p.f[0] + qf[0]) / 2);
+          if (al < 0.004) continue;
+          var g0 = project(p.d, 0, 0), g1 = project(q.d, 0, 0);
+          var top = Math.min(p.f[1], qf[1]), bot = Math.min(Math.max(g0[1], g1[1]), top + H * 0.62);
+          var cg = ctx.createLinearGradient(0, top, 0, bot);
+          cg.addColorStop(0, rgba([150, 12, 42], 0.4 * al)); cg.addColorStop(1, rgba([60, 4, 18], 0));
+          ctx.fillStyle = cg;
+          ctx.beginPath(); ctx.moveTo(p.f[0], p.f[1]); ctx.lineTo(qf[0], qf[1]); ctx.lineTo(lerp(g0[0], g1[0], t1), g1[1]); ctx.lineTo(g0[0], g0[1]); ctx.fill();
+          if (i % SUB === 0 && i) {
+            var pg = ctx.createLinearGradient(0, p.f[1], 0, bot);
+            pg.addColorStop(0, rgba(ROSE, 0.4 * al)); pg.addColorStop(1, rgba(ROSE, 0));
+            ctx.strokeStyle = pg; ctx.lineWidth = 1; line(p.f, [g0[0], bot]);
+          }
+
+          // the ribbon: every stretch is a folded facet that catches light when it rises
+          var slope = (q.v - p.v) * SUB * 9, lit = clamp(0.38 + slope * 1.05, 0, 1);
+          var col = lit < 0.4 ? mix(FALL, FLAT, lit / 0.4) : lit < 0.8 ? mix(FLAT, RISE, (lit - 0.4) / 0.4) : mix(RISE, HOT, (lit - 0.8) / 0.2 * 0.55);
+          var fg = ctx.createLinearGradient((p.f[0] + qf[0]) / 2, (p.f[1] + qf[1]) / 2, (p.k[0] + qk[0]) / 2, (p.k[1] + qk[1]) / 2);
+          fg.addColorStop(0, rgba(col, al)); fg.addColorStop(1, rgba(mix(col, [20, 3, 8], 0.62), al));
+          ctx.fillStyle = fg; ctx.strokeStyle = fg; ctx.lineWidth = 0.8;
+          ctx.beginPath(); ctx.moveTo(p.f[0], p.f[1]); ctx.lineTo(qf[0], qf[1]); ctx.lineTo(qk[0], qk[1]); ctx.lineTo(p.k[0], p.k[1]); ctx.closePath(); ctx.fill(); ctx.stroke();
+        }
+        // bright leading edge, warming from rose to gold
+        for (i = 0; i < N; i++) {
+          p = pts[i]; q = pts[i + 1];
+          if (p.d >= end) break;
+          if (q.f[0] < -60 || p.f[0] > W + 60) continue;
+          t1 = clamp((end - p.d) * SUB, 0, 1);
+          qf = t1 < 1 ? project(lerp(p.d, q.d, t1), lerp(p.v, q.v, t1), 0) : q.f;
+          al = strength(p.d, (p.f[0] + qf[0]) / 2);
+          var ec = mix(ROSE, GOLD, ease((p.d - (finale ? 12 : day - 5)) / (finale ? 18 : 5)));
+          ctx.strokeStyle = rgba(ec, 0.16 * al); ctx.lineWidth = 9 * p.f[2]; line(p.f, qf);
+          ctx.strokeStyle = rgba(ec, al); ctx.lineWidth = 2.4 * p.f[2]; line(p.f, qf);
+        }
+        // the road ahead: dashed
+        if (rest < 0.5 && day < DAYS) {
+          ctx.setLineDash([3, 9]); ctx.lineWidth = 1.6; ctx.strokeStyle = rgba(GOLD, 0.5 * c.a * (1 - rest * 2));
+          ctx.beginPath(); m = project(day, valAt(day), 0); ctx.moveTo(m[0], m[1]);
+          for (i = Math.ceil(day * SUB); i <= Math.min(N, (day + 9) * SUB); i++) ctx.lineTo(pts[i].f[0], pts[i].f[1]);
+          ctx.stroke(); ctx.setLineDash([]);
+        }
+
+        // the head of the line
+        var hd = rest > 0.5 ? end : day, ha = (rest > 0.5 ? rest : 1 - rest) * Math.min(1, c.a * 1.5);
+        if (hd > 0) {
+          m = project(hd, valAt(hd), 0);
+          var r = (wide ? 5.5 : 4.5) * Math.max(1, m[2]);
+          var gl = ctx.createRadialGradient(m[0], m[1], 0, m[0], m[1], r * 9);
+          gl.addColorStop(0, rgba(GOLD, 0.5 * ha)); gl.addColorStop(1, rgba(GOLD, 0));
+          ctx.fillStyle = gl; ctx.fillRect(m[0] - r * 9, m[1] - r * 9, r * 18, r * 18);
+          ctx.strokeStyle = rgba(GOLD, (1 - pulse) * 0.8 * ha); ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.arc(m[0], m[1], r * (1 + pulse * 3.6), 0, 7); ctx.stroke();
+          ctx.fillStyle = rgba([255, 246, 228], ha); ctx.beginPath(); ctx.arc(m[0], m[1], r, 0, 7); ctx.fill();
+        }
+
+        // the line steps back softly behind small text so every word stays easy to read
+        var sy = window.scrollY, off = 6000;
+        ctx.save(); ctx.globalCompositeOperation = "destination-out"; ctx.fillStyle = "rgba(0,0,0,.8)";
+        ctx.shadowColor = "rgba(0,0,0,.8)"; ctx.shadowBlur = 48 * dpr; ctx.shadowOffsetX = off * dpr;
+        quiet.forEach(function (r) { if (r.y + r.h > sy - 40 && r.y < sy + H + 40) ctx.fillRect(r.x - 10 - off, r.y - 8 - sy, r.w + 20, r.h + 16); });
+        ctx.restore();
+
+        // finale: the sections you passed, pinned to the day you passed them
+        if (finale > 0.02 && c.a > 0.3) {
+          ctx.font = "600 " + (wide ? 14 : 12) + "px 'Plus Jakarta Sans', sans-serif"; ctx.textAlign = "center";
+          var lastX = -999;
+          marks.forEach(function (mk, n) {
+            m = project(mk.day, valAt(mk.day), 0);
+            if (m[0] - lastX < (wide ? 96 : 74)) return;
+            var up = (wide ? 62 : 40) + Math.max(0, m[1] - project(mk.day, valAt(mk.day), c.zd)[1]);
+            var ly = m[1] - up - 24;
+            if (ly < copyBox.b + 6 && m[0] - 40 < copyBox.r) return;
+            lastX = m[0];
+            var show = ease(finale * 2.2 - n * 0.16) * clamp((c.a - 0.3) / 0.6, 0, 1), half = ctx.measureText(mk.name).width / 2 + 10;
+            ctx.strokeStyle = rgba(GOLD, 0.75 * show); ctx.lineWidth = 1; line(m, [m[0], m[1] - up * show]);
+            ctx.fillStyle = rgba(GOLD, show); ctx.beginPath(); ctx.arc(m[0], m[1], 3.5, 0, 7); ctx.fill();
+            ctx.fillStyle = rgba([255, 255, 255], show); ctx.fillText(mk.name, clamp(m[0], half, W - half), m[1] - up * show - 9);
+          });
+        }
+      }
+
+      // ---------- ticker tape ----------
+      var tapes = Array.prototype.map.call(document.querySelectorAll(".tape-row"), function (row) {
+        var track = row.querySelector(".tape-track"), html = track.innerHTML;
+        track.innerHTML = html + html + html + html;
         return { track: track, dir: +row.dataset.dir || 1, offset: 0, setW: 0 };
       });
-      function measure() { tickers.forEach(function (tk) { tk.setW = tk.track.scrollWidth / 4; }); }
-      measure(); window.addEventListener("resize", measure);
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+      function measureTapes() { tapes.forEach(function (tk) { tk.setW = tk.track.scrollWidth / 4; }); }
 
-      var heroVisible = true;
-      if (hasIO) new IntersectionObserver(function (e) { heroVisible = e[0].isIntersecting; }).observe(hero);
+      function measureAll() { measureScene(); measureTapes(); }
+      measureAll();
+      window.addEventListener("resize", measureAll);
+      window.addEventListener("load", measureAll);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureAll);
+      if ("ResizeObserver" in window) new ResizeObserver(measureAll).observe(document.getElementById("top"));
 
-      var mouse = { x: innerWidth / 2, y: innerHeight / 2, nx: 0, ny: 0, gx: innerWidth / 2, gy: innerHeight / 2, active: false };
-      if (finePointer) {
-        window.addEventListener("pointermove", function (e) {
-          if (e.pointerType !== "mouse") return;
-          mouse.x = e.clientX; mouse.y = e.clientY;
-          mouse.nx = e.clientX / innerWidth - 0.5; mouse.ny = e.clientY / innerHeight - 0.5;
-          if (!mouse.active) { mouse.active = true; glowEl.classList.add("on"); }
-        }, { passive: true });
-        document.documentElement.addEventListener("mouseleave", function () { glowEl.classList.remove("on"); mouse.active = false; });
+      // ---------- one animation loop ----------
+      var ruler = document.getElementById("ruler"), rulerTag = ruler.querySelector("b"), shownDay = 0;
+      var mouse = { x: 0, y: 0, sx: 0, sy: 0 };
+      if (finePointer) window.addEventListener("pointermove", function (e) {
+        mouse.x = e.clientX / innerWidth - 0.5; mouse.y = e.clientY / innerHeight - 0.5;
+      }, { passive: true });
+
+      var camY = window.scrollY, lastY = camY, vel = 0, t0 = performance.now(), lastT = t0;
+      function render(now, y, drawn) {
+        var day = dayAt(y), dive = ease(y / yDive), out = ease((y - yTop) / (yFull - yTop));
+        c = out > 0 ? blend(followShot(day), finalShot(), out) : blend(heroShot(), followShot(day), dive);
+        if (reduceMotion) { // still version: no camera moves, just the full line, quiet behind the text sections
+          dive = dive > 0.5 ? 1 : 0; out = y > yTop + H * 0.2 ? 1 : 0;
+          c = dive ? finalShot() : heroShot();
+          if (dive) { drawn = day = DAYS; if (!out) c.a = 0.28; }
+        }
+        c.a *= 1 - 0.88 * ease((y - yEnd) / (H * 0.6));
+        c.yaw += mouse.sx * 0.16; c.pitch += mouse.sy * 0.08;
+        drawScene(day, 1 - dive, drawn, reduceMotion ? 0 : (now % 2200) / 2200, out);
+
+        // flags ride on the hero line
+        flags.forEach(function (f, i) {
+          var o = clamp((drawn - f.day) / 1.5, 0, 1) * clamp(1 - dive * 6, 0, 1);
+          f.el.style.opacity = o.toFixed(2);
+          if (o) { var q = project(f.day, valAt(f.day), 0); f.el.style.transform = "translate3d(" + q[0].toFixed(1) + "px," + q[1].toFixed(1) + "px,0)"; }
+        });
+
+        // ruler: which day of the 30 the visitor has reached
+        ruler.classList.toggle("on", y > yDive * 0.45);
+        day = dayAt(y);
+        ruler.style.setProperty("--p", ((day - 1) / (DAYS - 1)).toFixed(4));
+        if (Math.floor(day) !== shownDay) { shownDay = Math.floor(day); rulerTag.textContent = "Day " + shownDay; }
       }
-
-      var lastY = window.scrollY, vel = 0, lastT = performance.now(), rx = 0, ry = 0;
       function frame(now) {
         var dt = Math.min(now - lastT, 64) / 1000; lastT = now;
-        var y = window.scrollY, vh = innerHeight;
-        var inst = (y - lastY) / Math.max(dt, 0.001); lastY = y;
-        vel += (inst - vel) * 0.12;
+        var y = window.scrollY;
+        vel += ((y - lastY) / Math.max(dt, 0.001) - vel) * 0.12; lastY = y;
+        camY += (y - camY) * (1 - Math.pow(0.0006, dt));
+        if (Math.abs(y - camY) < 0.3) camY = y;
+        mouse.sx += (mouse.x - mouse.sx) * 0.06; mouse.sy += (mouse.y - mouse.sy) * 0.06;
+        render(now, camY, DAYS * ease((now - t0 - 250) / 2600));
 
-        var max = document.documentElement.scrollHeight - vh;
-        bar.style.transform = "scaleX(" + (max > 0 ? Math.min(y / max, 1) : 0) + ")";
-
-        if (!reduceMotion) {
-          // Ticker: always running, speeds up (or reverses) with scroll
-          var boost = Math.max(-900, Math.min(900, vel * 0.35));
-          tickers.forEach(function (tk) {
-            if (!tk.setW) return;
-            tk.offset += (55 + boost) * tk.dir * dt;
-            var pos = ((tk.offset % tk.setW) + tk.setW) % tk.setW;
-            tk.track.style.transform = "translate3d(" + (-pos).toFixed(2) + "px,0,0)";
-          });
-
-          // Hero dashboard: follows the mouse and tilts back as you scroll
-          if (heroVisible && stage) {
-            var targetX = 6 + Math.min(y * 0.03, 22) - mouse.ny * 14;
-            var targetY = -10 + mouse.nx * 22 + Math.sin(now / 2400) * (finePointer ? 0 : 6);
-            rx += (targetX - rx) * 0.08; ry += (targetY - ry) * 0.08;
-            stage.style.setProperty("--rx", rx.toFixed(2) + "deg");
-            stage.style.setProperty("--ry", ry.toFixed(2) + "deg");
-          }
-          if (heroVisible && globe) {
-            globe.draw(now, y);
-            globe.canvas.style.transform = "translate3d(0," + (y * 0.28).toFixed(1) + "px,0)";
-          }
-
-          // Parallax for floating 3D shapes
-          parallax.forEach(function (el) {
-            var r = el.parentNode.getBoundingClientRect();
-            if (r.bottom < -200 || r.top > vh + 200) return;
-            var off = (r.top + r.height / 2 - vh / 2) * parseFloat(el.dataset.parallax);
-            el.style.transform = "translate3d(0," + off.toFixed(1) + "px,0)";
-          });
-
-          if (mouse.active) {
-            mouse.gx += (mouse.x - mouse.gx) * 0.12; mouse.gy += (mouse.y - mouse.gy) * 0.12;
-            glowEl.style.transform = "translate3d(" + mouse.gx.toFixed(1) + "px," + mouse.gy.toFixed(1) + "px,0)";
-          }
-        }
+        // tape: always running, faster (or backwards) with the scroll
+        var boost = clamp(vel * 0.35, -900, 900);
+        tapes.forEach(function (tk) {
+          if (!tk.setW) return;
+          tk.offset += (48 + boost) * tk.dir * dt;
+          tk.track.style.transform = "translate3d(" + (-(((tk.offset % tk.setW) + tk.setW) % tk.setW)).toFixed(2) + "px,0,0)";
+        });
         requestAnimationFrame(frame);
       }
-      if (reduceMotion && globe) globe.draw(0, 0);
-      requestAnimationFrame(frame);
+      if (reduceMotion) {
+        var still = function () { render(0, window.scrollY, DAYS); };
+        still(); window.addEventListener("scroll", still, { passive: true }); window.addEventListener("resize", still);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(still);
+      } else requestAnimationFrame(frame);
 
       document.getElementById("year").textContent = new Date().getFullYear();
     })();
