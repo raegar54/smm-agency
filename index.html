@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Growvia Digital — E-commerce & Social Media Growth Agency</title>
-  <meta name="claude:search" content="A one-page website for an e-commerce and social media growth agency, in black and maroon. The page is a 3D world: visitors ride a growth line like a roller coaster from day 1 to day 30 as they scroll, past services shown as billboards, with optional 8D sound. Visitors read about marketplace services, compare four 30-day plans, answer three questions to find the right one, switch the page to Hindi, and contact the team by call, WhatsApp or email. Like an agency landing page or pricing page." />
+  <meta name="claude:search" content="A one-page website for an e-commerce and social media growth agency, in black and maroon. The page is a 3D world: visitors ride a growth line like a roller coaster from day 1 to day 30 as they scroll, past services shown as billboards, with optional 8D sound. Visitors read about marketplace services, compare four 30-day plans, answer three questions to find the right one, take a self-driving 3D ride through everything inside a plan, switch the page to Hindi, and contact the team by call, WhatsApp or email. Like an agency landing page or pricing page." />
   <meta name="description" content="Growvia Digital helps sellers grow on Amazon, Flipkart, Meesho, Myntra and social media — account setup, listings, creatives, ads and reports. Plans from ₹10,999." />
   <meta name="theme-color" content="#070707" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23800020'/%3E%3Cstop offset='1' stop-color='%23c2243f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M16 42l12-12 8 8 12-14' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
@@ -127,7 +127,8 @@
     .hero-lead { font-size: 18px; color: rgba(255, 255, 255, .78); max-width: 46ch; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
     .hero-cue { display: flex; align-items: center; gap: 14px; font-size: 14.5px; font-weight: 500; color: rgba(255, 255, 255, .66); }
-    .hero-cue b { color: #fff; font-weight: 700; }
+    .hero-cue b { color: #fff; font-weight: 700; text-decoration: underline; text-decoration-color: rgba(236, 192, 115, .7); text-underline-offset: 5px; }
+    .hero-cue:hover b { color: var(--gold-light); }
     .hero-cue svg { width: 18px; height: 18px; flex: none; color: var(--gold-light); transform: rotate(90deg); animation: nudge 2.2s ease-in-out infinite; }
     @keyframes nudge { 0%, 100% { translate: 0 -3px; } 50% { translate: 0 4px; } }
     .dash-ico { width: 36px; height: 36px; border-radius: var(--radius); display: grid; place-items: center; flex: none; }
@@ -385,7 +386,7 @@
 
     /* Services as a ride: billboards stand beside the track and fly past (only with WebGL and motion on) */
     .ride-skip { display: none; }
-    .riding #services { height: 590vh; padding: 0; }
+    .riding #services { height: 665vh; padding: 0; }
     .riding #services > .container { position: sticky; top: 0; width: 100%; height: 100vh; height: 100svh; overflow: hidden; }
     .riding .ledger { border: 0; }
     .riding #services .section-head, .riding .ledger-row { position: absolute; left: 0; top: 0; margin: 0; visibility: hidden; will-change: transform, opacity; }
@@ -397,8 +398,61 @@
     .riding .ledger-row h3 { font-size: clamp(27px, 2.6vw, 36px); }
     .riding .ledger-row p { margin: 12px 0 16px; }
     .riding .ledger-row li { border-top: 1px solid var(--line); padding: 8px 0; }
-    .riding .ride-skip { display: block; position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 2; padding: 10px 16px; font-size: 14px; font-weight: 600; color: #fff; border-radius: var(--radius); border: 1px solid var(--line-2); background: rgba(14, 7, 9, .88); white-space: nowrap; }
+    /* controls: under the heading in the plain list, along the bottom of the screen in the ride */
+    .ride-bar { margin: -20px 0 44px; }
+    .ride-stop, .ride-msg { display: none; }
+    .ride-tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--line-2); border-radius: var(--radius); background: #0e0709; }
+    .ride-tabs button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 5px; background: transparent; color: #e8dde0; font: inherit; font-size: 15px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background .2s, color .2s; }
+    .ride-tabs button:hover { color: var(--gold-light); }
+    .ride-tabs button[aria-pressed="true"] { background: var(--gold-light); color: #1a0d05; }
+    .riding .ride-bar { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 2; margin: 0; display: flex; align-items: center; gap: 6px; padding: 5px; border: 1px solid var(--line-2); border-radius: 10px; background: rgba(14, 7, 9, .94); }
+    .riding .ride-tabs { border: 0; padding: 0; background: none; flex-wrap: nowrap; }
+    .riding .ride-stop, .riding .ride-skip { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 5px; background: transparent; color: #fff; font: inherit; font-size: 15px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+    .riding .ride-stop { background: var(--maroon-700); min-width: 96px; }
+    .riding .ride-stop svg { width: 17px; height: 17px; }
+    .riding .ride-stop:hover { background: var(--maroon); }
     .ride-skip:hover { color: var(--gold-light); }
+    .riding .ride-msg { display: block; position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%); width: max-content; max-width: 92vw; padding: 6px 12px; border-radius: 5px; background: rgba(14, 7, 9, .9); color: #fff; font-size: 14px; font-weight: 600; }
+    .ride-msg:empty { display: none !important; }
+
+    /* what one plan gives, on every board */
+    .has-plan > p:not(.in-plan), .has-plan > ul { display: none; }
+    .ledger-row .in-plan { grid-column: 1 / -1; margin: 0; font-size: 15px; font-weight: 700; color: var(--gold-light); }
+    .ledger-row dl { grid-column: 2 / -1; }
+    .ledger-row.has-plan { row-gap: 10px; }
+    @media (max-width: 860px) {
+      .ledger-row dl { grid-column: 1 / -1; }
+      html:not(.riding) .ride-tabs { display: flex; flex-wrap: nowrap; max-width: 480px; }
+      html:not(.riding) .ride-tabs button { flex: 1 1 auto; padding: 0 4px; font-size: 14.5px; }
+    }
+    .f-facts .not-in dt { color: #a2969a; } .f-facts .not-in dd svg { color: #a2969a; width: 15px; height: 15px; }
+    .riding .has-plan { padding: 26px 30px 18px; background: rgba(14, 7, 9, .97); }
+    .ledger-row dl div { align-items: center; }
+    .ledger-row dl dd { display: inline-flex; align-items: center; flex: none; }
+    .riding .ledger-row .in-plan { margin: 0 0 4px; }
+    .riding .ledger-row dl { margin-top: 14px; }
+    .riding .ledger-row dl div { padding: 8px 0; font-size: 15.5px; animation: f-turn .5s cubic-bezier(.16, .84, .24, 1) both; }
+    .ride-end .f-plan { font-size: clamp(38px, 4vw, 50px) !important; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; }
+    .end-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .end-pick .f-choice { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .end-pick small { font-size: 14.5px; font-weight: 600; color: var(--gold-light); }
+    .ride-end .f-foot { margin-top: 18px; } .ride-end .f-foot .btn { flex: 1 1 150px; }
+    .ride-in { width: 100%; min-height: 44px; margin-top: 6px; border: 0; background: none; color: #fff; font: inherit; font-size: 14.5px; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(236, 192, 115, .7); text-underline-offset: 5px; cursor: pointer; }
+    .ride-in:hover { color: var(--gold-light); }
+    html:not(.riding) .if-ride, .riding .if-list { display: none; }
+    @media (max-width: 860px) {
+      .in-ride .wa-float { opacity: 0; visibility: hidden; }
+      .riding .ride-bar { display: grid; grid-template-columns: auto 1fr; width: min(480px, 100% - 20px); bottom: 12px; }
+      .riding .ride-tabs { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: 0; }
+      .riding .ride-tabs button { flex: 1 1 auto; padding: 0 6px; font-size: 14.5px; }
+      .riding .ride-skip { justify-self: end; }
+    }
+    @media (max-width: 860px) and (max-height: 740px) {
+      .riding .has-plan { padding: 16px 20px 10px; }
+      .riding .has-plan h3 { font-size: 24px; }
+      .riding .has-plan dl { margin-top: 8px; }
+      .riding .has-plan dl div { padding: 5px 0; line-height: 1.35; }
+    }
 
     /* Language switch */
     .lang-btn { height: 46px; padding: 0 10px; border: 0; border-radius: var(--radius); background: transparent; color: #fff; font: inherit; font-size: 15px; font-weight: 600; white-space: nowrap; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(236, 192, 115, .6); text-underline-offset: 6px; }
@@ -552,7 +606,7 @@
       .flag span { font-size: 13px; padding: 5px 9px; bottom: 34px; }
       .flag::before { height: 34px; }
       .flag.mark span { bottom: 40px; padding: 0 0 4px; } .flag.mark::before { height: 40px; }
-      .riding #services { height: 520vh; }
+      .riding #services { height: 590vh; }
       .riding .ledger-row { display: block; padding: 24px 24px 20px; }
       .riding .ledger-row p { font-size: 15.5px; }
       .steps, .why-list, .plans, .form-grid, .footer-grid, .ledger-row { grid-template-columns: 1fr; }
@@ -610,6 +664,8 @@
       <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5L3 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
       <symbol id="i-seed" viewBox="0 0 24 24"><path d="M12 21v-8M12 13c0-4 3-7 8-7 0 4-3 7-8 7zM12 15c0-3-2.5-5.5-7-5.5 0 3 2.5 5.5 7 5.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
       <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
     <symbol id="i-phones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 14.5A1.5 1.5 0 0 1 5.5 13H7v7H5.5A1.5 1.5 0 0 1 4 18.5zM20 14.5A1.5 1.5 0 0 0 18.5 13H17v7h1.5a1.5 1.5 0 0 0 1.5-1.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -660,7 +716,7 @@
             <a href="https://wa.me/917275198910?text=Hi%2C%20I%20want%20to%20know%20more%20about%20your%20services." target="_blank" rel="noopener" class="btn btn-ghost"><svg><use href="#i-wa"/></svg>WhatsApp us</a>
           </div>
         </div>
-        <p class="hero-cue reveal"><svg aria-hidden="true"><use href="#i-arrow"/></svg><span>Every plan runs 30 days. So does this page. <b>Scroll to start day 1.</b></span></p>
+        <a class="hero-cue reveal" href="#services"><svg aria-hidden="true"><use href="#i-arrow"/></svg><span>Every plan runs 30 days. So does this page. <b class="if-ride">Start the ride.</b><b class="if-list">Scroll to start day 1.</b></span></a>
       </div>
       <div class="flag" data-day="10.5" aria-hidden="true"><span>Listings live</span></div>
       <div class="flag" data-day="18.5" aria-hidden="true"><span>Ads running</span></div>
@@ -690,7 +746,14 @@
           <h2>Everything your online store needs to grow</h2>
           <p>One team for your marketplace accounts, product content, ads and social media, so you can focus on your products and orders.</p>
         </div>
-        <a class="ride-skip" href="#plans">Skip the ride</a>
+        <div class="ride-bar" id="rideBar">
+          <p class="ride-msg" id="rideMsg" aria-hidden="true"></p>
+          <button class="ride-stop" id="rideStop" type="button"></button>
+          <div class="ride-tabs" id="rideTabs" role="group" aria-label="Show what is inside">
+            <button type="button" data-ride="-1" aria-pressed="true">Services</button><button type="button" data-ride="0" aria-pressed="false">Basic</button><button type="button" data-ride="1" aria-pressed="false">Grow</button><button type="button" data-ride="2" aria-pressed="false">Plus</button><button type="button" data-ride="3" aria-pressed="false">Advanced</button>
+          </div>
+          <a class="ride-skip" href="#plans">Skip the ride</a>
+        </div>
         <div class="ledger">
           <article class="ledger-row reveal"><h3>Seller Account Setup</h3><p>Get started on the right marketplaces without the paperwork stress.</p><ul><li>New account creation &amp; onboarding</li><li>Brand store setup</li><li>Fulfilment (FBA / Flipkart) preparation</li></ul></article>
           <article class="ledger-row reveal"><h3>Catalogue &amp; Listings</h3><p>Product listings written and structured so buyers can find them easily.</p><ul><li>Bulk product listing</li><li>Keyword research &amp; listing SEO</li><li>Titles, bullets &amp; descriptions</li></ul></article>
@@ -698,6 +761,7 @@
           <article class="ledger-row reveal"><h3>Ads &amp; Visibility</h3><p>Sponsored campaigns and organic visibility work that bring more buyers to your listings.</p><ul><li>Sponsored ads management</li><li>Competitor &amp; pricing analysis</li><li>Sale-event planning</li></ul></article>
           <article class="ledger-row reveal"><h3>Social Media Marketing</h3><p>Build a brand people follow on Instagram and Facebook, not just a product they scroll past.</p><ul><li>Post design &amp; captions</li><li>Content calendar</li><li>Organic promotions</li></ul></article>
           <article class="ledger-row reveal"><h3>Account Health &amp; Reports</h3><p>We keep your seller accounts in good standing and show you exactly where you're growing.</p><ul><li>Account health monitoring</li><li>Wrong-return &amp; claim filing</li><li>Sales &amp; performance reports</li></ul></article>
+          <article class="ledger-row ride-end reveal" id="rideEnd"></article>
         </div>
       </div>
     </section>
@@ -729,6 +793,7 @@
               <li><span class="tick"><svg><use href="#i-check"/></svg></span>WhatsApp support</li>
             </ul>
             <a class="btn btn-outline plan-btn" data-plan="Basic" data-price="₹10,999" href="#contact">Choose Basic</a>
+            <button class="ride-in" type="button" data-ride="0" data-jump><span class="if-ride">Ride through this plan</span><span class="if-list">See everything inside</span></button>
           </article>
 
           <!-- GROW -->
@@ -747,6 +812,7 @@
               <li><span class="tick"><svg><use href="#i-check"/></svg></span>Fortnightly reports + call support</li>
             </ul>
             <a class="btn btn-outline plan-btn" data-plan="Grow" data-price="₹15,999" href="#contact">Choose Grow</a>
+            <button class="ride-in" type="button" data-ride="1" data-jump><span class="if-ride">Ride through this plan</span><span class="if-list">See everything inside</span></button>
           </article>
 
           <!-- PLUS -->
@@ -765,6 +831,7 @@
               <li><span class="tick"><svg><use href="#i-check"/></svg></span>Weekly reports + monthly strategy call</li>
             </ul>
             <a class="btn plan-btn" data-plan="Plus" data-price="₹21,999" href="#contact">Choose Plus</a>
+            <button class="ride-in" type="button" data-ride="2" data-jump><span class="if-ride">Ride through this plan</span><span class="if-list">See everything inside</span></button>
           </article>
 
           <!-- ADVANCED -->
@@ -783,6 +850,7 @@
               <li><span class="tick"><svg><use href="#i-check"/></svg></span>Priority call &amp; WhatsApp support</li>
             </ul>
             <a class="btn btn-outline plan-btn" data-plan="Advanced" data-price="₹28,999" href="#contact">Choose Advanced</a>
+            <button class="ride-in" type="button" data-ride="3" data-jump><span class="if-ride">Ride through this plan</span><span class="if-list">See everything inside</span></button>
           </article>
         </div>
 
@@ -812,38 +880,38 @@
               </thead>
               <tbody>
                 <tr class="group"><td colspan="5">Marketplace setup</td></tr>
-                <tr data-k="markets"><td>Marketplaces covered</td><td>Any 1</td><td>2</td><td>3</td><td>Up to 5</td></tr>
-                <tr><td>Seller account creation &amp; onboarding</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td></tr>
-                <tr data-k="products"><td>Product listings (SKUs)</td><td>40</td><td>70</td><td>110</td><td>160</td></tr>
-                <tr><td>Listing SEO &amp; keyword optimisation</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td></tr>
-                <tr><td>Brand store setup</td><td>N</td><td>1 platform</td><td>All platforms</td><td>All platforms</td></tr>
-                <tr data-k="aplus"><td>A+ / enhanced brand content</td><td>N</td><td>N</td><td>N</td><td>Y</td></tr>
+                <tr data-board="0" data-k="markets"><td>Marketplaces covered</td><td>Any 1</td><td>2</td><td>3</td><td>Up to 5</td></tr>
+                <tr data-board="0"><td>Seller account creation &amp; onboarding</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td></tr>
+                <tr data-board="1" data-k="products"><td>Product listings (SKUs)</td><td>40</td><td>70</td><td>110</td><td>160</td></tr>
+                <tr data-board="1"><td>Listing SEO &amp; keyword optimisation</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td></tr>
+                <tr data-board="0"><td>Brand store setup</td><td>N</td><td>1 platform</td><td>All platforms</td><td>All platforms</td></tr>
+                <tr data-board="1" data-k="aplus"><td>A+ / enhanced brand content</td><td>N</td><td>N</td><td>N</td><td>Y</td></tr>
 
                 <tr class="group"><td colspan="5">Creatives</td></tr>
-                <tr><td>Product image editing</td><td>20</td><td>35</td><td>55</td><td>80</td></tr>
-                <tr><td>Infographic images</td><td>5</td><td>10</td><td>15</td><td>25</td></tr>
-                <tr><td>Promotional banners</td><td>4</td><td>6</td><td>10</td><td>14</td></tr>
-                <tr data-k="videos"><td>AI product videos</td><td>N</td><td>N</td><td>6</td><td>12</td></tr>
+                <tr data-board="2"><td>Product image editing</td><td>20</td><td>35</td><td>55</td><td>80</td></tr>
+                <tr data-board="2"><td>Infographic images</td><td>5</td><td>10</td><td>15</td><td>25</td></tr>
+                <tr data-board="2"><td>Promotional banners</td><td>4</td><td>6</td><td>10</td><td>14</td></tr>
+                <tr data-board="2" data-k="videos"><td>AI product videos</td><td>N</td><td>N</td><td>6</td><td>12</td></tr>
 
                 <tr class="group"><td colspan="5">Growth &amp; visibility</td></tr>
-                <tr><td>Organic visibility optimisation</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td></tr>
-                <tr data-k="ads"><td>Sponsored ads management</td><td>N</td><td>Y</td><td>Y</td><td>Y</td></tr>
-                <tr><td>Competitor &amp; pricing analysis</td><td>N</td><td>Y</td><td>Y</td><td>Y</td></tr>
-                <tr><td>Account health monitoring</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td></tr>
-                <tr data-k="returns"><td>Wrong-return &amp; claim filing</td><td>N</td><td>Y</td><td>Y</td><td>Y</td></tr>
-                <tr data-k="fulfil"><td>FBA / Flipkart fulfilment preparation</td><td>N</td><td>N</td><td>Y</td><td>Y</td></tr>
+                <tr data-board="3"><td>Organic visibility optimisation</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td></tr>
+                <tr data-board="3" data-k="ads"><td>Sponsored ads management</td><td>N</td><td>Y</td><td>Y</td><td>Y</td></tr>
+                <tr data-board="3"><td>Competitor &amp; pricing analysis</td><td>N</td><td>Y</td><td>Y</td><td>Y</td></tr>
+                <tr data-board="5"><td>Account health monitoring</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td></tr>
+                <tr data-board="5" data-k="returns"><td>Wrong-return &amp; claim filing</td><td>N</td><td>Y</td><td>Y</td><td>Y</td></tr>
+                <tr data-board="0" data-k="fulfil"><td>FBA / Flipkart fulfilment preparation</td><td>N</td><td>N</td><td>Y</td><td>Y</td></tr>
 
                 <tr class="group"><td colspan="5">Social media marketing</td></tr>
-                <tr data-k="social"><td>Social media posts (Instagram &amp; Facebook)</td><td>N</td><td>8</td><td>12</td><td>20</td></tr>
-                <tr><td>Organic promotions</td><td>N</td><td>N</td><td>Y</td><td>Y</td></tr>
+                <tr data-board="4" data-k="social"><td>Social media posts (Instagram &amp; Facebook)</td><td>N</td><td>8</td><td>12</td><td>20</td></tr>
+                <tr data-board="4"><td>Organic promotions</td><td>N</td><td>N</td><td>Y</td><td>Y</td></tr>
 
                 <tr class="group"><td colspan="5">Reports &amp; support</td></tr>
-                <tr><td>Sales &amp; performance reports</td><td>Monthly</td><td>Fortnightly</td><td>Weekly</td><td>Weekly</td></tr>
-                <tr><td>Strategy call</td><td>N</td><td>N</td><td>Monthly</td><td>Every 2 weeks</td></tr>
-                <tr><td>Seller training session</td><td>N</td><td>N</td><td>Y</td><td>Y</td></tr>
-                <tr><td>WhatsApp support</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td></tr>
-                <tr><td>Call support</td><td>N</td><td>Y</td><td>Y</td><td>Y</td></tr>
-                <tr><td>Priority support</td><td>N</td><td>N</td><td>N</td><td>Y</td></tr>
+                <tr data-board="5"><td>Sales &amp; performance reports</td><td>Monthly</td><td>Fortnightly</td><td>Weekly</td><td>Weekly</td></tr>
+                <tr data-board="5"><td>Strategy call</td><td>N</td><td>N</td><td>Monthly</td><td>Every 2 weeks</td></tr>
+                <tr data-board="0"><td>Seller training session</td><td>N</td><td>N</td><td>Y</td><td>Y</td></tr>
+                <tr data-board="5"><td>WhatsApp support</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td></tr>
+                <tr data-board="5"><td>Call support</td><td>N</td><td>Y</td><td>Y</td><td>Y</td></tr>
+                <tr data-board="5"><td>Priority support</td><td>N</td><td>N</td><td>N</td><td>Y</td></tr>
                 <tr><td>Plan duration</td><td>30 days</td><td>30 days</td><td>30 days</td><td>30 days</td></tr>
                 <tr class="price-row"><td>Price</td><td><strong>₹10,999</strong></td><td><strong>₹15,999</strong></td><td><strong>₹21,999</strong></td><td><strong>₹28,999</strong></td></tr>
               </tbody>
@@ -1055,7 +1123,7 @@
         "Sell more on every marketplace.": "हर मार्केटप्लेस पर ज़्यादा बेचें।", "Grow your brand everywhere.": "अपना ब्रांड हर जगह बढ़ाएँ।",
         "From seller account setup and catalogue listings to product creatives, ads and social media, we handle the work that gets your products seen and sold.": "सेलर अकाउंट और कैटलॉग लिस्टिंग से लेकर प्रोडक्ट फ़ोटो, विज्ञापन और सोशल मीडिया तक, आपके प्रोडक्ट को दिखाने और बेचने का पूरा काम हम संभालते हैं।",
         "View plans": "प्लान देखें", "WhatsApp us": "WhatsApp करें",
-        "Every plan runs 30 days. So does this page.": "हर प्लान 30 दिन का है। यह पेज भी।", "Scroll to start day 1.": "पहला दिन शुरू करने के लिए स्क्रॉल करें।",
+        "Every plan runs 30 days. So does this page.": "हर प्लान 30 दिन का है। यह पेज भी।", "Start the ride.": "राइड शुरू करें।", "Scroll to start day 1.": "पहला दिन शुरू करने के लिए स्क्रॉल करें।",
         "Listings live": "लिस्टिंग लाइव", "Ads running": "विज्ञापन चालू", "Report sent": "रिपोर्ट भेजी",
         "Product listings": "प्रोडक्ट लिस्टिंग", "Listing SEO": "लिस्टिंग SEO", "Product photos": "प्रोडक्ट फ़ोटो", "Sponsored ads": "स्पॉन्सर्ड विज्ञापन", "Brand stores": "ब्रांड स्टोर", "Social media": "सोशल मीडिया", "Account health": "अकाउंट हेल्थ", "Growth reports": "ग्रोथ रिपोर्ट",
         "simple plans, one for each stage": "आसान प्लान, हर पड़ाव के लिए एक", "marketplaces, from Amazon to Meesho": "मार्केटप्लेस, Amazon से Meesho तक", "days": "दिन", "per plan, then renew or upgrade": "हर प्लान की अवधि, फिर रिन्यू या अपग्रेड करें", "support included in every plan": "सपोर्ट हर प्लान में शामिल",
@@ -1116,6 +1184,11 @@
         "Your name": "आपका नाम", "Full name": "पूरा नाम", "Phone number": "फ़ोन नंबर", "10-digit mobile": "10 अंकों का मोबाइल नंबर", "Brand / business name": "ब्रांड / बिज़नेस का नाम", "e.g. your store name": "जैसे आपके स्टोर का नाम", "Interested plan": "पसंद का प्लान", "Not sure yet": "अभी तय नहीं", "Tell us about your business": "अपने बिज़नेस के बारे में बताएँ", "What do you sell? Which marketplaces are you on (or want to start on)?": "आप क्या बेचते हैं? किन मार्केटप्लेस पर हैं (या शुरू करना चाहते हैं)?", "Send on WhatsApp": "WhatsApp पर भेजें", "Opens WhatsApp with your details filled in. Nothing is stored on this website.": "WhatsApp आपकी भरी हुई जानकारी के साथ खुलेगा। इस वेबसाइट पर कुछ भी सेव नहीं होता।",
 
         "E-commerce & social media growth agency helping sellers grow on Amazon, Flipkart, Meesho, Myntra and beyond.": "ई-कॉमर्स और सोशल मीडिया ग्रोथ एजेंसी, जो Amazon, Flipkart, Meesho, Myntra और दूसरे मार्केटप्लेस पर सेलर को बढ़ने में मदद करती है।", "Quick links": "ज़रूरी लिंक", "Compare plans": "प्लान की तुलना", "Growvia Digital. All rights reserved.": "Growvia Digital. सर्वाधिकार सुरक्षित।", "Amazon, Flipkart, Meesho and other names are trademarks of their respective owners.": "Amazon, Flipkart, Meesho और दूसरे नाम उनके अपने मालिकों के ट्रेडमार्क हैं।",
+
+        // the ride
+        "Ride through this plan": "इस प्लान की राइड लें", "See everything inside": "अंदर का सब कुछ देखें", "Show what is inside": "देखें कि अंदर क्या है", "Inside {p}": "{p} में आपको मिलेगा", "Stop": "रोकें", "Go": "चलाएँ", "Ride again": "फिर से चलाएँ",
+        "The ride moves by itself. Touch anywhere to stop.": "राइड अपने आप चलती है। रोकने के लिए कहीं भी छुएँ।", "The ride moves by itself. Click anywhere to stop.": "राइड अपने आप चलती है। रोकने के लिए कहीं भी क्लिक करें।", "Stopped. It starts again by itself.": "रुक गई। थोड़ी देर में अपने आप चलेगी।", "Stopped. Press Go to continue.": "राइड रुकी है। आगे बढ़ने के लिए “चलाएँ” दबाएँ।",
+        "Look inside a plan": "किसी प्लान के अंदर देखें", "Pick one and ride past everything you get in it.": "एक चुनें और देखें कि उसमें क्या-क्या मिलता है।", "Ad spend is separate. You pay it directly to the marketplace.": "विज्ञापन का ख़र्च अलग है। वह आप सीधे मार्केटप्लेस को देते हैं।", "Choose {p}": "{p} चुनें", "See all plans": "सभी प्लान देखें",
 
         // plan finder
         "Close": "बंद करें", "Back": "पीछे", "Question {a} of 3": "सवाल {a} / 3", "How many marketplaces do you want to sell on?": "आप कितने मार्केटप्लेस पर बेचना चाहते हैं?", "How many products should we list in 30 days?": "30 दिन में कितने प्रोडक्ट लिस्ट करने हैं?", "What else do you need?": "और क्या-क्या चाहिए?", "Choose any that apply, or none.": "जो चाहिए वो चुनें, या कुछ भी नहीं।",
@@ -1193,8 +1266,9 @@
       function make(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
       function icon(id) { var h = make("span"); h.innerHTML = '<svg aria-hidden="true"><use href="#i-' + id + '"/></svg>'; return h.firstChild; }
       var FP = all(".plan-btn").map(function (b) { return { name: b.dataset.plan, price: b.dataset.price, card: b.closest(".plan") }; });
-      function tableRow(key) {
-        var td = all('.compare tr[data-k="' + key + '"] td').map(function (c) { return c.textContent.trim(); });
+      function tableRow(key) { return readRow(document.querySelector('.compare tr[data-k="' + key + '"]')); }
+      function readRow(tr) {
+        var td = all("td", tr).map(function (c) { return c.textContent.trim(); });
         return { label: td[0], cells: td.slice(1), max: td.slice(1).map(function (c) { return +(c.match(/\d+/g) || [0]).pop(); }), from: td.slice(1).findIndex(function (c) { return c !== "N"; }) };
       }
       var F_MARKETS = tableRow("markets"), F_PRODUCTS = tableRow("products"), F_EXTRAS = ["ads", "social", "returns", "videos", "fulfil", "aplus"].map(tableRow);
@@ -1210,6 +1284,11 @@
         if (fPick.products !== undefined) need.push(fPick.products === "?" ? 0 : Math.min(fPick.products, FP.length - 1));
         (fPick.extras || []).forEach(function (x) { if (x !== skip) need.push(F_EXTRAS[x].from); });
         return Math.max.apply(null, need);
+      }
+      function factLine(r, lv) { // one line: what it is, and how much of it this plan gives
+        var v = r.cells[lv], line = make("div", v === "N" ? "not-in" : ""), dd = make("dd");
+        if (v === "Y" || v === "N") { var ic = icon(v === "Y" ? "check" : "x"); ic.removeAttribute("aria-hidden"); ic.setAttribute("role", "img"); ic.setAttribute("aria-label", t(v === "Y" ? "Included" : "Not included")); dd.append(ic); } else dd.textContent = t(v);
+        line.append(make("dt", "", t(r.label)), dd); return line;
       }
       function drawBars() {
         var lv = levelOf();
@@ -1248,8 +1327,7 @@
           fBody.insertBefore(make("p", "f-count", t("Our suggestion for you")), head);
           head.className = "f-plan"; head.append(plan.name, " "); var pr = make("span", "", plan.price + " "); pr.append(make("small", "", t("/ 30 days"))); head.append(pr);
           [F_MARKETS, F_PRODUCTS].concat(extras.map(function (x) { return F_EXTRAS[x]; })).forEach(function (r) {
-            var dd = make("dd"); if (r.cells[lv] === "Y") { dd.append(icon("check")); dd.setAttribute("aria-label", t("Included")); } else dd.textContent = t(r.cells[lv]);
-            var line = make("div"); line.append(make("dt", "", t(r.label)), dd); facts.append(line);
+            facts.append(factLine(r, lv));
           });
           list = facts;
           // be honest when a single extra is what pushes the price up
@@ -1281,6 +1359,44 @@
         card.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: card.offsetHeight > innerHeight - 200 ? "start" : "center" });
         card.querySelector(".plan-btn").focus({ preventScroll: true });
       });
+
+      // ---------- the ride can show the services, or everything inside one plan ----------
+      var ridePlan = -1, endBoard = $("rideEnd"), boards = all(".ledger-row").filter(function (b) { return b !== endBoard; });
+      var INSIDE = boards.map(function (b, i) { return all('.compare tr[data-board="' + i + '"]').map(readRow); });
+      function fillBoards() {
+        boards.forEach(function (b, i) {
+          all(".in-plan, dl", b).forEach(function (e) { e.remove(); });
+          b.classList.toggle("has-plan", ridePlan >= 0);
+          if (ridePlan < 0) return;
+          var dl = make("dl", "f-facts"), got = function (r) { return r.cells[ridePlan] !== "N"; };
+          INSIDE[i].filter(got).concat(INSIDE[i].filter(function (r) { return !got(r); })).forEach(function (r) { dl.append(factLine(r, ridePlan)); });
+          b.prepend(make("p", "in-plan", t("Inside {p}", { p: FP[ridePlan].name }))); b.append(dl);
+        });
+        endBoard.textContent = "";
+        if (ridePlan < 0) {
+          var pick = make("div", "end-pick");
+          FP.forEach(function (p, i) { var b = make("button", "f-choice", p.name + " "); b.type = "button"; b.append(make("small", "", p.price)); b.addEventListener("click", function () { choosePlan(i); }); pick.append(b); });
+          endBoard.append(make("h3", "", t("Look inside a plan")), make("p", "", t("Pick one and ride past everything you get in it.")), pick);
+        } else {
+          var p = FP[ridePlan], h = make("h3", "f-plan", p.name + " "), pr = make("span", "", p.price + " "), foot = make("div", "f-foot");
+          pr.append(make("small", "", t("/ 30 days"))); h.append(pr);
+          var go = make("a", "btn btn-wa", t("Choose {p}", { p: p.name })), rest = make("a", "btn btn-outline", t("See all plans"));
+          go.prepend(icon("wa")); go.target = "_blank"; go.rel = "noopener"; go.href = p.card.querySelector(".plan-btn").href; rest.href = "#plans"; foot.append(go, rest);
+          endBoard.append(h, make("p", "", t("Ad spend is separate. You pay it directly to the marketplace.")), foot);
+        }
+        all("#rideTabs button").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.ride === ridePlan)); });
+      }
+      function choosePlan(i, jump) {
+        var was = ridePlan, at = Math.round((window.scrollY - rideTop) / rideStep);
+        ridePlan = i; fillBoards(); measureAll();
+        if (riding) {
+          auto.off = false; auto.held = false;
+          // a first choice starts from the first board; switching between plans stays at the same board, to compare
+          if (jump || (i >= 0 && (was < 0 || at < 1 || at >= STOPS - 1))) goToBoard(1);
+          auto.at = performance.now() + 900;
+        } else if (jump) window.scrollTo({ top: pageTop($("rideBar")) - 110, behavior: reduceMotion ? "auto" : "smooth" });
+      }
+      all("[data-ride]").forEach(function (b) { b.addEventListener("click", function () { choosePlan(+b.dataset.ride, "jump" in b.dataset); }); });
 
       // Compare table ✓ / ✗ icons
       document.querySelectorAll(".compare tbody td:not(:first-child)").forEach(function (td) {
@@ -1381,7 +1497,7 @@
       }
 
       // ---------- where on the page each camera shot lives ----------
-      var STOPS = 7, heroCam, finalCam, keys = [], marks = [], quiet = [], copyBox = { r: 0, b: 0 };
+      var STOPS = 8, heroCam, finalCam, keys = [], marks = [], quiet = [], copyBox = { r: 0, b: 0 };
       var yDive = 1, yTop = 2, yFull = 3, yEnd = 4, rideTop = 0, rideStep = 1, rideEnd = 0, riding = false;
       function dayLine(y) { return clamp(1 + (DAYS - 1) * (y - yDive) / (yTop - yDive), 1, DAYS); }
       function rideStation(y) { // slows down at every sign so it can be read
@@ -1422,7 +1538,7 @@
         for (var i = 1; i < keys.length; i++) if (keys[i].s[0] < keys[i - 1].s[1]) { var m = (keys[i].s[0] + keys[i - 1].s[1]) / 2; keys[i - 1].s[1] = m; keys[i].s[0] = m + 1; }
 
         // the world steps back behind small text
-        quiet = all((riding ? "" : ".ledger-row p, .ledger-row ul, #services .section-head p, ") + "#compare .section-head p, #plans .section-head p, #process .section-head p, #why .section-head p, .step, .why-card, .fact, .plans-note").map(function (el) {
+        quiet = all((riding ? "" : ".ledger-row p, .ledger-row ul, .ledger-row dl, #services .section-head p, ") + "#compare .section-head p, #plans .section-head p, #process .section-head p, #why .section-head p, .step, .why-card, .fact, .plans-note").map(function (el) {
           return [pageLeft(el) - 8, pageTop(el) - 6, pageLeft(el) + el.offsetWidth + 8, pageTop(el) + el.offsetHeight + 6];
         });
         placeSigns();
@@ -1433,10 +1549,12 @@
       var signs = all("#services .section-head, .ledger-row").map(function (el, i) { return { el: el, side: i === 0 ? 0 : i % 2 ? -1 : 1, p: null }; }), signDepth = 4;
       function placeSigns() {
         if (!riding) { signs.forEach(function (s) { s.el.style.transform = s.el.style.opacity = s.el.style.visibility = ""; }); return; }
+        var bar = $("rideBar"), room = bar.parentNode.clientHeight - bar.offsetHeight - 66; // boards live between the header and the controls
         signDepth = clamp((dayLine(rideTop + rideStep) - dayLine(rideTop)) * 2.3 * 1.1, 2.4, 5);
         signs.forEach(function (s, i) { // stand each one so it reads at full size when the ride slows down for it
           C = rideShot(dayLine(rideTop + i * rideStep)); setCamera();
-          var yAt = Math.max(H * (s.side ? (wide ? 0.49 : 0.4) : 0.27), (s.side ? 104 : 96) + s.el.offsetHeight / 2);
+          s.fit = Math.min(1, s.side ? (room - 92) / s.el.offsetHeight : Math.max(0.84, (H * 0.4 - 92) / s.el.offsetHeight));
+          var half = s.el.offsetHeight * s.fit / 2, yAt = clamp(H * (s.side ? (wide ? 0.47 : 0.4) : 0.27), 92 + half, Math.max(room - half, 92 + half));
           s.p = unproject(W * (wide ? 0.5 + s.side * 0.235 : 0.5), yAt, signDepth);
         });
       }
@@ -1446,7 +1564,7 @@
           var q = project(s.p), r = q[2] / signDepth, o = r > 0.3 ? (wide ? step01(0.4, 0.74, r) * (1 - step01(1.22, 1.72, r)) : step01(0.56, 0.84, r) * (1 - step01(1.08, 1.42, r))) : 0;
           if (o < 0.01) { if (s.on !== 0) { s.el.style.visibility = "hidden"; s.on = 0; } return; }
           s.on = 1; s.el.style.visibility = "visible"; s.el.style.opacity = o.toFixed(3);
-          s.el.style.transform = "translate3d(" + q[0].toFixed(1) + "px," + q[1].toFixed(1) + "px,0) translate(-50%,-50%) rotate(" + (C.roll * 0.4).toFixed(4) + "rad) scale(" + (1 / r).toFixed(4) + ") perspective(1100px) rotateY(" + (-s.side * (wide ? 11 : 5) / r).toFixed(2) + "deg)";
+          s.el.style.transform = "translate3d(" + q[0].toFixed(1) + "px," + q[1].toFixed(1) + "px,0) translate(-50%,-50%) rotate(" + (C.roll * 0.4).toFixed(4) + "rad) scale(" + (s.fit / r).toFixed(4) + ") perspective(1100px) rotateY(" + (-s.side * (wide ? 11 : 5) / r).toFixed(2) + "deg)";
         });
       }
       function shotAt(y, day) {
@@ -1832,6 +1950,52 @@
         }
       }
 
+      // ---------- the ride drives itself ----------
+      // It rolls slowly and lingers at every board. Any touch, click, key or scroll stops it at once;
+      // it starts again by itself a moment after the visitor lets go. Stop holds it until Go is pressed.
+      var auto = { on: false, off: false, held: false, at: 0, y: 0, v: 0, seen: window.scrollY, shown: "" };
+      var AGAIN = 2600, rideStop = $("rideStop"), rideMsg = $("rideMsg");
+      function letGo(ms) { auto.on = false; auto.held = false; auto.at = performance.now() + ms; }
+      function hold() { auto.on = false; auto.held = true; }
+      window.addEventListener("touchstart", hold, { passive: true });
+      ["touchend", "touchcancel"].forEach(function (n) { window.addEventListener(n, function (e) { if (!e.touches.length) letGo(AGAIN); }, { passive: true }); });
+      window.addEventListener("pointerdown", function (e) { if (e.pointerType === "mouse") hold(); });
+      ["pointerup", "blur"].forEach(function (n) { window.addEventListener(n, function (e) { if (auto.held && (n === "blur" || e.pointerType === "mouse")) letGo(AGAIN); }); });
+      ["wheel", "keydown"].forEach(function (n) { window.addEventListener(n, function () { letGo(AGAIN); }, { passive: true }); });
+      function goToBoard(i) { auto.on = false; auto.seen = rideTop + i * rideStep; window.scrollTo({ top: auto.seen, behavior: "instant" }); auto.seen = window.scrollY; }
+      rideStop.addEventListener("click", function () {
+        if (auto.off) auto.off = false;
+        else if (auto.shown.slice(0, 3) === "end") goToBoard(ridePlan < 0 ? 0 : 1);
+        else auto.off = true;
+        auto.at = performance.now() + 500;
+      });
+      function selfDrive(now, dt, y) {
+        var last = rideTop + (STOPS - 1) * rideStep, end = y >= last - 2, near = riding && y > rideTop - H * 0.25 && y < rideEnd + H * 0.2;
+        if (auto.on && Math.abs(y - auto.y) > 3) letGo(1600); // the page was scrolled some other way
+        else if (!auto.on && Math.abs(y - auto.seen) > 0.6) auto.at = Math.max(auto.at, now + 1600);
+        auto.seen = y;
+        var go = near && !end && !auto.off && !auto.held && now >= auto.at && !finder.open && !header.classList.contains("menu-open");
+        if (go && !auto.on) { auto.on = true; auto.y = y; auto.v = 0; }
+        if (!go) auto.on = false;
+        if (auto.on) {
+          var u = (auto.y - rideTop) / rideStep, at = Math.max(Math.round(u), 0);
+          var read = at === 0 ? 1.8 : ridePlan < 0 ? 3 : 1.6 + 0.5 * (INSIDE[at - 1] || []).length; // seconds to linger at this board
+          auto.v += (1 - auto.v) * Math.min(1, dt * 1.6);
+          auto.y = Math.min(last, auto.y + rideStep * dt * auto.v * lerp(0.14 / read, 0.24, step01(0.05, 0.2, Math.abs(u - at))));
+          window.scrollTo({ top: auto.y, behavior: "instant" }); auto.seen = window.scrollY; y = auto.y;
+        }
+        if (near) {
+          var state = (end ? "end" : auto.off ? "off" : auto.held || (now < auto.at && auto.shown) ? "wait" : y < rideTop + rideStep * 1.4 && ridePlan < 0 ? "start" : "run") + LANG;
+          if (state !== auto.shown) {
+            auto.shown = state; var k = state.slice(0, -2);
+            rideStop.textContent = ""; rideStop.append(icon(k === "off" || k === "end" ? "play" : "pause"), t(k === "off" ? "Go" : k === "end" ? "Ride again" : "Stop"));
+            rideMsg.textContent = k === "start" ? t(finePointer ? "The ride moves by itself. Click anywhere to stop." : "The ride moves by itself. Touch anywhere to stop.") : k === "wait" ? t("Stopped. It starts again by itself.") : k === "off" ? t("Stopped. Press Go to continue.") : "";
+          }
+        }
+        if (near !== auto.near) { auto.near = near; root.classList.toggle("in-ride", near); }
+        return y;
+      }
+
       // keeps it smooth on every phone: if frames get slow, the picture gets a little softer,
       // and if that is still not enough the page changes to the light version before the ride starts
       var slowSum = 0, slowN = 0;
@@ -1844,7 +2008,7 @@
       function frame(now) {
         var ms = now - lastT, dt = Math.min(ms, 64) / 1000; lastT = now;
         if (gl && ms < 400 && now - t0 > 1500) keepSmooth(ms);
-        var y = window.scrollY;
+        var y = selfDrive(now, dt, window.scrollY);
         vel += ((y - lastY) / Math.max(dt, 0.001) - vel) * 0.12; lastY = y;
         camY += (y - camY) * (1 - Math.pow(0.0006, dt));
         if (Math.abs(y - camY) < 0.3) camY = y;
@@ -1866,7 +2030,7 @@
       var langBtn = $("langBtn"), words = null, waLinks = all('a[href*="wa.me"][href*="text="]:not(.plan-btn)').map(function (a) { return [a, decodeURIComponent(a.href.split("text=")[1])]; });
       function findWords() { // every piece of text and label that has a Hindi version
         words = [];
-        var skip = "script,style,svg,#heroTitle,.ruler,.finder,.lang-btn,.count", w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
+        var skip = "script,style,svg,#heroTitle,.ruler,.finder,.lang-btn,.count,.ride-end,.in-plan,.ledger-row dl,.ride-stop,.ride-msg", w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
         while ((n = w.nextNode())) {
           var raw = n.data, en = raw.replace(/\s+/g, " ").trim();
           if (HI[en] && !n.parentNode.closest(skip)) words.push({ node: n, en: raw, hi: raw.match(/^\s*/)[0] + HI[en] + raw.match(/\s*$/)[0] });
@@ -1881,6 +2045,7 @@
         words.forEach(function (w) { if (w.node) w.node.data = w[next]; else w.el.setAttribute(w.attr, w[next]); });
         splitTitle();
         all(".plan-btn").forEach(function (b) { b.href = waLink(t("Hi, I'm interested in the {p} plan. Please share more details.", { p: b.dataset.plan + " (" + b.dataset.price + ")" })); });
+        fillBoards();
         waLinks.forEach(function (l) { l[0].href = waLink(t(l[1])); });
         langBtn.textContent = next === "hi" ? "English" : "हिन्दी"; langBtn.lang = next === "hi" ? "en" : "hi";
         document.title = next === "hi" ? "Growvia Digital — ई-कॉमर्स और सोशल मीडिया ग्रोथ एजेंसी" : pageTitle;

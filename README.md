@@ -18,7 +18,8 @@ Everything (HTML, CSS, JS) is in **`index.html`**, so there is no build step.
 One real 3D world runs behind the whole page: a growth line, 30 days long like every plan, over a city of day towers. It is drawn live with WebGL2 in `<canvas id="climbChart">`, with no libraries. The script block is titled **THE CLIMB**.
 
 - **Hero:** the whole line and city, seen from the side. Move the mouse (or tilt an Android phone) to look around
-- **Services:** the camera drops onto the line and the visitor rides it like a roller coaster. Each service is a billboard beside the track, and day numbers are painted on the track. "Skip the ride" jumps to the plans
+- **Services:** the camera drops onto the line and the visitor rides it like a roller coaster. Each service is a billboard beside the track, and day numbers are painted on the track. The ride **moves slowly by itself** and lingers at each billboard. Any touch, click, key or scroll stops it at once, and it starts again a few seconds after the visitor lets go. **Stop / Go** holds it for as long as they like, and "Skip the ride" jumps to the plans
+- **Ride through a plan:** the Basic / Grow / Plus / Advanced buttons (also on every plan card) change the billboards to show everything inside that plan, ending with its price and a WhatsApp button
 - **Plans to FAQ:** the camera circles the line to a new angle for every section
 - **End:** it pulls back to show the whole climb, with each section pinned to its day
 - **8D sound:** a button in the header, off by default. Music circles the listener's head, wind follows the scroll speed, and each new day plays a note. It is made live in the browser, with no audio files
@@ -34,6 +35,8 @@ To change the shape of the line, edit `trend()` and the `wob` numbers. To change
 | Agency name | Search for `Growvia` (logo, title, footer) |
 | Prices / plan features | Section `id="plans"` (cards) and `id="compare"` (table). In the table, `Y` = ✓ and `N` = ✗ |
 | Plan finder | It reads its limits from the comparison table (rows with `data-k`), so editing the table updates it. Prices come from `data-price` on the plan buttons |
+| What each plan's ride shows | It reads the comparison table, so edit the table. `data-board` on a table row (0 to 5) says which billboard it appears on |
+| Speed of the ride | `selfDrive()` in the `<script>`: `read` is the seconds spent at each billboard, `0.24` is the speed between them, and `AGAIN` is the wait before it restarts (in thousandths of a second) |
 | Hindi text | The `HI` list in the `<script>`: English on the left, Hindi on the right. If you change an English sentence on the page, change the same English text in this list too, or it will stay in English |
 | Names, phone numbers & emails | Search for `Raghwendra` / `Shivam` / `7275198910` / `7398445880` / `@gmail.com` |
 | Number that receives form & plan enquiries | `WA_NUMBER` in the `<script>` at the bottom |
