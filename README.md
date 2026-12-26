@@ -19,6 +19,8 @@ One real 3D world runs behind the whole page: a growth line, 30 days long like e
 
 - **Hero:** the whole line and city, seen from the side. Move the mouse (or tilt an Android phone) to look around
 - **Services:** the camera drops onto the line and the visitor rides it like a roller coaster. Each service is a billboard beside the track, and day numbers are painted on the track. The ride **moves slowly by itself** and lingers at each billboard. Any touch, click, key or scroll stops it at once, and it starts again a few seconds after the visitor lets go. **Stop / Go** holds it for as long as they like, and "Skip the ride" jumps to the plans
+- **The end of the ride:** after the last billboard the track races to day 30, where giant gold letters stand. The visitor types their shop or brand name and it lights up with sparks. Then they can start on WhatsApp (name and chosen plan filled in) or save a tall picture of their name for their WhatsApp status, with the agency's name on it. The name stays only in the visitor's own browser, and also fills the enquiry form and the last button
+- **A ready-made page for one customer:** on your own web address, add `?brand=Sharma+Kurtis` to the link and that customer finds their own name waiting at the top
 - **Ride through a plan:** the Basic / Grow / Plus / Advanced buttons (also on every plan card) change the billboards to show everything inside that plan, ending with its price and a WhatsApp button
 - **Plans to FAQ:** the camera circles the line to a new angle for every section
 - **End:** it pulls back to show the whole climb, with each section pinned to its day
@@ -37,6 +39,8 @@ To change the shape of the line, edit `trend()` and the `wob` numbers. To change
 | Plan finder | It reads its limits from the comparison table (rows with `data-k`), so editing the table updates it. Prices come from `data-price` on the plan buttons |
 | What each plan's ride shows | It reads the comparison table, so edit the table. `data-board` on a table row (0 to 5) says which billboard it appears on |
 | Speed of the ride | `selfDrive()` in the `<script>`: `read` is the seconds spent at each billboard, `0.38` is the speed between them, and `AGAIN` is the wait before it restarts (in thousandths of a second) |
+| Words at the end of the ride | Search for `id="rideWords"` and `id="summit"` in `index.html` (and the same sentences in the `HI` list for Hindi) |
+| Agency name on the saved picture | It uses the `aria-label` of the logo link at the top of the page, so change the name there too |
 | Hindi text | The `HI` list in the `<script>`: English on the left, Hindi on the right. If you change an English sentence on the page, change the same English text in this list too, or it will stay in English |
 | Names, phone numbers & emails | Search for `Raghwendra` / `Shivam` / `7275198910` / `7398445880` / `@gmail.com` |
 | Number that receives form & plan enquiries | `WA_NUMBER` in the `<script>` at the bottom |

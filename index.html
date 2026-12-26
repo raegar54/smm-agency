@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Growvia Digital — E-commerce & Social Media Growth Agency</title>
-  <meta name="claude:search" content="A one-page website for an e-commerce and social media growth agency, in black and maroon. The page is a 3D world: visitors ride a growth line like a roller coaster from day 1 to day 30 as they scroll, past services shown as billboards, with optional 8D sound. Visitors read about marketplace services, compare four 30-day plans, answer three questions to find the right one, take a self-driving 3D ride through everything inside a plan, switch the page to Hindi, and contact the team by call, WhatsApp or email. Like an agency landing page or pricing page." />
+  <meta name="claude:search" content="A one-page website for an e-commerce and social media growth agency, in black and maroon. It is a 3D world: a roller coaster along a growth line drives itself past billboards that show what each 30-day plan includes, then races to day 30, where visitors type their shop name and see it light up in giant gold letters, with a picture to save. Visitors can also compare four plans, answer three questions to find the right one, switch to Hindi, turn on 8D sound, and contact the team by call, WhatsApp or email." />
   <meta name="description" content="Growvia Digital helps sellers grow on Amazon, Flipkart, Meesho, Myntra and social media — account setup, listings, creatives, ads and reports. Plans from ₹10,999." />
   <meta name="theme-color" content="#070707" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23800020'/%3E%3Cstop offset='1' stop-color='%23c2243f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M16 42l12-12 8 8 12-14' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
@@ -386,7 +386,7 @@
 
     /* Services as a ride: billboards stand beside the track and fly past (only with WebGL and motion on) */
     .ride-skip { display: none; }
-    .riding #services { height: 665vh; padding: 0; }
+    .riding #services { height: 890vh; padding: 0; }
     .riding #services > .container { position: sticky; top: 0; width: 100%; height: 100vh; height: 100svh; overflow: hidden; }
     .riding .ledger { border: 0; }
     .riding #services .section-head, .riding .ledger-row { position: absolute; left: 0; top: 0; margin: 0; visibility: hidden; will-change: transform, opacity; }
@@ -454,6 +454,34 @@
       .riding .has-plan dl div { padding: 5px 0; line-height: 1.35; }
     }
 
+    /* the end of the ride */
+    .riding :is(.ride-words, .summit) { position: absolute; left: 0; top: 0; visibility: hidden; will-change: transform, opacity; text-align: center; }
+    html:not(.riding) .ride-words, .riding .name-lit { display: none; }
+    .ride-words { width: min(900px, 92vw); text-shadow: 0 0 6px #070707, 0 0 26px #070707; }
+    .ride-words h3, .summit h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; }
+    .ride-words h3 { font-size: clamp(42px, 7vw, 96px); line-height: 1.04; }
+    .ride-words p { margin-top: 14px; font-size: clamp(17px, 1.5vw, 21px); font-weight: 600; color: var(--gold-light); }
+    .summit { padding: 44px 0 0; } .summit [hidden] { display: none; }
+    .riding .summit { width: min(560px, 100vw - 24px); padding: 22px 28px 20px; border: 1px solid rgba(236, 192, 115, .5); border-radius: 12px; background: rgba(14, 7, 9, .95); }
+    .summit h3 { font-size: clamp(26px, 2.5vw, 34px); line-height: 1.12; outline: none; }
+    .summit p:not(.name-lit) { margin-top: 8px; color: #efe3e6; }
+    .summit label { display: block; margin: 8px 0 12px; color: #efe3e6; }
+    .sum-row { display: flex; gap: 10px; }
+    .sum-row input { flex: 1; min-width: 0; height: 52px; padding: 0 16px; border: 1px solid var(--line-2); border-radius: var(--radius); background: #1a0d11; color: #fff; font: inherit; font-size: 18px; font-weight: 600; }
+    .sum-row input:focus { outline: 2px solid var(--gold-light); outline-offset: 1px; }
+    .sum-row .btn { flex: none; }
+    .summit .f-foot { margin-top: 16px; } .summit .f-foot .btn:not([hidden]) { flex: 1 1 180px; } .summit .btn[hidden] { display: none; }
+    .sum-edit { min-height: 44px; margin-top: 4px; padding: 0 8px; border: 0; background: none; color: #d9cfd2; font: inherit; font-size: 14.5px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+    .sum-edit:hover { color: #fff; }
+    .name-lit { margin-bottom: 22px; font-family: var(--display); font-size: clamp(44px, 9vw, 120px); line-height: 1.1; color: var(--gold-light); text-shadow: 0 0 44px rgba(236, 192, 115, .5); overflow-wrap: anywhere; }
+    html:not(.riding) :is(#sumAsk, #sumDone) { max-width: 560px; }
+    .pic { width: min(430px, 100% - 28px); max-height: calc(100dvh - 28px); padding: 24px 24px 22px; }
+    .pic h2 { margin: 4px 48px 16px 0; }
+    .pic img { display: block; width: auto; max-width: 100%; max-height: 58dvh; margin: 0 auto; border-radius: var(--radius); border: 1px solid var(--line-2); -webkit-touch-callout: default; }
+    .pic-hint { margin-top: 14px; font-size: 15px; color: #efe3e6; text-align: center; }
+    .pic .f-foot { margin-top: 14px; } .pic .f-foot .btn { flex: 1 1 130px; }
+    @media (max-width: 640px) { .riding .summit { padding: 16px 18px 12px; } .summit .btn { padding-inline: 14px; } .summit .f-foot { gap: 8px; } .riding .summit .f-foot .btn { flex: 1 1 110px; padding-inline: 8px; font-size: 14.5px; } }
+
     /* Language switch */
     .lang-btn { height: 46px; padding: 0 10px; border: 0; border-radius: var(--radius); background: transparent; color: #fff; font: inherit; font-size: 15px; font-weight: 600; white-space: nowrap; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(236, 192, 115, .6); text-underline-offset: 6px; }
     .lang-btn:hover { color: var(--gold-light); }
@@ -468,7 +496,7 @@
     html:lang(hi) :is(.hero h1, .section-head h2, .climb h2, .contact-info h2, .finder h2) { line-height: 1.24; word-spacing: 0; }
     html:lang(hi) .hero h1 { font-size: clamp(37px, min(5vw, 9vh), 72px); }
     html:lang(hi) .section-head h2 { font-size: clamp(33px, 4.4vw, 56px); }
-    html:lang(hi) :is(.ledger-row h3, .plan-name h3, .contact-form h3) { line-height: 1.3; }
+    html:lang(hi) :is(.ledger-row h3, .plan-name h3, .contact-form h3, .summit h3, .ride-words h3) { line-height: 1.3; }
 
     /* Plan finder */
     .btn-gold { background: var(--gold-light); color: #1a0d05; }
@@ -606,7 +634,7 @@
       .flag span { font-size: 13px; padding: 5px 9px; bottom: 34px; }
       .flag::before { height: 34px; }
       .flag.mark span { bottom: 40px; padding: 0 0 4px; } .flag.mark::before { height: 40px; }
-      .riding #services { height: 590vh; }
+      .riding #services { height: 786vh; }
       .riding .ledger-row { display: block; padding: 24px 24px 20px; }
       .riding .ledger-row p { font-size: 15.5px; }
       .steps, .why-list, .plans, .form-grid, .footer-grid, .ledger-row { grid-template-columns: 1fr; }
@@ -762,6 +790,21 @@
           <article class="ledger-row reveal"><h3>Social Media Marketing</h3><p>Build a brand people follow on Instagram and Facebook, not just a product they scroll past.</p><ul><li>Post design &amp; captions</li><li>Content calendar</li><li>Organic promotions</li></ul></article>
           <article class="ledger-row reveal"><h3>Account Health &amp; Reports</h3><p>We keep your seller accounts in good standing and show you exactly where you're growing.</p><ul><li>Account health monitoring</li><li>Wrong-return &amp; claim filing</li><li>Sales &amp; performance reports</li></ul></article>
           <article class="ledger-row ride-end reveal" id="rideEnd"></article>
+          <div class="ride-words" id="rideWords"><h3>Now jump to day 30.</h3><p>Hold tight. This part is fast.</p></div>
+          <article class="summit" id="summit">
+            <p class="name-lit" id="nameLit" aria-hidden="true"></p>
+            <div id="sumAsk">
+              <h3>This spot is saved for your brand.</h3>
+              <label for="brandIn">Type your shop or brand name</label>
+              <div class="sum-row"><input id="brandIn" type="text" maxlength="22" autocomplete="organization" enterkeyhint="done" spellcheck="false" /><button class="btn btn-gold" id="lightBtn" type="button">Light it up</button></div>
+            </div>
+            <div id="sumDone" hidden>
+              <h3 id="sumTitle" tabindex="-1">It belongs up there.</h3>
+              <p>The climb is our job. Day 1 starts with one message.</p>
+              <div class="f-foot"><a class="btn btn-wa" id="sumGo" href="#contact" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> Start my day 1</a><button class="btn btn-outline" id="picBtn" type="button">Save my picture</button></div>
+              <button class="sum-edit" id="nameEdit" type="button">Change the name</button>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -999,7 +1042,7 @@
         <div class="container">
           <h2 class="reveal">You scrolled down.<br />The line went up.</h2>
           <p class="reveal">That was 30 days, the length of one plan. You look after your products and orders. We keep working on the line.</p>
-          <a href="#contact" class="btn btn-primary reveal">Start your day 1 <svg><use href="#i-arrow"/></svg></a>
+          <a href="#contact" class="btn btn-primary reveal" id="lastBtn">Start your day 1 <svg><use href="#i-arrow"/></svg></a>
         </div>
         <small><span class="container" style="display:block">The line is an illustration, not a sales forecast.</span></small>
       </div>
@@ -1102,6 +1145,13 @@
     <div class="f-bars" id="finderBars" aria-hidden="true"></div>
     <div class="f-body" id="finderBody"></div>
   </dialog>
+  <dialog class="finder pic" id="pic" aria-labelledby="picTitle">
+    <button class="f-close" id="picClose" type="button" aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    <h2 id="picTitle">Your name in lights</h2>
+    <img id="picImg" alt="" />
+    <p class="pic-hint" id="picHint"></p>
+    <div class="f-foot" id="picFoot"></div>
+  </dialog>
 
   <!-- The growth line drawn behind every section -->
   <canvas class="climb-chart" id="climbChart" aria-hidden="true"></canvas>
@@ -1185,6 +1235,13 @@
 
         "E-commerce & social media growth agency helping sellers grow on Amazon, Flipkart, Meesho, Myntra and beyond.": "ई-कॉमर्स और सोशल मीडिया ग्रोथ एजेंसी, जो Amazon, Flipkart, Meesho, Myntra और दूसरे मार्केटप्लेस पर सेलर को बढ़ने में मदद करती है।", "Quick links": "ज़रूरी लिंक", "Compare plans": "प्लान की तुलना", "Growvia Digital. All rights reserved.": "Growvia Digital. सर्वाधिकार सुरक्षित।", "Amazon, Flipkart, Meesho and other names are trademarks of their respective owners.": "Amazon, Flipkart, Meesho और दूसरे नाम उनके अपने मालिकों के ट्रेडमार्क हैं।",
 
+        // the end of the ride
+        "Now jump to day 30.": "अब सीधे दिन 30 पर चलें।", "Hold tight. This part is fast.": "कसकर पकड़ें। अब रफ़्तार बढ़ेगी।",
+        "This spot is saved for your brand.": "यह जगह आपके ब्रांड के लिए है।", "Type your shop or brand name": "अपनी दुकान या ब्रांड का नाम लिखें", "Light it up": "रोशन करें", "Your Brand": "आपका ब्रांड",
+        "It belongs up there.": "इसकी सही जगह यही है।", "The climb is our job. Day 1 starts with one message.": "मेहनत हमारी। पहला दिन बस एक मैसेज दूर।", "Start my day 1": "पहला दिन शुरू करें", "Save my picture": "तस्वीर सेव करें", "Change the name": "नाम बदलें",
+        "Hi, my brand is {b}. I want to start my day 1 with you.": "नमस्ते, मेरा ब्रांड {b} है। मुझे आपके साथ अपना पहला दिन शुरू करना है।", "Start day 1 for {b}": "{b} का पहला दिन शुरू करें",
+        "Your name in lights": "रोशनी में आपका नाम", "My day 1 starts here.": "मेरा पहला दिन यहीं से शुरू।", "{b} in gold letters at the top of the growth line": "ग्रोथ लाइन के ऊपर सुनहरे अक्षरों में {b}", "Save picture": "तस्वीर सेव करें", "Share": "शेयर करें",
+        "Press and hold the picture to save it. It fits your WhatsApp status.": "सेव करने के लिए तस्वीर को दबाकर रखें। यह WhatsApp स्टेटस में पूरी आती है।", "Right-click the picture and save it. It fits your WhatsApp status.": "तस्वीर पर राइट-क्लिक करके सेव करें। यह WhatsApp स्टेटस में पूरी आती है।", "It fits your WhatsApp status.": "यह WhatsApp स्टेटस में पूरी आती है।",
         // the ride
         "Ride through this plan": "इस प्लान की राइड लें", "See everything inside": "अंदर का सब कुछ देखें", "Show what is inside": "देखें कि अंदर क्या है", "Inside {p}": "{p} में आपको मिलेगा", "Stop": "रोकें", "Go": "चलाएँ", "Ride again": "फिर से चलाएँ",
         "The ride moves by itself. Touch anywhere to stop.": "राइड अपने आप चलती है। रोकने के लिए कहीं भी छुएँ।", "The ride moves by itself. Click anywhere to stop.": "राइड अपने आप चलती है। रोकने के लिए कहीं भी क्लिक करें।", "Stopped. It starts again by itself.": "रुक गई। थोड़ी देर में अपने आप चलेगी।", "Stopped. Press Go to continue.": "राइड रुकी है। आगे बढ़ने के लिए “चलाएँ” दबाएँ।",
@@ -1388,11 +1445,11 @@
       }
       function choosePlan(i, jump) {
         var was = ridePlan, at = Math.round((window.scrollY - rideTop) / rideStep);
-        ridePlan = i; fillBoards(); measureAll();
+        ridePlan = i; fillBoards(); brandReady(); measureAll();
         if (riding) {
           auto.off = false; auto.held = false;
           // a first choice starts from the first board; switching between plans stays at the same board, to compare
-          if (jump || (i >= 0 && (was < 0 || at < 1 || at >= STOPS - 1))) goToBoard(1);
+          if (jump || (i >= 0 && (was < 0 || at < 1 || at >= 7))) goToBoard(1);
           auto.at = performance.now() + 900;
         } else if (jump) window.scrollTo({ top: pageTop($("rideBar")) - 110, behavior: reduceMotion ? "auto" : "smooth" });
       }
@@ -1497,24 +1554,32 @@
       }
 
       // ---------- where on the page each camera shot lives ----------
-      var STOPS = 8, heroCam, finalCam, keys = [], marks = [], quiet = [], copyBox = { r: 0, b: 0 };
-      var yDive = 1, yTop = 2, yFull = 3, yEnd = 4, rideTop = 0, rideStep = 1, rideEnd = 0, riding = false;
+      // Ride stations: 0 heading, 1 to 6 services, 7 plan or price, 8 "jump to day 30",
+      // then a fast run up the rest of the track to 10, where the visitor's own name stands
+      var STOPS = 11, WORDS = 8, TOP = 10, PEAK = 27.3, heroCam, finalCam, keys = [], marks = [], quiet = [], copyBox = { r: 0, b: 0 };
+      var yDive = 1, yTop = 2, yFull = 3, yEnd = 4, rideTop = 0, rideStep = 1, rideEnd = 0, rideBack = 0, riding = false;
       function dayLine(y) { return clamp(1 + (DAYS - 1) * (y - yDive) / (yTop - yDive), 1, DAYS); }
       function rideStation(y) { // slows down at every sign so it can be read
         var u = clamp((y - rideTop) / rideStep, 0, STOPS), i = Math.floor(u), f = u - i;
         return i + 0.16 * f + 0.84 * ease(f);
       }
-      function dayAt(y) { return riding && y > rideTop && y < rideEnd ? dayLine(rideTop + rideStation(y) * rideStep) : dayLine(y); }
+      function dayAt(y, peak) {
+        if (!riding || y <= rideTop || y >= rideBack) return dayLine(y);
+        var u = (Math.min(y, rideEnd) - rideTop) / rideStep; peak = peak || PEAK;
+        if (u <= WORDS) return dayLine(rideTop + rideStation(y) * rideStep);
+        var d = u < TOP ? lerp(dayLine(rideTop + WORDS * rideStep), peak, ease((u - WORDS) / (TOP - WORDS))) : peak + (u - TOP) * 0.3;
+        return Math.min(DAYS, y <= rideEnd ? d : lerp(d, dayLine(y), ease((y - rideEnd) / (rideBack - rideEnd)))); // glides back to today
+      }
 
       function measureScene() {
         W = cv.clientWidth; H = cv.clientHeight; wide = W >= 980;
         riding = !!gl && !reduceMotion && H >= 520;
         root.classList.toggle("riding", riding);
         yDive = H * 0.5;
-        rideTop = pageTop(services); rideEnd = rideTop + services.offsetHeight - H; rideStep = Math.max(rideEnd - rideTop, 1) / (STOPS - 0.5);
+        rideTop = pageTop(services); rideEnd = rideTop + services.offsetHeight - H; rideStep = Math.max(rideEnd - rideTop, 1) / (STOPS - 0.5); rideBack = pageTop($("plans")) - H * 0.12;
         var ct = pageTop(climb);
         yTop = ct - H * 0.55; yFull = ct + H * 0.15; yEnd = ct + climb.offsetHeight - H * 0.55;
-        marks.forEach(function (m) { m.day = dayAt(pageTop(m.section) - H * 0.3); });
+        marks.forEach(function (m) { m.day = dayLine(pageTop(m.section) - H * 0.3); });
 
         // on phones the hero line sits between the buttons and the "scroll" note
         var grid = hero.querySelector(".hero-grid"), act = hero.querySelector(".hero-actions"), cue = hero.querySelector(".hero-cue");
@@ -1546,26 +1611,67 @@
       }
 
       // ---------- services: billboards beside the track ----------
-      var signs = all("#services .section-head, .ledger-row").map(function (el, i) { return { el: el, side: i === 0 ? 0 : i % 2 ? -1 : 1, p: null }; }), signDepth = 4;
+      var signs = all("#services .section-head, .ledger-row").map(function (el, i) { return { el: el, at: i, side: i === 0 ? 0 : i % 2 ? -1 : 1, p: null }; }).concat({ el: $("rideWords"), at: WORDS, side: 0, p: null }, { el: $("summit"), at: TOP, side: 0, p: null }), signDepth = 4;
       function placeSigns() {
         if (!riding) { signs.forEach(function (s) { s.el.style.transform = s.el.style.opacity = s.el.style.visibility = ""; }); return; }
         var bar = $("rideBar"), room = bar.parentNode.clientHeight - bar.offsetHeight - 66; // boards live between the header and the controls
         signDepth = clamp((dayLine(rideTop + rideStep) - dayLine(rideTop)) * 2.3 * 1.1, 2.4, 5);
-        signs.forEach(function (s, i) { // stand each one so it reads at full size when the ride slows down for it
-          C = rideShot(dayLine(rideTop + i * rideStep)); setCamera();
+        signs.forEach(function (s) { // stand each one so it reads at full size when the ride slows down for it
+          C = rideShot(dayAt(rideTop + s.at * rideStep)); setCamera();
+          if (s.at === TOP) { // the last one sits low, under the big letters
+            var floor = room + 46, h = s.el.offsetHeight; s.fit = Math.min(1, (floor - 92) * 0.66 / h);
+            s.y = floor - h * s.fit / 2; s.p = unproject(W / 2, s.y, signDepth); nameFloor = floor - h * s.fit - 18; return;
+          }
           s.fit = Math.min(1, s.side ? (room - 92) / s.el.offsetHeight : Math.max(0.84, (H * 0.4 - 92) / s.el.offsetHeight));
           var half = s.el.offsetHeight * s.fit / 2, yAt = clamp(H * (s.side ? (wide ? 0.47 : 0.4) : 0.27), 92 + half, Math.max(room - half, 92 + half));
           s.p = unproject(W * (wide ? 0.5 + s.side * 0.235 : 0.5), yAt, signDepth);
         });
+        paintName(nameText, W * 0.86, nameFloor - 104); placeName(104, nameFloor);
       }
       function step01(a, b, v) { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); }
-      function moveSigns() {
+      function moveSigns(u) {
         signs.forEach(function (s) {
-          var q = project(s.p), r = q[2] / signDepth, o = r > 0.3 ? (wide ? step01(0.4, 0.74, r) * (1 - step01(1.22, 1.72, r)) : step01(0.56, 0.84, r) * (1 - step01(1.08, 1.42, r))) : 0;
+          var q = project(s.p), r = q[2] / signDepth, o = r > 0.3 && Math.abs(u - s.at) < 1.5 ? (wide ? step01(0.4, 0.74, r) * (1 - step01(1.22, 1.72, r)) : step01(0.56, 0.84, r) * (1 - step01(1.08, 1.42, r))) * step01(0.8, 1, C.R) : 0;
+          var held = s.at === TOP ? step01(TOP - 0.35, TOP - 0.03, u) : 0; // the last board settles in one place on the screen
+          if (held) { q[0] = lerp(q[0], W / 2, held); q[1] = lerp(q[1], s.y, held); r = lerp(r, 1, held); }
           if (o < 0.01) { if (s.on !== 0) { s.el.style.visibility = "hidden"; s.on = 0; } return; }
           s.on = 1; s.el.style.visibility = "visible"; s.el.style.opacity = o.toFixed(3);
-          s.el.style.transform = "translate3d(" + q[0].toFixed(1) + "px," + q[1].toFixed(1) + "px,0) translate(-50%,-50%) rotate(" + (C.roll * 0.4).toFixed(4) + "rad) scale(" + (s.fit / r).toFixed(4) + ") perspective(1100px) rotateY(" + (-s.side * (wide ? 11 : 5) / r).toFixed(2) + "deg)";
+          s.el.style.transform = "translate3d(" + q[0].toFixed(1) + "px," + q[1].toFixed(1) + "px,0) translate(-50%,-50%) rotate(" + (C.roll * 0.4 * (1 - held)).toFixed(4) + "rad) scale(" + (s.fit / r).toFixed(4) + ") perspective(1100px) rotateY(" + (-s.side * (wide ? 11 : 5) / r).toFixed(2) + "deg)";
         });
+      }
+      // ---------- the visitor's own name, in gold letters where the track ends ----------
+      var brand = "", nameText = "", nameTex = null, nameArt = null, nameAt = null, nameFloor = 400, lit = 0.3, burst = -1e9, atTop = false;
+      function paintName(text, boxW, boxH) { // any language: drawn once as a picture, then stood up in 3D
+        if (!gl || lost || !text) return;
+        var w = text.split(" "), face = 'px Gloock, "Rozha One", Georgia, serif', tries = [[text]], sheet = document.createElement("canvas"), q = sheet.getContext("2d"), pad = 110, lines, most, best = 0;
+        for (var i = 1; i < w.length; i++) tries.push([w.slice(0, i).join(" "), w.slice(i).join(" ")]);
+        q.font = 300 + face;
+        tries.forEach(function (l) { // one line or two: whichever makes the name bigger
+          var m = Math.max.apply(null, l.map(function (x) { return q.measureText(x).width; })), k = Math.min(boxW / m, boxH / (306 * l.length + 54), H * 0.17 / 220);
+          if (k > best * 1.08) { best = k; lines = l; most = m; }
+        });
+        var S = Math.min(300, 300 * (2048 - pad * 2) / most), row = S * 1.02;
+        sheet.width = Math.ceil(most * S / 300 + pad * 2); sheet.height = Math.ceil(row * lines.length + S * 0.18 + pad * 2);
+        q.font = S + face; q.textAlign = "center"; q.textBaseline = "alphabetic"; q.fillStyle = "#fff";
+        lines.forEach(function (l, i) { q.fillText(l, sheet.width / 2, pad + S * 0.86 + row * i); });
+        nameArt = { w: sheet.width, h: sheet.height, pad: pad, s: S };
+        gl.activeTexture(gl.TEXTURE1);
+        if (!nameTex) {
+          nameTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, nameTex);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        }
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sheet); gl.generateMipmap(gl.TEXTURE_2D);
+        gl.activeTexture(gl.TEXTURE0);
+      }
+      function placeName(top, bottom) { // just past the end of the track, filling the space between two screen heights
+        if (!nameArt) return;
+        C = rideShot(PEAK); setCamera();
+        var end = smoothPoint(DAYS + 0.6, C), depth = 0; for (var i = 0; i < 3; i++) depth += (eye[i] - end[i]) * basis.b[i];
+        var px = 2 * depth / (H * basis.f), tw = nameArt.w - nameArt.pad * 2, th = nameArt.h - nameArt.pad * 2;
+        var k = Math.min(Math.min(W * 0.86, 1120) / tw, (bottom - top) / th, H * 0.17 / 220 * 300 / nameArt.s) * px / 2;
+        function arm(v, l) { return v.map(function (n) { return n * l; }); }
+        nameAt = { o: unproject(W / 2, (top + bottom) / 2, depth), x: arm(basis.R, nameArt.w * k), y: arm(basis.U, nameArt.h * k), z: [0, 1, 2].map(function (i) { return -basis.b[i] * 0.42 - basis.U[i] * 0.1 + basis.R[i] * 0.05; }) };
       }
       function shotAt(y, day) {
         for (var i = 0; i < keys.length; i++) {
@@ -1578,7 +1684,7 @@
       }
 
       // ---------- WebGL ----------
-      var cv = $("climbChart"), gl = null, G = null, quality = 1;
+      var cv = $("climbChart"), gl = null, G = null, quality = 1, snapDpr = 0, lost = false;
       var VS = "#version 300 es\nprecision highp float;uniform mat4 uVP;uniform vec4 uS;uniform vec2 uRes;uniform vec3 uEye;uniform float uDpr,uT,uGrow,uF;" +
         "float hill(float d){return sin(d*1.15)*.55+sin(d*.6+1.)*.4;}float curve(float d){return sin(d*.72)*1.5+sin(d*.31)*1.3;}" +
         "float bank(float d){return -(cos(d*.72)*1.08+cos(d*.31)*.4)*.26*uS.w;}" +
@@ -1621,6 +1727,19 @@
         dust: ["in vec4 aP;in float aE;uniform vec3 uVel;out vec3 vP;out float vK;void main(){vec3 B=vec3(34.,18.,26.);vec3 q=aP.xyz*B;q.y+=uT*.25*(.4+aP.w);q=mod(q-uEye,B)-B*.5+uEye;q+=uVel*aE;vP=q;gl_Position=uVP*vec4(q,1.);" +
           "float w=gl_Position.w;vK=smoothstep(.3,1.6,w)*(1.-smoothstep(9.,17.,w))*(.35+.65*aP.w);gl_PointSize=clamp((.9+aP.w*1.6)*uRes.y*.0032/max(w*.32,.2),1.,7.*uDpr);}",
           "in vec3 vP;in float vK;uniform float uPt;void main(){float d=uPt>.5?1.-smoothstep(.1,.5,length(gl_PointCoord-.5)):.7;o=vec4(mix(ROSE,GOLD,fract(vK*7.))*d*vK*veil(vP)*.85,0.);}"],
+        // 18 copies of the letters, one behind the other, make them solid
+        name: ["in vec2 aP;uniform vec3 uO,uX,uY,uZ;uniform float uHalo;out vec3 vP;out vec2 vC;out float vK;void main(){vK=uHalo>.5?1.:float(gl_InstanceID)/17.;vC=aP;vP=uO+uX*aP.x+uY*aP.y+uZ*(1.-vK);gl_Position=uVP*vec4(vP,1.);}",
+          "in vec3 vP;in vec2 vC;in float vK;uniform sampler2D uTxt;uniform float uHalo,uOn,uOa;void main(){vec2 g=vC*vec2(.5,-.5)+.5;float v=uOa*exp(-pow(distance(vP,uEye)*uFog,2.));" +
+          "if(uHalo>.5){float h=textureLod(uTxt,g,6.5).a*.34+textureLod(uTxt,g,5.).a*.3+textureLod(uTxt,g,3.5).a*.2;o=vec4(mix(ROSE,GOLD,.72)*h*uOn*v,0.);return;}" +
+          "float a=texture(uTxt,g).a;vec3 c;if(vK>.97){vec2 e=vec2(2.4,3.2)/vec2(textureSize(uTxt,0));float b=textureLod(uTxt,g+e,1.).a-textureLod(uTxt,g-e,1.).a;" +
+          "c=mix(vec3(.74,.43,.14),vec3(1.,.93,.72),smoothstep(-.6,.6,vC.y))+b*.32;float s=fract(uT*.13)*2.6-.8;c+=vec3(1.,.95,.85)*(1.-smoothstep(0.,.09,abs(vC.x*.5+.5-s+vC.y*.05)))*.55*uOn;c*=mix(.3,1.,uOn);}" +
+          "else c=mix(vec3(.09,.01,.03),vec3(.47,.24,.09),vK*vK)*mix(.5,1.,uOn);a*=v;o=vec4(c*a,a);}"],
+        // gold sparks: a burst when the name lights up, then embers that keep rising
+        spark: ["in vec4 aP;uniform vec3 uO,uX,uY;uniform float uB,uOn;out float vK;void main(){vec3 s=aP.xyz*2.-1.,r=normalize(uX),q;" +
+          "if(gl_VertexID<320){float k=1.-exp(-uB*1.7);q=uO+uX*s.x*.72+uY*s.y*.36+(r*(s.x*1.5+s.z*1.1)+vec3(0.,.9+aP.w*2.3+s.y*.7,0.)+normalize(cross(uX,uY))*s.z*1.5)*k*1.15-vec3(0.,uB*uB*.4,0.);vK=step(.001,uB)*(1.-smoothstep(.8,2.4,uB+aP.w*.6));}" +
+          "else{float f=fract(uT*(.09+aP.w*.12)+aP.y*7.);q=uO+uX*s.x*1.05+uY*(-1.2+f*2.7)+r*sin(uT*.8+aP.w*40.)*.12;vK=sin(f*3.1416)*.55*uOn;}" +
+          "gl_Position=uVP*vec4(q,1.);gl_PointSize=clamp((1.2+aP.z*2.2)*uRes.y*.0044/max(gl_Position.w*.32,.2),1.5,11.*uDpr);}",
+          "in float vK;uniform float uOa;void main(){float k=1.-smoothstep(0.,.5,length(gl_PointCoord-.5));o=vec4(mix(GOLD,vec3(1.,.97,.88),k*k)*k*vK*uOa*1.4,0.);}"],
         orb: ["in vec2 aP;uniform vec3 uO;uniform float uR;out vec2 vC;void main(){vec4 p=uVP*vec4(uO,1.);vC=aP;float r=clamp(uRes.y*uR/max(p.w,.2),46.*uDpr,150.*uDpr);p.xy+=aP*r/uRes*2.*p.w;gl_Position=p;}",
           "in vec2 vC;uniform float uOa;void main(){float d=length(vC);float k=1.-smoothstep(.055,.085,d),g=pow(max(1.-d,0.),3.)*.75,p=fract(uT*.45),r=(1.-smoothstep(0.,.022,abs(d-.08-p*.45)))*(1.-p);" +
           "float a=uOa;o=vec4((vec3(1.,.96,.88)*k+GOLD*(g+r*.8))*a,k*a);}"]
@@ -1680,12 +1799,15 @@
         G.tower.count = mesh(G.tower, tw, [["iT", 4]], true);
         var dust = []; for (i2 = 0; i2 < 520; i2++) { var s = [rnd(), rnd(), rnd(), rnd()]; dust.push(s[0], s[1], s[2], s[3], 0, s[0], s[1], s[2], s[3], 1); }
         G.dust.n = mesh(G.dust, dust, [["aP", 4], ["aE", 1]]);
+        G.name.n = mesh(G.name, [-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1], [["aP", 2]]);
+        var sp = []; for (i2 = 0; i2 < 460 * 4; i2++) sp.push(rnd());
+        G.spark.n = mesh(G.spark, sp, [["aP", 4]]); nameTex = null;
         gl.bindVertexArray(null);
         gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
         paintDays();
-        if (document.fonts && document.fonts.load) document.fonts.load("200px Gloock").then(paintDays);
+        if (document.fonts && document.fonts.load) document.fonts.load("200px Gloock").then(function () { paintDays(); placeSignsAgain(); });
         return true;
       }
       function paintDays() { // 1 to 30 on one sheet, five across
@@ -1697,7 +1819,7 @@
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sheet); gl.generateMipmap(gl.TEXTURE_2D);
       }
       function sizeGL() {
-        var dpr = Math.min(window.devicePixelRatio || 1, W < 700 ? 2 : 1.75) * quality, w = Math.round(W * dpr), h = Math.round(H * dpr);
+        var dpr = Math.min(window.devicePixelRatio || 1, W < 700 ? 2 : 1.75) * quality; if (snapDpr) dpr = snapDpr; var w = Math.round(W * dpr), h = Math.round(H * dpr);
         if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
         return dpr;
       }
@@ -1728,6 +1850,13 @@
         gl.disable(gl.POLYGON_OFFSET_FILL); gl.enable(gl.DEPTH_TEST);
         var u = use(G.dust); gl.uniform1f(u.uPt, 1); gl.uniform3f(u.uVel, 0, 0, 0); gl.drawArrays(gl.POINTS, 0, G.dust.n);
         if (st.vel && Math.hypot(st.vel[0], st.vel[1], st.vel[2]) > 0.05) { gl.uniform1f(u.uPt, 0); gl.uniform3f(u.uVel, st.vel[0], st.vel[1], st.vel[2]); gl.drawArrays(gl.LINES, 0, G.dust.n); }
+        if (nameAt && nameTex && st.name > 0.01) {
+          [0, 1].forEach(function (solid) { // first the glow around the letters, then the letters
+            u = use(G.name); gl.uniform1i(u.uTxt, 1); gl.uniform3fv(u.uO, nameAt.o); gl.uniform3fv(u.uX, nameAt.x); gl.uniform3fv(u.uY, nameAt.y); gl.uniform3fv(u.uZ, nameAt.z);
+            gl.uniform1f(u.uHalo, 1 - solid); gl.uniform1f(u.uOn, st.lit); gl.uniform1f(u.uOa, st.name); gl.drawArraysInstanced(gl.TRIANGLES, 0, G.name.n, solid ? 18 : 1);
+          });
+          u = use(G.spark); gl.uniform3fv(u.uO, nameAt.o); gl.uniform3fv(u.uX, nameAt.x); gl.uniform3fv(u.uY, nameAt.y); gl.uniform1f(u.uB, st.burst); gl.uniform1f(u.uOn, st.lit); gl.uniform1f(u.uOa, st.name); gl.drawArrays(gl.POINTS, 0, G.spark.n);
+        }
         if (st.orbA > 0.01) {
           var op = linePoint(st.orbDay, C.R > 0.5 ? 0 : 1); op[1] += C.R * 0.32;
           var oq = project(op); // the glowing head dims while it passes behind text
@@ -1759,8 +1888,7 @@
       }
       if (!initGL()) goFlat();
       cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); lost = true; });
-      cv.addEventListener("webglcontextrestored", function () { lost = !initGL(); });
-      var lost = false;
+      cv.addEventListener("webglcontextrestored", function () { lost = !initGL(); if (!lost) measureAll(); });
       if (gl && !reduceMotion) signs.forEach(function (s) { s.el.classList.remove("reveal"); });
       // names of the sections you passed, pinned to the line at the end
       marks = all("[data-flag]").map(function (el) {
@@ -1920,13 +2048,17 @@
         C.a *= 1 - 0.9 * ease((y - yEnd) / (H * 0.6));
         C.az += mouse.sx * lerp(0.3, 0.1, C.R); C.el += mouse.sy * lerp(0.14, 0.06, C.R);
         C.fov *= 1 + clamp(Math.abs(vel) / 9000, 0, 0.16) * C.R; // speed stretches the view
+        var u = riding ? (y - rideTop) / rideStep : -9, top = u > TOP - 0.25 && y < rideEnd + H * 0.3;
+        if (u > WORDS && u < TOP) C.fov *= 1 + 0.16 * Math.sin(Math.PI * (u - WORDS) / (TOP - WORDS));
+        if (top && !atTop && brand) spark(now);
+        atTop = top; lit += ((brand || nameText !== t("Your Brand") ? (top ? 1 : 0.4) : top ? 0.5 : 0.3) - lit) * Math.min(1, (dt || 0) * 3.5);
         setCamera();
         var rush = lastEye && dt ? eye.map(function (v, i) { return clamp((v - lastEye[i]) / dt * 0.045, -2.4, 2.4) * C.R; }) : null;
         lastEye = eye.slice();
         var end = Math.min(drawn, DAYS), lead = Math.min(day + C.ahead, DAYS);
-        var st = { day: lead, rest: Math.max(1 - dive, out), end: drawn >= DAYS ? DAYS + 1 : drawn, grow: reduceMotion ? 1 : ease((now - t0) / 2400), t: reduceMotion ? 0.6 : (now - t0) / 1000, orbDay: lerp(end, lead, dive), orbA: drawn > 0.05 ? 1 : 0, vel: rush };
+        var st = { day: lead, rest: Math.max(1 - dive, out), end: drawn >= DAYS ? DAYS + 1 : drawn, grow: reduceMotion ? 1 : ease((now - t0) / 2400), t: reduceMotion ? 0.6 : (now - t0) / 1000, orbDay: lerp(end, lead, dive), orbA: drawn > 0.05 ? 1 : 0, vel: rush, name: step01(WORDS + 0.25, WORDS + 0.8, u) * step01(0.6, 1, C.R), lit: lit, burst: (now - burst) / 1000 };
         if (pen) drawFlat(st); else if (!lost) drawWorld(st);
-        if (riding) moveSigns();
+        if (riding) moveSigns(u);
 
         // labels ride on the line: three in the hero, every section at the end
         flags.forEach(function (f) { pin(f.el, f.day, clamp((drawn - f.day) / 1.5, 0, 1) * clamp(1 - dive * 6, 0, 1)); });
@@ -1942,13 +2074,78 @@
 
         // ruler: which day of the 30 the visitor has reached
         ruler.classList.toggle("on", y > H * 0.35);
-        day = dayAt(y);
+        day = Math.min(dayAt(y, DAYS) + 0.02, DAYS);
         ruler.style.setProperty("--p", ((day - 1) / (DAYS - 1)).toFixed(4));
         if (Math.floor(day) !== shownDay) {
           if (sound && shownDay) sound.note(Math.floor(day));
           shownDay = Math.floor(day); rulerTag.textContent = t("Day") + " " + shownDay;
         }
       }
+
+      // ---------- the end of the ride: the visitor's name ----------
+      var brandIn = $("brandIn"), pic = $("pic");
+      function spark(now) { burst = now; if (sound) [12, 18, 24, 30].forEach(function (d, i) { setTimeout(function () { if (sound) sound.note(d); }, i * 110); }); }
+      function cleanName(v) { return String(v || "").replace(/[\u0000-\u001f\u007f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 22); }
+      function showName(text) { // while typing, and after
+        text = text || t("Your Brand"); $("nameLit").textContent = text;
+        nameText = text; placeSignsAgain();
+        if (/[\u0900-\u097f]/.test(text)) hindiLetters(placeSignsAgain);
+      }
+      function placeSignsAgain() { if (riding) { var keep = C; placeSigns(); C = keep; if (C) setCamera(); } }
+      function brandReady() { // everything on the page that uses the name
+        $("sumAsk").hidden = !!brand; $("sumDone").hidden = !brand; brandIn.value = brand; $("picBtn").hidden = !gl;
+        $("sumGo").href = waLink(t("Hi, my brand is {b}. I want to start my day 1 with you.", { b: brand }) + (ridePlan >= 0 ? "\n" + t("Plan") + ": " + FP[ridePlan].name + " (" + FP[ridePlan].price + ")" : ""));
+        $("fBrand").defaultValue = brand;
+        $("lastBtn").firstChild.data = (brand ? t("Start day 1 for {b}", { b: brand }) : t("Start your day 1")) + " ";
+        showName(brand);
+      }
+      function lightUp() {
+        var b = cleanName(brandIn.value); if (!b) { brandIn.focus(); return; }
+        brand = b; try { localStorage.setItem("brand", b); } catch (e) {}
+        brandIn.blur(); brandReady();
+        if (riding) { goToBoard(TOP); camY = window.scrollY; spark(performance.now()); }
+        $("sumTitle").focus({ preventScroll: true });
+      }
+      $("lightBtn").addEventListener("click", lightUp);
+      brandIn.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); lightUp(); } });
+      brandIn.addEventListener("input", function () { showName(cleanName(brandIn.value)); });
+      $("nameEdit").addEventListener("click", function () { var was = brand; brand = ""; brandReady(); brandIn.value = was; showName(was); brandIn.focus({ preventScroll: true }); brandIn.select(); });
+
+      // a tall picture of the summit, the right shape for a phone status
+      function takePicture() {
+        var keep = [W, H, wide, C, quiet], out = document.createElement("canvas"), q = out.getContext("2d");
+        W = 540; H = 960; wide = false; quiet = []; snapDpr = 2;
+        paintName(brand, 470, H * 0.31); placeName(H * 0.14, H * 0.45);
+        C = rideShot(PEAK); setCamera();
+        drawWorld({ day: DAYS, rest: 1, end: DAYS + 1, grow: 1, t: 4.6, orbDay: DAYS, orbA: 1, vel: null, name: 1, lit: 1, burst: 0.5 });
+        out.width = 1080; out.height = 1920; q.fillStyle = "#070707"; q.fillRect(0, 0, 1080, 1920);
+        var g = q.createRadialGradient(540, 560, 0, 540, 560, 1150); g.addColorStop(0, "rgba(128,0,32,.5)"); g.addColorStop(1, "rgba(128,0,32,0)"); q.fillStyle = g; q.fillRect(0, 0, 1080, 1920);
+        q.drawImage(cv, 0, 0, 1080, 1920);
+        g = q.createLinearGradient(0, 1240, 0, 1920); g.addColorStop(0, "rgba(7,7,7,0)"); g.addColorStop(0.55, "rgba(7,7,7,.9)"); q.fillStyle = g; q.fillRect(0, 1240, 1080, 680);
+        var line = t("My day 1 starts here."), face = 'px Gloock, "Rozha One", Georgia, serif'; q.textAlign = "center"; q.font = 92 + face; q.font = Math.min(92, 92 * 940 / q.measureText(line).width) + face; q.fillStyle = "#fff"; q.fillText(line, 540, 1690);
+        q.font = '600 36px "Plus Jakarta Sans", sans-serif'; q.fillStyle = "#ecc073"; q.fillText(document.querySelector(".logo").getAttribute("aria-label").replace(/ home$/, ""), 540, 1778);
+        W = keep[0]; H = keep[1]; wide = keep[2]; C = keep[3]; quiet = keep[4]; snapDpr = 0;
+        nameText = brand; measureAll(); render(performance.now(), reduceMotion ? window.scrollY : camY, DAYS, 0);
+        return out;
+      }
+      $("picBtn").addEventListener("click", function () {
+        var out = takePicture(), url = out.toDataURL("image/jpeg", 0.9), foot = $("picFoot"), framed = true, file = cleanName(brand).replace(/[\\/:*?"|.]+/g, "").replace(/\s+/g, "-") + "-day-1.jpg";
+        try { framed = window.self !== window.top; } catch (e) {}
+        $("picTitle").textContent = t("Your name in lights"); $("picImg").src = url; $("picImg").alt = t("{b} in gold letters at the top of the growth line", { b: brand }); foot.textContent = "";
+        // inside another site's frame only the browser's own "save image" works
+        $("picHint").textContent = t(!framed ? "It fits your WhatsApp status." : finePointer ? "Right-click the picture and save it. It fits your WhatsApp status." : "Press and hold the picture to save it. It fits your WhatsApp status.");
+        if (!framed) {
+          var save = make("a", "btn btn-gold", t("Save picture")); save.href = url; save.download = file; foot.append(save);
+          out.toBlob(function (blob) {
+            var f = blob && window.File && new File([blob], file, { type: "image/jpeg" });
+            if (!f || !navigator.canShare || !navigator.canShare({ files: [f] })) return;
+            var share = make("button", "btn btn-wa", t("Share")); share.type = "button"; share.addEventListener("click", function () { navigator.share({ files: [f] }).catch(function () {}); }); foot.append(share);
+          }, "image/jpeg", 0.9);
+        }
+        pic.showModal();
+      });
+      $("picClose").addEventListener("click", function () { pic.close(); });
+      pic.addEventListener("click", function (e) { if (e.target === pic) pic.close(); });
 
       // ---------- the ride drives itself ----------
       // It rolls slowly and lingers at every board. Any touch, click, key or scroll stops it at once;
@@ -1974,14 +2171,14 @@
         if (auto.on && Math.abs(y - auto.y) > 3) letGo(1600); // the page was scrolled some other way
         else if (!auto.on && Math.abs(y - auto.seen) > 0.6) auto.at = Math.max(auto.at, now + 1600);
         auto.seen = y;
-        var go = near && !end && !auto.off && !auto.held && now >= auto.at && !finder.open && !header.classList.contains("menu-open");
+        var go = near && !end && !auto.off && !auto.held && now >= auto.at && !finder.open && !pic.open && document.activeElement !== brandIn && !header.classList.contains("menu-open");
         if (go && !auto.on) { auto.on = true; auto.y = y; auto.v = 0; }
         if (!go) auto.on = false;
         if (auto.on) {
           var u = (auto.y - rideTop) / rideStep, at = Math.max(Math.round(u), 0);
-          var read = at === 0 ? 1.2 : ridePlan < 0 ? 2 : 1.1 + 0.36 * (INSIDE[at - 1] || []).length; // seconds to linger at this board
+          var read = at === 0 ? 1.2 : at === 7 ? 2.4 : at > 7 ? 0.8 : ridePlan < 0 ? 2 : 1.1 + 0.36 * INSIDE[at - 1].length; // seconds to linger at this board
           auto.v += (1 - auto.v) * Math.min(1, dt * 1.6);
-          auto.y = Math.min(last, auto.y + rideStep * dt * auto.v * lerp(0.14 / read, 0.38, step01(0.05, 0.2, Math.abs(u - at))));
+          auto.y = Math.min(last, auto.y + rideStep * dt * auto.v * lerp(0.14 / read, 0.38, at === WORDS + 1 ? 1 : step01(0.05, 0.2, Math.abs(u - at))));
           window.scrollTo({ top: auto.y, behavior: "instant" }); auto.seen = window.scrollY; y = auto.y;
         }
         if (near) {
@@ -2009,6 +2206,7 @@
         var ms = now - lastT, dt = Math.min(ms, 64) / 1000; lastT = now;
         if (gl && ms < 400 && now - t0 > 1500) keepSmooth(ms);
         var y = selfDrive(now, dt, window.scrollY);
+        if (riding && document.activeElement === brandIn) y = rideTop + TOP * rideStep;
         vel += ((y - lastY) / Math.max(dt, 0.001) - vel) * 0.12; lastY = y;
         camY += (y - camY) * (1 - Math.pow(0.0006, dt));
         if (Math.abs(y - camY) < 0.3) camY = y;
@@ -2039,6 +2237,15 @@
           ["placeholder", "aria-label", "title"].forEach(function (a) { var v = el.getAttribute(a); if (HI[v]) words.push({ el: el, attr: a, en: v, hi: HI[v] }); });
         });
       }
+      var hiFonts = null;
+      function hindiLetters(then) { // only downloaded when they are needed
+        if (!hiFonts) hiFonts = new Promise(function (done) {
+          var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&family=Rozha+One&display=swap";
+          l.onload = function () { Promise.all([document.fonts.load('40px "Rozha One"', "अ"), document.fonts.load('16px "Mukta"', "अ")]).then(done, done); };
+          document.head.appendChild(l);
+        });
+        hiFonts.then(then);
+      }
       function setLang(next) {
         if (!words) findWords();
         LANG = next; root.lang = next;
@@ -2049,12 +2256,8 @@
         waLinks.forEach(function (l) { l[0].href = waLink(t(l[1])); });
         langBtn.textContent = next === "hi" ? "English" : "हिन्दी"; langBtn.lang = next === "hi" ? "en" : "hi";
         document.title = next === "hi" ? "Growvia Digital — ई-कॉमर्स और सोशल मीडिया ग्रोथ एजेंसी" : pageTitle;
-        shownDay = 0; measureAll();
-        if (next === "hi" && !$("hiFonts")) { // Hindi letters are only downloaded when they are needed
-          var l = document.createElement("link"); l.id = "hiFonts"; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&family=Rozha+One&display=swap";
-          l.onload = function () { Promise.all([document.fonts.load('40px "Rozha One"', "अ"), document.fonts.load('16px "Mukta"', "अ")]).then(measureAll, measureAll); };
-          document.head.appendChild(l);
-        }
+        shownDay = 0; brandReady(); measureAll();
+        if (next === "hi") hindiLetters(measureAll);
         if (reduceMotion) render(0, window.scrollY, DAYS, 0);
       }
       var pageTitle = document.title, saved = null;
@@ -2066,6 +2269,9 @@
         try { localStorage.setItem("lang", LANG); } catch (e) {}
         if (here) { r = here.getBoundingClientRect(); window.scrollBy({ top: r.top + part * r.height - 100, behavior: "instant" }); }
       });
+      try { brand = cleanName(localStorage.getItem("brand")); } catch (e) {}
+      var sent = location.search.match(/[?&]brand=([^&]+)/); // ?brand=Name on your own web address: a ready-made page for one customer
+      if (sent) try { brand = cleanName(decodeURIComponent(sent[1].replace(/\+/g, " "))); } catch (e) {}
       var asked = (location.search.match(/[?&]lang=(hi|en)/) || [])[1];
       setLang(asked || saved || (/^hi\b/i.test(navigator.language || "") ? "hi" : "en"));
 
