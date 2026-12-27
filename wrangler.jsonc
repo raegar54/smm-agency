@@ -1,0 +1,7 @@
+{
+  // Tells Cloudflare to serve this folder as a plain website
+  "$schema": "https://unpkg.com/wrangler@latest/config-schema.json",
+  "name": "growvia-digital",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./" }
+}

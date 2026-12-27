@@ -48,5 +48,6 @@ To change the shape of the line, edit `trend()` and the `wob` numbers. To change
 | Colours (black & maroon theme) | CSS variables at the top of the `<style>` block (`--black`, `--maroon`, `--rose`, `--gold` …) |
 
 ## Put it online (free)
-- **Cloudflare Pages:** Workers & Pages → Create application → Pages → Connect to Git → select this repo. Production branch `claude/cool-turing-0wharr`, no build command. Every push then goes live by itself.
+- **Cloudflare:** Compute → Workers & Pages → Create application → From Git repository → select this repo. Project name `growvia-digital` (must match `name` in `wrangler.jsonc`), no build command, deploy command `npx wrangler deploy`, production branch `claude/cool-turing-0wharr`. Every push then goes live by itself.
+- `.assetsignore` lists the project files that are kept off the website.
 - GitHub Pages does not allow business websites, so don't use it for this one.
