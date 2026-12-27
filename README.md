@@ -5,8 +5,8 @@ Everything (HTML, CSS, JS) is in **`index.html`**, so there is no build step.
 
 ## Sections
 - Hero with the 3D growth line and city, then a ticker tape of marketplaces and services
-- Services, shown as a 3D ride (account setup, listings, creatives, ads, social media, account health)
-- 4 plans: **Basic ₹10,999 · Grow ₹15,999 · Plus ₹21,999 · Advanced ₹28,999** (30 days each, no GST added)
+- Services, shown as a 3D ride (account setup, listings, creatives, product design, ads, marketing & social media, AI tools, account health)
+- 4 plans: **Basic ₹12,999 · Grow ₹18,999 · Plus ₹25,999 · Advanced ₹34,999** (30 days each, no GST added)
 - **Free store check:** a seller pastes their store link and WhatsApp opens with it filled in. You reply with three things to improve. To stop the offer, delete the `id="check"` section and the links to `#check` (first screen, end of the ride, footer) and its question in the FAQ
 - **Plan finder:** three questions, then the smallest plan that covers every answer, with a ready WhatsApp message
 - Full feature comparison table
@@ -38,8 +38,8 @@ To change the shape of the line, edit `trend()` and the `wob` numbers. To change
 | Agency name | Search for `Growvia` (logo, title, footer) |
 | Prices / plan features | Section `id="plans"` (cards) and `id="compare"` (table). In the table, `Y` = ✓ and `N` = ✗ |
 | Plan finder | It reads its limits from the comparison table (rows with `data-k`), so editing the table updates it. Prices come from `data-price` on the plan buttons |
-| What each plan's ride shows | It reads the comparison table, so edit the table. `data-board` on a table row (0 to 5) says which billboard it appears on |
-| Speed of the ride | `selfDrive()` in the `<script>`: `read` is the seconds spent at each billboard, `0.38` is the speed between them, and `AGAIN` is the wait before it restarts (in thousandths of a second) |
+| What each plan's ride shows | It reads the comparison table, so edit the table. `data-board` on a table row (0 to 7, in the order of the services) says which billboard it appears on |
+| Speed of the ride | `selfDrive()` in the `<script>`: `read` is the seconds spent at each billboard, `0.44` is the speed between them, and `AGAIN` is the wait before it restarts (in thousandths of a second) |
 | Words at the end of the ride | Search for `id="rideWords"` and `id="summit"` in `index.html` (and the same sentences in the `HI` list for Hindi) |
 | Agency name on the saved picture | It uses the `aria-label` of the logo link at the top of the page, so change the name there too |
 | Hindi text | The `HI` list in the `<script>`: English on the left, Hindi on the right. If you change an English sentence on the page, change the same English text in this list too, or it will stay in English |
@@ -48,5 +48,5 @@ To change the shape of the line, edit `trend()` and the `wob` numbers. To change
 | Colours (black & maroon theme) | CSS variables at the top of the `<style>` block (`--black`, `--maroon`, `--rose`, `--gold` …) |
 
 ## Put it online (free)
-- **GitHub Pages:** repo Settings → Pages → Deploy from branch → select the branch and `/ (root)`.
-- **Netlify / Vercel:** drag-and-drop the folder, or connect this repo.
+- **Cloudflare Pages:** Workers & Pages → Create application → Pages → Connect to Git → select this repo. Production branch `claude/cool-turing-0wharr`, no build command. Every push then goes live by itself.
+- GitHub Pages does not allow business websites, so don't use it for this one.

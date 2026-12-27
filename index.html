@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Growvia Digital — E-commerce & Social Media Growth Agency</title>
   <meta name="claude:search" content="A one-page website for an e-commerce and social media growth agency, in black and maroon. It is a 3D world: a roller coaster along a growth line drives itself past billboards that show what each 30-day plan includes, then races to day 30, where visitors type their shop name and see it light up in giant gold letters, with a picture to save. Visitors can also compare four plans, answer three questions to find the right one, ask for a free store check, switch to Hindi, turn on 8D sound, and contact the team by call, WhatsApp or email." />
-  <meta name="description" content="Growvia Digital helps sellers grow on Amazon, Flipkart, Meesho, Myntra and social media — account setup, listings, creatives, ads and reports. Plans from ₹10,999." />
+  <meta name="description" content="Growvia Digital helps sellers grow on Amazon, Flipkart, Meesho, Myntra and social media — account setup, listings, product design, ads, marketing and AI tools. Plans from ₹12,999." />
   <meta name="theme-color" content="#070707" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23800020'/%3E%3Cstop offset='1' stop-color='%23c2243f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M16 42l12-12 8 8 12-14' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -386,7 +386,7 @@
 
     /* Services as a ride: billboards stand beside the track and fly past (only with WebGL and motion on) */
     .ride-skip { display: none; }
-    .riding #services { height: 890vh; padding: 0; }
+    .riding #services { height: 1040vh; padding: 0; }
     .riding #services > .container { position: sticky; top: 0; width: 100%; height: 100vh; height: 100svh; overflow: hidden; }
     .riding .ledger { border: 0; }
     .riding #services .section-head, .riding .ledger-row { position: absolute; left: 0; top: 0; margin: 0; visibility: hidden; will-change: transform, opacity; }
@@ -585,7 +585,11 @@
     .f-facts dd svg { width: 18px; height: 18px; color: var(--gold-light); }
     .f-back { margin-top: 16px; padding: 10px 0; border: 0; background: none; color: #d9cfd2; font: inherit; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
     .f-back:hover { color: var(--gold-light); }
-    @media (max-width: 640px) { .finder { padding: 26px 20px 20px; } .f-bars { height: 104px; } .f-list.row { grid-template-columns: 1fr 1fr; } }
+    .f-foot.stay { position: sticky; bottom: -30px; margin-top: 0; padding: 14px 0 20px; background: linear-gradient(transparent, #100709 14px); }
+    .stay + .f-back { position: relative; margin-top: -4px; }
+    .finder:has(.stay) { scroll-padding-bottom: 100px; }
+    @media (min-width: 641px) { .f-list.extras { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) { .finder { padding: 26px 20px 20px; } .f-bars { height: 104px; } .f-list.row { grid-template-columns: 1fr 1fr; } .f-foot.stay { bottom: -20px; } }
     @media (prefers-reduced-motion: reduce) { .finder[open], .f-body.turn { animation: none; } }
 
     /* 8D sound switch */
@@ -673,7 +677,7 @@
       .flag span { font-size: 13px; padding: 5px 9px; bottom: 34px; }
       .flag::before { height: 34px; }
       .flag.mark span { bottom: 40px; padding: 0 0 4px; } .flag.mark::before { height: 40px; }
-      .riding #services { height: 786vh; }
+      .riding #services { height: 917vh; }
       .riding .ledger-row { display: block; padding: 24px 24px 20px; }
       .riding .ledger-row p { font-size: 15.5px; }
       .steps, .why-list, .plans, .form-grid, .footer-grid, .ledger-row { grid-template-columns: 1fr; }
@@ -777,7 +781,7 @@
         <div class="hero-copy">
           <p class="hero-kicker reveal">E-commerce &amp; social media growth agency</p>
           <h1 id="heroTitle"><span class="ln">Sell more on every marketplace.</span> <span class="ln">Grow your brand everywhere.</span></h1>
-          <p class="hero-lead reveal">From seller account setup and catalogue listings to product creatives, ads and social media, we handle the work that gets your products seen and sold.</p>
+          <p class="hero-lead reveal">From seller accounts and listings to product design, ads, marketing and AI tools, we handle the work that gets your products seen and sold.</p>
           <div class="hero-actions reveal">
             <a href="#plans" class="btn btn-primary">View plans <svg><use href="#i-arrow"/></svg></a>
             <a href="#check" class="btn btn-ghost">Free store check</a>
@@ -793,7 +797,7 @@
     <!-- ================= TICKER TAPE ================= -->
     <div class="tape" aria-hidden="true">
       <div class="tape-row" data-dir="1"><div class="tape-track"><span>Amazon</span><span>Flipkart</span><span>Meesho</span><span>Myntra</span><span>JioMart</span><span>Shopsy</span><span>Instagram</span><span>Facebook</span></div></div>
-      <div class="tape-row alt" data-dir="-1"><div class="tape-track"><span>Product listings</span><span>Listing SEO</span><span>Product photos</span><span>Sponsored ads</span><span>Brand stores</span><span>Social media</span><span>Account health</span><span>Growth reports</span></div></div>
+      <div class="tape-row alt" data-dir="-1"><div class="tape-track"><span>Product listings</span><span>Listing SEO</span><span>Product photos</span><span>Sponsored ads</span><span>Product design</span><span>Brand stores</span><span>Social media</span><span>AI tools</span><span>Account health</span><span>Growth reports</span></div></div>
     </div>
 
     <!-- ================= FACTS ================= -->
@@ -811,7 +815,7 @@
       <div class="container">
         <div class="section-head reveal">
           <h2>Everything your online store needs to grow</h2>
-          <p>One team for your marketplace accounts, product content, ads and social media, so you can focus on your products and orders.</p>
+          <p>One team for your marketplace accounts, product design, marketing and AI tools, so you can focus on your products and orders.</p>
         </div>
         <div class="ride-bar" id="rideBar">
           <p class="ride-msg" id="rideMsg" aria-hidden="true"></p>
@@ -825,8 +829,10 @@
           <article class="ledger-row reveal"><h3>Seller Account Setup</h3><p>Get started on the right marketplaces without the paperwork stress.</p><ul><li>New account creation &amp; onboarding</li><li>Brand store setup</li><li>Fulfilment (FBA / Flipkart) preparation</li></ul></article>
           <article class="ledger-row reveal"><h3>Catalogue &amp; Listings</h3><p>Product listings written and structured so buyers can find them easily.</p><ul><li>Bulk product listing</li><li>Keyword research &amp; listing SEO</li><li>Titles, bullets &amp; descriptions</li></ul></article>
           <article class="ledger-row reveal"><h3>Product Creatives</h3><p>Clean, marketplace-ready visuals that make shoppers stop and click.</p><ul><li>Product image editing</li><li>Infographics &amp; banners</li><li>AI product videos</li></ul></article>
+          <article class="ledger-row reveal"><h3>Product Design</h3><p>New product ideas drawn up properly, and packaging that looks like a real brand.</p><ul><li>New product &amp; print designs</li><li>Packaging, labels &amp; tags</li><li>Print-ready files</li></ul></article>
           <article class="ledger-row reveal"><h3>Ads &amp; Visibility</h3><p>Sponsored campaigns and organic visibility work that bring more buyers to your listings.</p><ul><li>Sponsored ads management</li><li>Competitor &amp; pricing analysis</li><li>Sale-event planning</li></ul></article>
-          <article class="ledger-row reveal"><h3>Social Media Marketing</h3><p>Build a brand people follow on Instagram and Facebook, not just a product they scroll past.</p><ul><li>Post design &amp; captions</li><li>Content calendar</li><li>Organic promotions</li></ul></article>
+          <article class="ledger-row reveal"><h3>Marketing &amp; Social Media</h3><p>A clear plan to get your brand noticed, then the campaigns and posts to carry it out.</p><ul><li>30-day marketing plan</li><li>Festival &amp; offer campaigns</li><li>Instagram &amp; Facebook posts</li></ul></article>
+          <article class="ledger-row reveal"><h3>Help with AI Tools</h3><p>We pick AI tools that save you time, set them up and show you how to use them.</p><ul><li>Tools for photos, descriptions &amp; replies</li><li>Setup for your shop</li><li>Training for you and your team</li></ul></article>
           <article class="ledger-row reveal"><h3>Account Health &amp; Reports</h3><p>We keep your seller accounts in good standing and show you exactly where you're growing.</p><ul><li>Account health monitoring</li><li>Wrong-return &amp; claim filing</li><li>Sales &amp; performance reports</li></ul></article>
           <article class="ledger-row ride-end reveal" id="rideEnd"></article>
           <div class="ride-words" id="rideWords"><h3>Now jump to day 30.</h3><p>Hold tight. This part is fast.</p></div>
@@ -863,18 +869,20 @@
           <article class="plan basic reveal">
             <div class="plan-name"><h3>Basic</h3></div>
             <p class="plan-tag">For new sellers getting started on one marketplace.</p>
-            <div class="price"><strong>₹10,999</strong><span>/ 30 days</span></div>
+            <div class="price"><strong>₹12,999</strong><span>/ 30 days</span></div>
             <ul>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>1 marketplace</b> of your choice</span></li>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span>Seller account setup &amp; onboarding</li>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>40</b> product listings with SEO</span></li>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>20</b> image edits + <b>5</b> infographics</span></li>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>4</b> promotional banners</span></li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>1</b> product or packaging design</span></li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span>30-day marketing plan</li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>1</b> AI tool set up for you</span></li>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span>Account health monitoring</li>
-              <li><span class="tick"><svg><use href="#i-check"/></svg></span>Monthly sales report</li>
-              <li><span class="tick"><svg><use href="#i-check"/></svg></span>WhatsApp support</li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span>Monthly sales report + WhatsApp support</li>
             </ul>
-            <a class="btn btn-outline plan-btn" data-plan="Basic" data-price="₹10,999" href="#contact">Choose Basic</a>
+            <a class="btn btn-outline plan-btn" data-plan="Basic" data-price="₹12,999" href="#contact">Choose Basic</a>
             <button class="ride-in" type="button" data-ride="0" data-jump><span class="if-ride">Ride through this plan</span><span class="if-list">See everything inside</span></button>
           </article>
 
@@ -882,18 +890,20 @@
           <article class="plan grow reveal">
             <div class="plan-name"><h3>Grow</h3></div>
             <p class="plan-tag">For sellers ready to expand to a second marketplace.</p>
-            <div class="price"><strong>₹15,999</strong><span>/ 30 days</span></div>
+            <div class="price"><strong>₹18,999</strong><span>/ 30 days</span></div>
             <ul>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>2 marketplaces</b></span></li>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>70</b> product listings with SEO</span></li>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>35</b> image edits + <b>10</b> infographics</span></li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>2</b> product or packaging designs</span></li>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span>Brand store on 1 platform</li>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span>Sponsored ads management</li>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span>Wrong-return &amp; claim filing</li>
-              <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>8</b> social media posts</span></li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>8</b> social posts + <b>1</b> marketing campaign</span></li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>2</b> AI tools set up for you</span></li>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span>Fortnightly reports + call support</li>
             </ul>
-            <a class="btn btn-outline plan-btn" data-plan="Grow" data-price="₹15,999" href="#contact">Choose Grow</a>
+            <a class="btn btn-outline plan-btn" data-plan="Grow" data-price="₹18,999" href="#contact">Choose Grow</a>
             <button class="ride-in" type="button" data-ride="1" data-jump><span class="if-ride">Ride through this plan</span><span class="if-list">See everything inside</span></button>
           </article>
 
@@ -901,18 +911,20 @@
           <article class="plan plus reveal">
             <div class="plan-name"><h3>Plus</h3><span class="ribbon">Most popular</span></div>
             <p class="plan-tag">For growing brands selling across major marketplaces.</p>
-            <div class="price"><strong>₹21,999</strong><span>/ 30 days</span></div>
+            <div class="price"><strong>₹25,999</strong><span>/ 30 days</span></div>
             <ul>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>3 marketplaces</b></span></li>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>110</b> product listings with SEO</span></li>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>55</b> image edits + <b>15</b> infographics</span></li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>4</b> product or packaging designs</span></li>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>6</b> AI product videos</span></li>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span>Brand store on all platforms</li>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span>FBA / Flipkart fulfilment prep</li>
-              <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>12</b> social posts + organic promotions</span></li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>12</b> social posts + <b>2</b> marketing campaigns</span></li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>3</b> AI tools set up + <b>1</b> training session</span></li>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span>Weekly reports + monthly strategy call</li>
             </ul>
-            <a class="btn plan-btn" data-plan="Plus" data-price="₹21,999" href="#contact">Choose Plus</a>
+            <a class="btn plan-btn" data-plan="Plus" data-price="₹25,999" href="#contact">Choose Plus</a>
             <button class="ride-in" type="button" data-ride="2" data-jump><span class="if-ride">Ride through this plan</span><span class="if-list">See everything inside</span></button>
           </article>
 
@@ -920,23 +932,25 @@
           <article class="plan advanced reveal">
             <div class="plan-name"><h3>Advanced</h3></div>
             <p class="plan-tag">For established brands that want full-scale growth.</p>
-            <div class="price"><strong>₹28,999</strong><span>/ 30 days</span></div>
+            <div class="price"><strong>₹34,999</strong><span>/ 30 days</span></div>
             <ul>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>Up to 5 marketplaces</b></span></li>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>160</b> product listings with SEO</span></li>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>80</b> image edits + <b>25</b> infographics</span></li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>6</b> product or packaging designs</span></li>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>12</b> AI product videos</span></li>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span>A+ / enhanced brand content</li>
-              <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>20</b> social posts + organic promotions</span></li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>20</b> social posts + <b>4</b> marketing campaigns</span></li>
+              <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>5</b> AI tools set up + <b>2</b> training sessions</span></li>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span>Weekly reports + strategy call every 2 weeks</li>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span>Priority call &amp; WhatsApp support</li>
             </ul>
-            <a class="btn btn-outline plan-btn" data-plan="Advanced" data-price="₹28,999" href="#contact">Choose Advanced</a>
+            <a class="btn btn-outline plan-btn" data-plan="Advanced" data-price="₹34,999" href="#contact">Choose Advanced</a>
             <button class="ride-in" type="button" data-ride="3" data-jump><span class="if-ride">Ride through this plan</span><span class="if-list">See everything inside</span></button>
           </article>
         </div>
 
-        <p class="plans-note reveal">Ad spend is paid directly to the marketplace and is not included in plan prices. Not sure which plan fits? <a href="#contact">Talk to us</a>.</p>
+        <p class="plans-note reveal">Ad spend and paid AI tools are not included in plan prices. You pay for those directly. Not sure which plan fits? <a href="#contact">Talk to us</a>.</p>
       </div>
     </section>
 
@@ -954,10 +968,10 @@
               <thead>
                 <tr>
                   <th scope="col">Features</th>
-                  <th scope="col"><div class="col-head"><strong>Basic</strong><span>₹10,999</span></div></th>
-                  <th scope="col"><div class="col-head"><strong>Grow</strong><span>₹15,999</span></div></th>
-                  <th scope="col"><div class="col-head"><strong>Plus</strong><span>₹21,999</span></div></th>
-                  <th scope="col"><div class="col-head"><strong>Advanced</strong><span>₹28,999</span></div></th>
+                  <th scope="col"><div class="col-head"><strong>Basic</strong><span>₹12,999</span></div></th>
+                  <th scope="col"><div class="col-head"><strong>Grow</strong><span>₹18,999</span></div></th>
+                  <th scope="col"><div class="col-head"><strong>Plus</strong><span>₹25,999</span></div></th>
+                  <th scope="col"><div class="col-head"><strong>Advanced</strong><span>₹34,999</span></div></th>
                 </tr>
               </thead>
               <tbody>
@@ -975,27 +989,38 @@
                 <tr data-board="2"><td>Promotional banners</td><td>4</td><td>6</td><td>10</td><td>14</td></tr>
                 <tr data-board="2" data-k="videos"><td>AI product videos</td><td>N</td><td>N</td><td>6</td><td>12</td></tr>
 
+                <tr class="group"><td colspan="5">Product design</td></tr>
+                <tr data-board="3"><td>Product &amp; packaging designs</td><td>1</td><td>2</td><td>4</td><td>6</td></tr>
+                <tr data-board="3"><td>Print-ready files</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td></tr>
+
                 <tr class="group"><td colspan="5">Growth &amp; visibility</td></tr>
-                <tr data-board="3"><td>Organic visibility optimisation</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td></tr>
-                <tr data-board="3" data-k="ads"><td>Sponsored ads management</td><td>N</td><td>Y</td><td>Y</td><td>Y</td></tr>
-                <tr data-board="3"><td>Competitor &amp; pricing analysis</td><td>N</td><td>Y</td><td>Y</td><td>Y</td></tr>
-                <tr data-board="5"><td>Account health monitoring</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td></tr>
-                <tr data-board="5" data-k="returns"><td>Wrong-return &amp; claim filing</td><td>N</td><td>Y</td><td>Y</td><td>Y</td></tr>
+                <tr data-board="4"><td>Organic visibility optimisation</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td></tr>
+                <tr data-board="4" data-k="ads"><td>Sponsored ads management</td><td>N</td><td>Y</td><td>Y</td><td>Y</td></tr>
+                <tr data-board="4"><td>Competitor &amp; pricing analysis</td><td>N</td><td>Y</td><td>Y</td><td>Y</td></tr>
+                <tr data-board="7"><td>Account health monitoring</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td></tr>
+                <tr data-board="7" data-k="returns"><td>Wrong-return &amp; claim filing</td><td>N</td><td>Y</td><td>Y</td><td>Y</td></tr>
                 <tr data-board="0" data-k="fulfil"><td>FBA / Flipkart fulfilment preparation</td><td>N</td><td>N</td><td>Y</td><td>Y</td></tr>
 
-                <tr class="group"><td colspan="5">Social media marketing</td></tr>
-                <tr data-board="4" data-k="social"><td>Social media posts (Instagram &amp; Facebook)</td><td>N</td><td>8</td><td>12</td><td>20</td></tr>
-                <tr data-board="4"><td>Organic promotions</td><td>N</td><td>N</td><td>Y</td><td>Y</td></tr>
+                <tr class="group"><td colspan="5">Marketing &amp; social media</td></tr>
+                <tr data-board="5"><td>30-day marketing plan</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td></tr>
+                <tr data-board="5" data-k="campaigns"><td>Marketing campaigns (festivals &amp; offers)</td><td>N</td><td>1</td><td>2</td><td>4</td></tr>
+                <tr data-board="5" data-k="social"><td>Social media posts (Instagram &amp; Facebook)</td><td>N</td><td>8</td><td>12</td><td>20</td></tr>
+                <tr data-board="5"><td>Organic promotions</td><td>N</td><td>N</td><td>Y</td><td>Y</td></tr>
+
+                <tr class="group"><td colspan="5">AI tools</td></tr>
+                <tr data-board="6"><td>AI tools set up for you</td><td>1</td><td>2</td><td>3</td><td>5</td></tr>
+                <tr data-board="6"><td>AI questions answered on WhatsApp</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td></tr>
+                <tr data-board="6" data-k="aitrain"><td>AI training sessions</td><td>N</td><td>N</td><td>1</td><td>2</td></tr>
 
                 <tr class="group"><td colspan="5">Reports &amp; support</td></tr>
-                <tr data-board="5"><td>Sales &amp; performance reports</td><td>Monthly</td><td>Fortnightly</td><td>Weekly</td><td>Weekly</td></tr>
-                <tr data-board="5"><td>Strategy call</td><td>N</td><td>N</td><td>Monthly</td><td>Every 2 weeks</td></tr>
+                <tr data-board="7"><td>Sales &amp; performance reports</td><td>Monthly</td><td>Fortnightly</td><td>Weekly</td><td>Weekly</td></tr>
+                <tr data-board="7"><td>Strategy call</td><td>N</td><td>N</td><td>Monthly</td><td>Every 2 weeks</td></tr>
                 <tr data-board="0"><td>Seller training session</td><td>N</td><td>N</td><td>Y</td><td>Y</td></tr>
-                <tr data-board="5"><td>WhatsApp support</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td></tr>
-                <tr data-board="5"><td>Call support</td><td>N</td><td>Y</td><td>Y</td><td>Y</td></tr>
-                <tr data-board="5"><td>Priority support</td><td>N</td><td>N</td><td>N</td><td>Y</td></tr>
+                <tr data-board="7"><td>WhatsApp support</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td></tr>
+                <tr data-board="7"><td>Call support</td><td>N</td><td>Y</td><td>Y</td><td>Y</td></tr>
+                <tr data-board="7"><td>Priority support</td><td>N</td><td>N</td><td>N</td><td>Y</td></tr>
                 <tr><td>Plan duration</td><td>30 days</td><td>30 days</td><td>30 days</td><td>30 days</td></tr>
-                <tr class="price-row"><td>Price</td><td><strong>₹10,999</strong></td><td><strong>₹15,999</strong></td><td><strong>₹21,999</strong></td><td><strong>₹28,999</strong></td></tr>
+                <tr class="price-row"><td>Price</td><td><strong>₹12,999</strong></td><td><strong>₹18,999</strong></td><td><strong>₹25,999</strong></td><td><strong>₹34,999</strong></td></tr>
               </tbody>
             </table>
           </div>
@@ -1069,7 +1094,7 @@
         </div>
         <div class="why-list">
           <div class="why-card reveal"><h3>Transparent pricing</h3><p>Fixed plan prices with every deliverable listed up front.</p></div>
-          <div class="why-card reveal"><h3>Marketplace + social</h3><p>Your marketplace stores and social media handled by one team.</p></div>
+          <div class="why-card reveal"><h3>Marketplace + marketing</h3><p>Your stores, product design and marketing handled by one team.</p></div>
           <div class="why-card reveal"><h3>Clear reporting</h3><p>Easy-to-read reports that show what we did and what changed.</p></div>
           <div class="why-card reveal"><h3>Fast responses</h3><p>Reach us directly on call or WhatsApp. No ticket queues.</p></div>
         </div>
@@ -1108,8 +1133,16 @@
             <p>Yes. As your business grows you can move up to a bigger plan. Just message us and we'll take care of it.</p>
           </details>
           <details class="faq-item reveal">
-            <summary>Do you also manage social media?<span class="plus"><svg><use href="#i-plus"/></svg></span></summary>
-            <p>Yes. The Grow, Plus and Advanced plans include Instagram &amp; Facebook posts designed for your brand, and Plus and Advanced add organic promotions.</p>
+            <summary>What can you design for me?<span class="plus"><svg><use href="#i-plus"/></svg></span></summary>
+            <p>New product designs, such as prints and patterns, and packaging, labels and tags. You get print-ready files to give to your printer or manufacturer. Printing and making the product are not included.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Do you also help with marketing and social media?<span class="plus"><svg><use href="#i-plus"/></svg></span></summary>
+            <p>Yes. Every plan includes a 30-day marketing plan. Grow, Plus and Advanced add campaigns and Instagram &amp; Facebook posts designed for your brand, and Plus and Advanced add organic promotions.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>What does help with AI tools include?<span class="plus"><svg><use href="#i-plus"/></svg></span></summary>
+            <p>We choose AI tools that suit your shop, for example for product photos, descriptions and customer replies. We set them up and show you how to use them. If a tool has a paid version, you decide whether to buy it and pay for it directly.</p>
           </details>
         </div>
       </div>
@@ -1167,10 +1200,10 @@
                 <label for="fPlan">Interested plan</label>
                 <select id="fPlan" name="plan">
                   <option value="Not sure yet">Not sure yet</option>
-                  <option value="Basic (₹10,999)">Basic (₹10,999)</option>
-                  <option value="Grow (₹15,999)">Grow (₹15,999)</option>
-                  <option value="Plus (₹21,999)">Plus (₹21,999)</option>
-                  <option value="Advanced (₹28,999)">Advanced (₹28,999)</option>
+                  <option value="Basic (₹12,999)">Basic (₹12,999)</option>
+                  <option value="Grow (₹18,999)">Grow (₹18,999)</option>
+                  <option value="Plus (₹25,999)">Plus (₹25,999)</option>
+                  <option value="Advanced (₹34,999)">Advanced (₹34,999)</option>
                 </select>
               </div>
               <div class="field full"><label for="fMsg">Tell us about your business</label><textarea id="fMsg" name="message" placeholder="What do you sell? Which marketplaces are you on (or want to start on)?"></textarea></div>
@@ -1200,7 +1233,7 @@
         </div>
         <div>
           <h4>Plans</h4>
-          <ul><li><a href="#plans">Basic · ₹10,999</a></li><li><a href="#plans">Grow · ₹15,999</a></li><li><a href="#plans">Plus · ₹21,999</a></li><li><a href="#plans">Advanced · ₹28,999</a></li></ul>
+          <ul><li><a href="#plans">Basic · ₹12,999</a></li><li><a href="#plans">Grow · ₹18,999</a></li><li><a href="#plans">Plus · ₹25,999</a></li><li><a href="#plans">Advanced · ₹34,999</a></li></ul>
         </div>
         <div>
           <h4>Contact</h4>
@@ -1250,15 +1283,15 @@
 
         "E-commerce & social media growth agency": "ई-कॉमर्स और सोशल मीडिया ग्रोथ एजेंसी",
         "Sell more on every marketplace.": "हर मार्केटप्लेस पर ज़्यादा बेचें।", "Grow your brand everywhere.": "अपना ब्रांड हर जगह बढ़ाएँ।",
-        "From seller account setup and catalogue listings to product creatives, ads and social media, we handle the work that gets your products seen and sold.": "सेलर अकाउंट और कैटलॉग लिस्टिंग से लेकर प्रोडक्ट फ़ोटो, विज्ञापन और सोशल मीडिया तक, आपके प्रोडक्ट को दिखाने और बेचने का पूरा काम हम संभालते हैं।",
+        "From seller accounts and listings to product design, ads, marketing and AI tools, we handle the work that gets your products seen and sold.": "सेलर अकाउंट और लिस्टिंग से लेकर प्रोडक्ट डिज़ाइन, विज्ञापन, मार्केटिंग और AI टूल तक, आपके प्रोडक्ट को दिखाने और बेचने का पूरा काम हम संभालते हैं।",
         "View plans": "प्लान देखें", "WhatsApp us": "WhatsApp करें",
         "Every plan runs 30 days. So does this page.": "हर प्लान 30 दिन का है। यह पेज भी।", "Start the ride.": "राइड शुरू करें।", "Scroll to start day 1.": "पहला दिन शुरू करने के लिए स्क्रॉल करें।",
         "Listings live": "लिस्टिंग लाइव", "Ads running": "विज्ञापन चालू", "Report sent": "रिपोर्ट भेजी",
-        "Product listings": "प्रोडक्ट लिस्टिंग", "Listing SEO": "लिस्टिंग SEO", "Product photos": "प्रोडक्ट फ़ोटो", "Sponsored ads": "स्पॉन्सर्ड विज्ञापन", "Brand stores": "ब्रांड स्टोर", "Social media": "सोशल मीडिया", "Account health": "अकाउंट हेल्थ", "Growth reports": "ग्रोथ रिपोर्ट",
+        "Product listings": "प्रोडक्ट लिस्टिंग", "Listing SEO": "लिस्टिंग SEO", "Product photos": "प्रोडक्ट फ़ोटो", "Sponsored ads": "स्पॉन्सर्ड विज्ञापन", "Product design": "प्रोडक्ट डिज़ाइन", "Brand stores": "ब्रांड स्टोर", "Social media": "सोशल मीडिया", "AI tools": "AI टूल", "Account health": "अकाउंट हेल्थ", "Growth reports": "ग्रोथ रिपोर्ट",
         "simple plans, one for each stage": "आसान प्लान, हर पड़ाव के लिए एक", "marketplaces, from Amazon to Meesho": "मार्केटप्लेस, Amazon से Meesho तक", "days": "दिन", "per plan, then renew or upgrade": "हर प्लान की अवधि, फिर रिन्यू या अपग्रेड करें", "support included in every plan": "सपोर्ट हर प्लान में शामिल",
 
         "Everything your online store needs to grow": "आपके ऑनलाइन स्टोर की ग्रोथ के लिए सब कुछ",
-        "One team for your marketplace accounts, product content, ads and social media, so you can focus on your products and orders.": "मार्केटप्लेस अकाउंट, प्रोडक्ट कंटेंट, विज्ञापन और सोशल मीडिया, सबके लिए एक ही टीम। आप बस अपने प्रोडक्ट और ऑर्डर पर ध्यान दें।",
+        "One team for your marketplace accounts, product design, marketing and AI tools, so you can focus on your products and orders.": "मार्केटप्लेस अकाउंट, प्रोडक्ट डिज़ाइन, मार्केटिंग और AI टूल, सबके लिए एक ही टीम। आप बस अपने प्रोडक्ट और ऑर्डर पर ध्यान दें।",
         "Skip the ride": "राइड छोड़ें",
         "Seller Account Setup": "सेलर अकाउंट सेटअप", "Get started on the right marketplaces without the paperwork stress.": "सही मार्केटप्लेस पर शुरुआत करें, काग़ज़ी काम की टेंशन के बिना।",
         "New account creation & onboarding": "नया अकाउंट बनाना और ऑनबोर्डिंग", "Brand store setup": "ब्रांड स्टोर सेटअप", "Fulfilment (FBA / Flipkart) preparation": "फ़ुलफ़िलमेंट (FBA / Flipkart) की तैयारी",
@@ -1268,8 +1301,13 @@
         "Product image editing": "प्रोडक्ट इमेज एडिटिंग", "Infographics & banners": "इन्फ़ोग्राफ़िक और बैनर", "AI product videos": "AI प्रोडक्ट वीडियो",
         "Ads & Visibility": "विज्ञापन और विज़िबिलिटी", "Sponsored campaigns and organic visibility work that bring more buyers to your listings.": "स्पॉन्सर्ड कैंपेन और ऑर्गेनिक विज़िबिलिटी का काम, ताकि ज़्यादा ख़रीदार आपकी लिस्टिंग तक पहुँचें।",
         "Sponsored ads management": "स्पॉन्सर्ड विज्ञापन संभालना", "Competitor & pricing analysis": "कॉम्पिटिटर और क़ीमतों की जाँच", "Sale-event planning": "सेल इवेंट की प्लानिंग",
-        "Social Media Marketing": "सोशल मीडिया मार्केटिंग", "Build a brand people follow on Instagram and Facebook, not just a product they scroll past.": "ऐसा ब्रांड बनाएँ जिसे लोग Instagram और Facebook पर फ़ॉलो करें, न कि सिर्फ़ एक प्रोडक्ट जिसे देखकर आगे बढ़ जाएँ।",
-        "Post design & captions": "पोस्ट डिज़ाइन और कैप्शन", "Content calendar": "कंटेंट कैलेंडर", "Organic promotions": "ऑर्गेनिक प्रमोशन",
+        "Product Design": "प्रोडक्ट डिज़ाइन", "New product ideas drawn up properly, and packaging that looks like a real brand.": "नए प्रोडक्ट के आइडिया का सही डिज़ाइन, और ऐसी पैकेजिंग जो असली ब्रांड जैसी दिखे।",
+        "New product & print designs": "नए प्रोडक्ट और प्रिंट के डिज़ाइन", "Packaging, labels & tags": "पैकेजिंग, लेबल और टैग", "Print-ready files": "प्रिंट के लिए तैयार फ़ाइलें",
+        "Marketing & Social Media": "मार्केटिंग और सोशल मीडिया", "A clear plan to get your brand noticed, then the campaigns and posts to carry it out.": "आपके ब्रांड को पहचान दिलाने का साफ़ प्लान, और उसे पूरा करने वाले कैंपेन और पोस्ट।",
+        "30-day marketing plan": "30 दिन का मार्केटिंग प्लान", "Festival & offer campaigns": "त्योहार और ऑफ़र के कैंपेन", "Instagram & Facebook posts": "Instagram और Facebook पोस्ट",
+        "Help with AI Tools": "AI टूल में मदद", "We pick AI tools that save you time, set them up and show you how to use them.": "हम समय बचाने वाले AI टूल चुनते हैं, उन्हें सेट करते हैं और चलाना सिखाते हैं।",
+        "Tools for photos, descriptions & replies": "फ़ोटो, डिस्क्रिप्शन और जवाबों के लिए टूल", "Setup for your shop": "आपकी दुकान के हिसाब से सेटअप", "Training for you and your team": "आपके और आपकी टीम के लिए ट्रेनिंग",
+        "Organic promotions": "ऑर्गेनिक प्रमोशन",
         "Account Health & Reports": "अकाउंट हेल्थ और रिपोर्ट", "We keep your seller accounts in good standing and show you exactly where you're growing.": "हम आपके सेलर अकाउंट को अच्छी स्थिति में रखते हैं और साफ़ दिखाते हैं कि आप कहाँ बढ़ रहे हैं।",
         "Account health monitoring": "अकाउंट हेल्थ पर नज़र", "Wrong-return & claim filing": "ग़लत रिटर्न और क्लेम फ़ाइल करना", "Sales & performance reports": "सेल और परफ़ॉर्मेंस रिपोर्ट",
 
@@ -1278,16 +1316,17 @@
         "For new sellers getting started on one marketplace.": "एक मार्केटप्लेस पर शुरुआत करने वाले नए सेलर के लिए।", "For sellers ready to expand to a second marketplace.": "दूसरे मार्केटप्लेस पर बढ़ने को तैयार सेलर के लिए।", "For growing brands selling across major marketplaces.": "बड़े मार्केटप्लेस पर बेच रहे बढ़ते ब्रांड के लिए।", "For established brands that want full-scale growth.": "बड़े स्तर पर ग्रोथ चाहने वाले जमे हुए ब्रांड के लिए।",
         "1 marketplace": "1 मार्केटप्लेस", "of your choice": "आपकी पसंद का", "2 marketplaces": "2 मार्केटप्लेस", "3 marketplaces": "3 मार्केटप्लेस", "Up to 5 marketplaces": "5 मार्केटप्लेस तक",
         "Seller account setup & onboarding": "सेलर अकाउंट सेटअप और ऑनबोर्डिंग", "product listings with SEO": "प्रोडक्ट लिस्टिंग, SEO के साथ", "image edits +": "इमेज एडिट +", "infographics": "इन्फ़ोग्राफ़िक", "promotional banners": "प्रमोशनल बैनर",
-        "Monthly sales report": "हर महीने सेल रिपोर्ट", "WhatsApp support": "WhatsApp सपोर्ट", "Brand store on 1 platform": "1 प्लेटफ़ॉर्म पर ब्रांड स्टोर", "Brand store on all platforms": "सभी प्लेटफ़ॉर्म पर ब्रांड स्टोर",
-        "social media posts": "सोशल मीडिया पोस्ट", "social posts + organic promotions": "सोशल पोस्ट + ऑर्गेनिक प्रमोशन", "Fortnightly reports + call support": "हर 15 दिन में रिपोर्ट + कॉल सपोर्ट", "FBA / Flipkart fulfilment prep": "FBA / Flipkart फ़ुलफ़िलमेंट की तैयारी",
+        "product or packaging design": "प्रोडक्ट या पैकेजिंग डिज़ाइन", "product or packaging designs": "प्रोडक्ट या पैकेजिंग डिज़ाइन", "AI tool set up for you": "AI टूल का सेटअप", "AI tools set up for you": "AI टूल का सेटअप", "AI tools set up +": "AI टूल का सेटअप +", "training session": "ट्रेनिंग सेशन", "training sessions": "ट्रेनिंग सेशन",
+        "Monthly sales report + WhatsApp support": "हर महीने सेल रिपोर्ट + WhatsApp सपोर्ट", "WhatsApp support": "WhatsApp सपोर्ट", "Brand store on 1 platform": "1 प्लेटफ़ॉर्म पर ब्रांड स्टोर", "Brand store on all platforms": "सभी प्लेटफ़ॉर्म पर ब्रांड स्टोर",
+        "social posts +": "सोशल पोस्ट +", "marketing campaign": "मार्केटिंग कैंपेन", "marketing campaigns": "मार्केटिंग कैंपेन", "Fortnightly reports + call support": "हर 15 दिन में रिपोर्ट + कॉल सपोर्ट", "FBA / Flipkart fulfilment prep": "FBA / Flipkart फ़ुलफ़िलमेंट की तैयारी",
         "Weekly reports + monthly strategy call": "हर हफ़्ते रिपोर्ट + महीने में एक स्ट्रैटेजी कॉल", "A+ / enhanced brand content": "A+ / बेहतर ब्रांड कंटेंट", "Weekly reports + strategy call every 2 weeks": "हर हफ़्ते रिपोर्ट + हर 2 हफ़्ते में स्ट्रैटेजी कॉल", "Priority call & WhatsApp support": "प्रायोरिटी कॉल और WhatsApp सपोर्ट",
         "Choose Basic": "Basic चुनें", "Choose Grow": "Grow चुनें", "Choose Plus": "Plus चुनें", "Choose Advanced": "Advanced चुनें",
-        "Ad spend is paid directly to the marketplace and is not included in plan prices. Not sure which plan fits?": "विज्ञापन का बजट सीधे मार्केटप्लेस को दिया जाता है और प्लान की क़ीमत में शामिल नहीं है। कौन-सा प्लान सही रहेगा, समझ नहीं आ रहा?", "Talk to us": "हमसे बात करें", ".": "।",
+        "Ad spend and paid AI tools are not included in plan prices. You pay for those directly. Not sure which plan fits?": "विज्ञापन का बजट और पेड AI टूल प्लान की क़ीमत में शामिल नहीं हैं। उनका भुगतान आप सीधे करते हैं। कौन-सा प्लान सही रहेगा, समझ नहीं आ रहा?", "Talk to us": "हमसे बात करें", ".": "।",
 
         "See exactly what's included": "देखिए, किस प्लान में क्या मिलता है", "A side-by-side look at every feature, so you know what you get before you start.": "हर सुविधा की आमने-सामने तुलना, ताकि शुरू करने से पहले ही पता हो कि क्या मिलेगा।",
         "Features": "सुविधाएँ", "Marketplace setup": "मार्केटप्लेस सेटअप", "Marketplaces covered": "कितने मार्केटप्लेस", "Any 1": "कोई 1", "Up to 5": "5 तक", "Seller account creation & onboarding": "सेलर अकाउंट बनाना और ऑनबोर्डिंग", "Product listings (SKUs)": "प्रोडक्ट लिस्टिंग (SKU)", "Listing SEO & keyword optimisation": "लिस्टिंग SEO और कीवर्ड सुधार", "1 platform": "1 प्लेटफ़ॉर्म", "All platforms": "सभी प्लेटफ़ॉर्म",
         "Creatives": "क्रिएटिव", "Infographic images": "इन्फ़ोग्राफ़िक इमेज", "Promotional banners": "प्रमोशनल बैनर", "Growth & visibility": "ग्रोथ और विज़िबिलिटी", "Organic visibility optimisation": "ऑर्गेनिक विज़िबिलिटी में सुधार", "FBA / Flipkart fulfilment preparation": "FBA / Flipkart फ़ुलफ़िलमेंट की तैयारी",
-        "Social media marketing": "सोशल मीडिया मार्केटिंग", "Social media posts (Instagram & Facebook)": "सोशल मीडिया पोस्ट (Instagram और Facebook)", "Reports & support": "रिपोर्ट और सपोर्ट", "Monthly": "हर महीने", "Fortnightly": "हर 15 दिन", "Weekly": "हर हफ़्ते", "Strategy call": "स्ट्रैटेजी कॉल", "Every 2 weeks": "हर 2 हफ़्ते", "Seller training session": "सेलर ट्रेनिंग सेशन", "Call support": "कॉल सपोर्ट", "Priority support": "प्रायोरिटी सपोर्ट", "Plan duration": "प्लान की अवधि", "30 days": "30 दिन", "Price": "क़ीमत",
+        "Product & packaging designs": "प्रोडक्ट और पैकेजिंग डिज़ाइन", "Marketing & social media": "मार्केटिंग और सोशल मीडिया", "Marketing campaigns (festivals & offers)": "मार्केटिंग कैंपेन (त्योहार और ऑफ़र)", "AI questions answered on WhatsApp": "AI से जुड़े सवालों के जवाब WhatsApp पर", "AI training sessions": "AI ट्रेनिंग सेशन", "Social media posts (Instagram & Facebook)": "सोशल मीडिया पोस्ट (Instagram और Facebook)", "Reports & support": "रिपोर्ट और सपोर्ट", "Monthly": "हर महीने", "Fortnightly": "हर 15 दिन", "Weekly": "हर हफ़्ते", "Strategy call": "स्ट्रैटेजी कॉल", "Every 2 weeks": "हर 2 हफ़्ते", "Seller training session": "सेलर ट्रेनिंग सेशन", "Call support": "कॉल सपोर्ट", "Priority support": "प्रायोरिटी सपोर्ट", "Plan duration": "प्लान की अवधि", "30 days": "30 दिन", "Price": "क़ीमत",
         "← Swipe to see all plans →": "← सभी प्लान देखने के लिए स्वाइप करें →", "Included": "शामिल है", "Not included": "शामिल नहीं",
 
         "From first call to growing sales in 4 steps": "पहली कॉल से बढ़ती सेल तक, 4 आसान क़दम", "A simple, transparent process, so you always know what's happening with your store.": "आसान और साफ़ तरीका, ताकि आपको हमेशा पता रहे कि आपके स्टोर पर क्या हो रहा है।",
@@ -1295,7 +1334,7 @@
         "We set up & launch": "हम सेटअप और लॉन्च करते हैं", "Accounts, listings, creatives and campaigns go live on your chosen marketplaces.": "अकाउंट, लिस्टिंग, क्रिएटिव और कैंपेन आपके चुने हुए मार्केटप्लेस पर लाइव हो जाते हैं।", "Track & grow": "नज़र रखें और बढ़ें", "Regular reports and improvements keep your visibility and sales moving up.": "नियमित रिपोर्ट और सुधार से आपकी विज़िबिलिटी और सेल बढ़ती रहती है।",
 
         "A growth partner that works like part of your team": "ऐसा ग्रोथ पार्टनर, जो आपकी टीम की तरह काम करे", "We keep things simple: clear plans, honest updates and work you can actually see in your seller dashboard.": "हम चीज़ें आसान रखते हैं: साफ़ प्लान, सच्चे अपडेट और ऐसा काम जो आपको अपने सेलर डैशबोर्ड में दिखे।",
-        "See plans": "प्लान देखें", "Contact us": "संपर्क करें", "Transparent pricing": "साफ़ क़ीमत", "Fixed plan prices with every deliverable listed up front.": "तय क़ीमत, और क्या-क्या मिलेगा यह पहले से लिखा हुआ।", "Marketplace + social": "मार्केटप्लेस + सोशल", "Your marketplace stores and social media handled by one team.": "आपके मार्केटप्लेस स्टोर और सोशल मीडिया, दोनों एक ही टीम संभालती है।",
+        "See plans": "प्लान देखें", "Contact us": "संपर्क करें", "Transparent pricing": "साफ़ क़ीमत", "Fixed plan prices with every deliverable listed up front.": "तय क़ीमत, और क्या-क्या मिलेगा यह पहले से लिखा हुआ।", "Marketplace + marketing": "मार्केटप्लेस + मार्केटिंग", "Your stores, product design and marketing handled by one team.": "आपके स्टोर, प्रोडक्ट डिज़ाइन और मार्केटिंग, सब एक ही टीम संभालती है।",
         "Clear reporting": "साफ़ रिपोर्टिंग", "Easy-to-read reports that show what we did and what changed.": "आसान रिपोर्ट, जिनमें दिखे कि हमने क्या किया और क्या बदला।", "Fast responses": "जल्दी जवाब", "Reach us directly on call or WhatsApp. No ticket queues.": "सीधे कॉल या WhatsApp पर बात करें। टिकट की लाइन में इंतज़ार नहीं।",
 
         "Questions sellers ask us": "सेलर हमसे ये सवाल पूछते हैं",
@@ -1304,7 +1343,9 @@
         "How long does each plan run?": "हर प्लान कितने दिन चलता है?", "Every plan runs for 30 days. At the end of each month you can renew the same plan, upgrade, or switch to a different one.": "हर प्लान 30 दिन का है। हर महीने के अंत में आप वही प्लान रिन्यू कर सकते हैं, अपग्रेड कर सकते हैं या दूसरा प्लान ले सकते हैं।",
         "What do I need to get started?": "शुरू करने के लिए मुझे क्या चाहिए?", "Your basic business details for account setup (if you're new), plus product information and photos. Once you choose a plan, we'll send you a simple checklist on WhatsApp.": "अकाउंट सेटअप के लिए आपके बिज़नेस की ज़रूरी जानकारी (अगर आप नए हैं), साथ में प्रोडक्ट की जानकारी और फ़ोटो। प्लान चुनते ही हम WhatsApp पर एक आसान चेकलिस्ट भेज देंगे।",
         "Can I upgrade my plan later?": "क्या मैं बाद में प्लान अपग्रेड कर सकता/सकती हूँ?", "Yes. As your business grows you can move up to a bigger plan. Just message us and we'll take care of it.": "हाँ। बिज़नेस बढ़ने के साथ आप बड़ा प्लान ले सकते हैं। बस हमें मैसेज करें, बाकी हम कर देंगे।",
-        "Do you also manage social media?": "क्या आप सोशल मीडिया भी संभालते हैं?", "Yes. The Grow, Plus and Advanced plans include Instagram & Facebook posts designed for your brand, and Plus and Advanced add organic promotions.": "हाँ। Grow, Plus और Advanced प्लान में आपके ब्रांड के लिए बने Instagram और Facebook पोस्ट शामिल हैं, और Plus और Advanced में ऑर्गेनिक प्रमोशन भी मिलता है।",
+        "What can you design for me?": "आप मेरे लिए क्या-क्या डिज़ाइन कर सकते हैं?", "New product designs, such as prints and patterns, and packaging, labels and tags. You get print-ready files to give to your printer or manufacturer. Printing and making the product are not included.": "नए प्रोडक्ट के डिज़ाइन, जैसे प्रिंट और पैटर्न, और पैकेजिंग, लेबल और टैग। आपको प्रिंट के लिए तैयार फ़ाइलें मिलती हैं, जो आप अपने प्रिंटर या मैन्युफ़ैक्चरर को दे सकते हैं। छपाई और प्रोडक्ट बनवाना शामिल नहीं है।",
+        "Do you also help with marketing and social media?": "क्या आप मार्केटिंग और सोशल मीडिया में भी मदद करते हैं?", "Yes. Every plan includes a 30-day marketing plan. Grow, Plus and Advanced add campaigns and Instagram & Facebook posts designed for your brand, and Plus and Advanced add organic promotions.": "हाँ। हर प्लान में 30 दिन का मार्केटिंग प्लान शामिल है। Grow, Plus और Advanced में कैंपेन और आपके ब्रांड के लिए बने Instagram और Facebook पोस्ट भी मिलते हैं, और Plus और Advanced में ऑर्गेनिक प्रमोशन भी।",
+        "What does help with AI tools include?": "AI टूल की मदद में क्या-क्या शामिल है?", "We choose AI tools that suit your shop, for example for product photos, descriptions and customer replies. We set them up and show you how to use them. If a tool has a paid version, you decide whether to buy it and pay for it directly.": "हम आपकी दुकान के लिए सही AI टूल चुनते हैं, जैसे प्रोडक्ट फ़ोटो, डिस्क्रिप्शन और ग्राहकों को जवाब देने के लिए। उन्हें सेट करते हैं और चलाना सिखाते हैं। अगर किसी टूल का पेड वर्ज़न है, तो उसे लेना है या नहीं यह आप तय करते हैं और भुगतान सीधे करते हैं।",
 
         "You scrolled down.": "आप नीचे आए।", "The line went up.": "लाइन ऊपर गई।", "That was 30 days, the length of one plan. You look after your products and orders. We keep working on the line.": "ये 30 दिन थे, यानी एक प्लान की अवधि। आप अपने प्रोडक्ट और ऑर्डर संभालें, लाइन पर काम हम करते रहेंगे।", "Start your day 1": "अपना पहला दिन शुरू करें", "The line is an illustration, not a sales forecast.": "यह लाइन सिर्फ़ एक चित्र है, सेल का अनुमान नहीं।",
 
@@ -1332,7 +1373,7 @@
         // the ride
         "Ride through this plan": "इस प्लान की राइड लें", "See everything inside": "अंदर का सब कुछ देखें", "Show what is inside": "देखें कि अंदर क्या है", "Inside {p}": "{p} में आपको मिलेगा", "Stop": "रोकें", "Go": "चलाएँ", "Ride again": "फिर से चलाएँ",
         "The ride moves by itself. Touch anywhere to stop.": "राइड अपने आप चलती है। रोकने के लिए कहीं भी छुएँ।", "The ride moves by itself. Click anywhere to stop.": "राइड अपने आप चलती है। रोकने के लिए कहीं भी क्लिक करें।", "Stopped. It starts again by itself.": "रुक गई। थोड़ी देर में अपने आप चलेगी।", "Stopped. Press Go to continue.": "राइड रुकी है। आगे बढ़ने के लिए “चलाएँ” दबाएँ।",
-        "Look inside a plan": "किसी प्लान के अंदर देखें", "Pick one and ride past everything you get in it.": "एक चुनें और देखें कि उसमें क्या-क्या मिलता है।", "Ad spend is separate. You pay it directly to the marketplace.": "विज्ञापन का ख़र्च अलग है। वह आप सीधे मार्केटप्लेस को देते हैं।", "Choose {p}": "{p} चुनें", "See all plans": "सभी प्लान देखें",
+        "Look inside a plan": "किसी प्लान के अंदर देखें", "Pick one and ride past everything you get in it.": "एक चुनें और देखें कि उसमें क्या-क्या मिलता है।", "Ad spend and paid AI tools are separate. You pay for those directly.": "विज्ञापन का बजट और पेड AI टूल अलग हैं। उनका भुगतान आप सीधे करते हैं।", "Choose {p}": "{p} चुनें", "See all plans": "सभी प्लान देखें",
 
         // plan finder
         "Close": "बंद करें", "Back": "पीछे", "Question {a} of 3": "सवाल {a} / 3", "How many marketplaces do you want to sell on?": "आप कितने मार्केटप्लेस पर बेचना चाहते हैं?", "How many products should we list in 30 days?": "30 दिन में कितने प्रोडक्ट लिस्ट करने हैं?", "What else do you need?": "और क्या-क्या चाहिए?", "Choose any that apply, or none.": "जो चाहिए वो चुनें, या कुछ भी नहीं।",
@@ -1430,7 +1471,7 @@
         var td = all("td", tr).map(function (c) { return c.textContent.trim(); });
         return { label: td[0], cells: td.slice(1), max: td.slice(1).map(function (c) { return +(c.match(/\d+/g) || [0]).pop(); }), from: td.slice(1).findIndex(function (c) { return c !== "N"; }) };
       }
-      var F_MARKETS = tableRow("markets"), F_PRODUCTS = tableRow("products"), F_EXTRAS = ["ads", "social", "returns", "videos", "fulfil", "aplus"].map(tableRow);
+      var F_MARKETS = tableRow("markets"), F_PRODUCTS = tableRow("products"), F_EXTRAS = ["ads", "social", "campaigns", "returns", "videos", "aitrain", "fulfil", "aplus"].map(tableRow);
       var finder = $("finder"), fBody = $("finderBody"), fBars = $("finderBars"), fStep = 0, fPick = {};
       function rangeName(maxes, i) {
         var a = (i ? maxes[i - 1] : 0) + 1, b = maxes[i];
@@ -1479,7 +1520,7 @@
             });
             c.classList.add("tickable"); c.prepend(icon("check")); list.append(c);
           });
-          var go = make("button", "btn btn-primary", t("Show my plan")); go.type = "button"; go.append(icon("arrow")); go.addEventListener("click", function () { showFinder(3); }); foot.append(go);
+          var go = make("button", "btn btn-primary", t("Show my plan")); go.type = "button"; go.append(icon("arrow")); go.addEventListener("click", function () { showFinder(3); }); foot.append(go); foot.classList.add("stay"); list.classList.add("extras");
         } else {
           var lv = levelOf(), plan = FP[lv], full = plan.name + " (" + plan.price + ")", facts = make("dl", "f-facts");
           var extras = fPick.extras.slice().sort();
@@ -1541,7 +1582,7 @@
           pr.append(make("small", "", t("/ 30 days"))); h.append(pr);
           var go = make("a", "btn btn-wa", t("Choose {p}", { p: p.name })), rest = make("a", "btn btn-outline", t("See all plans"));
           go.prepend(icon("wa")); go.target = "_blank"; go.rel = "noopener"; go.href = p.card.querySelector(".plan-btn").href; rest.href = "#plans"; foot.append(go, rest);
-          endBoard.append(h, make("p", "", t("Ad spend is separate. You pay it directly to the marketplace.")), foot);
+          endBoard.append(h, make("p", "", t("Ad spend and paid AI tools are separate. You pay for those directly.")), foot);
         }
         all("#rideTabs button").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.ride === ridePlan)); });
       }
@@ -1551,7 +1592,7 @@
         if (riding) {
           auto.off = false; auto.held = false;
           // a first choice starts from the first board; switching between plans stays at the same board, to compare
-          if (jump || (i >= 0 && (was < 0 || at < 1 || at >= 7))) goToBoard(1);
+          if (jump || (i >= 0 && (was < 0 || at < 1 || at >= LAST))) goToBoard(1);
           auto.at = performance.now() + 900;
         } else if (jump) window.scrollTo({ top: pageTop($("rideBar")) - 110, behavior: reduceMotion ? "auto" : "smooth" });
       }
@@ -1656,9 +1697,10 @@
       }
 
       // ---------- where on the page each camera shot lives ----------
-      // Ride stations: 0 heading, 1 to 6 services, 7 plan or price, 8 "jump to day 30",
-      // then a fast run up the rest of the track to 10, where the visitor's own name stands
-      var STOPS = 11, WORDS = 8, TOP = 10, PEAK = 27.3, heroCam, finalCam, keys = [], marks = [], quiet = [], copyBox = { r: 0, b: 0 };
+      // Ride stations: 0 heading, 1 to 8 services, 9 plan or price (LAST), 10 "jump to day 30" (WORDS),
+      // then a fast run up the rest of the track to 12 (TOP), where the visitor's own name stands.
+      // If you add or remove a service, change the two heights of ".riding #services" too (about 75vh and 65vh each).
+      var LAST = boards.length + 1, WORDS = LAST + 1, TOP = WORDS + 2, STOPS = TOP + 1, PEAK = 27.3, heroCam, finalCam, keys = [], marks = [], quiet = [], copyBox = { r: 0, b: 0 };
       var yDive = 1, yTop = 2, yFull = 3, yEnd = 4, rideTop = 0, rideStep = 1, rideEnd = 0, rideBack = 0, riding = false;
       function dayLine(y) { return clamp(1 + (DAYS - 1) * (y - yDive) / (yTop - yDive), 1, DAYS); }
       function rideStation(y) { // slows down at every sign so it can be read
@@ -2284,9 +2326,9 @@
         if (!go) auto.on = false;
         if (auto.on) {
           var u = (auto.y - rideTop) / rideStep, at = Math.max(Math.round(u), 0);
-          var read = at === 0 ? 1.2 : at === 7 ? 2.4 : at > 7 ? 0.8 : ridePlan < 0 ? 2 : 1.1 + 0.36 * INSIDE[at - 1].length; // seconds to linger at this board
+          var read = at === 0 ? 1.2 : at === LAST ? 2.4 : at > LAST ? 0.8 : ridePlan < 0 ? 1.75 : 1.1 + 0.32 * INSIDE[at - 1].length; // seconds to linger at this board
           auto.v += (1 - auto.v) * Math.min(1, dt * 1.6);
-          auto.y = Math.min(last, auto.y + rideStep * dt * auto.v * lerp(0.14 / read, 0.38, at === WORDS + 1 ? 1 : step01(0.05, 0.2, Math.abs(u - at))));
+          auto.y = Math.min(last, auto.y + rideStep * dt * auto.v * lerp(0.14 / read, 0.44, at === WORDS + 1 ? 1 : step01(0.05, 0.2, Math.abs(u - at))));
           window.scrollTo({ top: auto.y, behavior: "instant" }); auto.seen = window.scrollY; y = auto.y;
         }
         if (near) {
