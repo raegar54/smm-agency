@@ -45,6 +45,7 @@ To change the shape of the line, edit `trend()` and the `wob` numbers. To change
 | Hindi text | The `HI` list in the `<script>`: English on the left, Hindi on the right. If you change an English sentence on the page, change the same English text in this list too, or it will stay in English |
 | Names, phone numbers & emails | Search for `Raghwendra` / `Shivam` / `7275198910` / `7398445880` / `@gmail.com` |
 | Number that receives form & plan enquiries | `WA_NUMBER` in the `<script>` at the bottom |
+| Picture and text shown when the link is shared | `preview.jpg`, and the `og:` lines at the top of `index.html`. They contain the starting price and the web address, so change those too |
 | Colours (black & maroon theme) | CSS variables at the top of the `<style>` block (`--black`, `--maroon`, `--rose`, `--gold` …) |
 
 ## Put it online (free)
