@@ -490,6 +490,7 @@
     .end-pick small { font-size: 14.5px; font-weight: 600; color: var(--gold-light); }
     .ride-end .f-foot { margin-top: 18px; } .ride-end .f-foot .btn { flex: 1 1 150px; }
     html:not(.riding) .if-ride, .riding .if-list { display: none; }
+    .roll-btn { position: fixed; left: 16px; bottom: 24px; z-index: 40; display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px 0 14px; border: 1px solid var(--line-2); border-radius: 8px; background: rgba(92, 15, 34, .96); color: #fff; font: 700 15px/1 "Plus Jakarta Sans", sans-serif; cursor: pointer; } .roll-btn[hidden] { display: none; } .roll-btn svg { width: 16px; height: 16px; } @media (max-width: 860px) { .roll-btn { left: auto; right: 14px; bottom: 92px; min-height: 44px; padding: 0 13px 0 10px; gap: 6px; } }
     .riding.to-ride .ride-bar { position: fixed; } /* the page is rolling towards the ride: Stop is already there */
     @media (max-width: 860px) {
       .in-ride .wa-float { opacity: 0; visibility: hidden; } /* during the ride its place is in the bar, so it never covers a panel */
@@ -1710,6 +1711,7 @@
   <!-- The growth line drawn behind every section -->
   <canvas class="climb-chart" id="climbChart" aria-hidden="true"></canvas>
 
+  <button class="roll-btn" id="rollBtn" type="button" hidden></button>
   <a class="wa-float" href="https://wa.me/917275198910?text=Hi%2C%20I%20want%20to%20know%20more%20about%20your%20plans." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg><use href="#i-wa"/></svg></a>
 
   <script>
@@ -3240,9 +3242,9 @@ ball(.0, 1.56, 0, .1, .12, .1, "#8a5a3c"); ball(-.02, 1.66, 0, .175, .18, .165, 
       // ---------- the ride drives itself ----------
       // It rolls slowly and lingers at every board. Any touch, click, key or scroll stops it at once;
       // it starts again by itself a moment after the visitor lets go. Stop holds it until Go is pressed.
-      var auto = { on: false, off: false, held: false, at: 0, y: 0, v: 0, seen: window.scrollY, shown: "", down: true, run: 0, went: 0, endAt: 0, shopT: 0 };
-      var AGAIN = 2000, SOON = 350, FIRST = 900, LOOK = 5000, SHOP = 8500, rideStop = $("rideStop"), rideMsg = $("rideMsg");
-      function letGo(ms) { auto.on = false; auto.held = false; auto.at = performance.now() + ms; auto.endAt = auto.at + LOOK; }
+      var auto = { on: false, off: false, held: false, at: 0, y: 0, v: 0, seen: window.scrollY, shown: "", down: true, run: 0, went: 0, endAt: 0, shopT: 0, past: false, homeT: 0, stops: [], looked: -9999, pill: "" };
+      var AGAIN = 2000, SOON = 350, FIRST = 900, LOOK = 5000, SHOP = 8500, rideStop = $("rideStop"), rideMsg = $("rideMsg"), rollBtn = $("rollBtn");
+      function letGo(ms) { if (auto.past) ms = ms === SOON ? 1200 : Math.max(ms, 4000); auto.on = false; auto.held = false; auto.at = performance.now() + ms; auto.endAt = auto.at + LOOK; }
       function hold() { auto.on = false; auto.held = true; auto.went = 0; }
       function released() { letGo(auto.went > 8 ? SOON : AGAIN); } // scrolling down asks for more: go on almost at once. A tap or scrolling up: wait
       window.addEventListener("touchstart", hold, { passive: true });
@@ -3254,6 +3256,40 @@ ball(.0, 1.56, 0, .1, .12, .1, "#8a5a3c"); ball(-.02, 1.66, 0, .175, .18, .165, 
       auto.at = performance.now() + FIRST; // long enough to read the headline, then the page rolls
       document.addEventListener("visibilitychange", function () { if (!document.hidden) letGo(FIRST); });
       function goToBoard(i) { auto.on = false; auto.seen = rideTop + i * rideStep; window.scrollTo({ top: auto.seen, behavior: "instant" }); auto.seen = window.scrollY; }
+      rollBtn.addEventListener("click", function () { auto.off = !auto.off; auto.held = false; auto.homeT = 1; auto.at = performance.now() + 300; });
+      document.querySelector(".ride-skip").addEventListener("click", function () { auto.off = false; });
+      // below the ride the page rolls on, at the ride's own speed, down to the contact form. It slows down at
+      // each of these so there is time to read: [what, room above it, seconds to linger]
+      var READ = [["#plans .section-head", 100, 1.75], ["#want", 120, 1.2], ["#plans .plan", 100, 3.2], ["#webOnly", 100, 3.2], ["#online", 0, 3.2], ["#compare .section-head", 100, 1.75], ["#check", 60, 2.4], ["#process .section-head", 100, 1.75], ["#process .step", 200, 1.2], ["#why", 60, 2.4], ["#faq .section-head", 100, 2.4], ["#climb", 0, 1.75]];
+      function lookAhead(now) { // where those are right now (panels open and close, so look again twice a second)
+        auto.looked = now; auto.stops = []; var home = pageTop($("again"));
+        READ.forEach(function (q) { all(q[0]).forEach(function (e) { if (!e.offsetHeight) return; var at = pageTop(e) - q[1]; if (at > home && !auto.stops.some(function (o) { return Math.abs(o[0] - at) < H * 0.12; })) auto.stops.push([at, q[2]]); }); });
+        auto.home = home; auto.last = Math.min(pageTop($("contact")) - 60, document.documentElement.scrollHeight - window.innerHeight);
+      }
+      function busy() { // the visitor is doing something: never move the page under their hands
+        var f = document.querySelector(":focus-visible"), q = f && f !== rollBtn && f.getBoundingClientRect(), sel = window.getSelection && window.getSelection();
+        return finder.open || who.open || pic.open || inside.open || header.classList.contains("menu-open") || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || (q && q.bottom > 0 && q.top < H) || (sel && !sel.isCollapsed);
+      }
+      function rollOn(now, dt, y) {
+        if (now - auto.looked > 500) lookAhead(now);
+        auto.past = y >= auto.home - 4 && y < auto.last - 2;
+        if (y < auto.home - H) auto.homeT = 0; else if (auto.past && y < auto.home + H * 0.3 && !auto.homeT) auto.homeT = now + LOOK; // first a look at the delivery
+        if (auto.past) {
+          var go = !auto.off && !auto.held && now >= auto.at && now >= auto.homeT && !busy() && !(jump && now - jump.at < (jump.el && jump.el.id === "again" ? 2000 : 5000));
+          if (go && !auto.on) { auto.on = true; auto.y = y; auto.v = 0; }
+          if (!go) auto.on = false;
+          if (go) {
+            var step = riding ? rideStep : H * 0.75, near = null;
+            auto.stops.forEach(function (o) { if (!near || Math.abs(o[0] - auto.y) < Math.abs(near[0] - auto.y)) near = o; });
+            auto.v += (1 - auto.v) * Math.min(1, dt * 1.6);
+            auto.y = Math.min(auto.last, auto.y + step * dt * auto.v * Math.min(near ? lerp(0.14 / near[1], 0.44, step01(0.05, 0.2, Math.abs(auto.y - near[0]) / step)) : 0.44, 0.05 + (auto.last - auto.y) / H * 2));
+            window.scrollTo({ top: auto.y, behavior: "instant" }); auto.seen = window.scrollY; y = auto.y;
+          }
+        }
+        var pill = auto.past ? (auto.off ? "Go" : "Stop") + LANG : "";
+        if (pill !== auto.pill) { auto.pill = pill; rollBtn.hidden = !pill; if (pill) { rollBtn.textContent = ""; rollBtn.append(icon(auto.off ? "play" : "pause"), t(auto.off ? "Go" : "Stop")); } }
+        return y;
+      }
       rideStop.addEventListener("click", function () {
         if (auto.off) auto.off = false;
         else if (auto.shown.slice(0, 3) === "end") goToBoard(ridePlan < 0 ? 0 : 1);
@@ -3281,6 +3317,7 @@ ball(.0, 1.56, 0, .1, .12, .1, "#8a5a3c"); ball(-.02, 1.66, 0, .175, .18, .165, 
         var onward = riding && end && y < outTop - 2 && auto.down && !auto.off && !auto.held && now >= auto.at && (now >= auto.endAt + (brand ? LOOK : 0) || y > last + 30) &&
           !finder.open && !who.open && !pic.open && !inside.open && !header.classList.contains("menu-open") && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && !(jump && now - jump.at < 2500);
         go = go || onward;
+        if (!reduceMotion && !go) { var was = y; y = rollOn(now, dt, y); if (auto.past || y !== was) { if (near !== auto.near) { auto.near = near; root.classList.toggle("in-ride", near); } if (coming !== auto.coming) { auto.coming = coming; root.classList.toggle("to-ride", coming); } return y; } }
         if (go && !auto.on) { auto.on = true; auto.y = y; auto.v = 0; }
         if (!go) auto.on = false;
         if (auto.on && coming && y < shopTop - 1 && now < (auto.shopT || Infinity)) {
