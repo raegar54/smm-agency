@@ -669,6 +669,11 @@
     .plan.picked { outline: 2px solid var(--gold-light); outline-offset: 5px; }
     html:has(.finder[open]) { overflow: hidden; scrollbar-gutter: stable; }
     .finder { width: min(600px, 100% - 28px); max-height: min(780px, 100dvh - 28px); margin: auto; padding: 34px 36px 30px; border: 1px solid rgba(236, 192, 115, .4); border-radius: 12px; background: #100709; color: var(--text); overflow: auto; overscroll-behavior: contain; box-shadow: 0 60px 140px -30px #000; }
+    .finder.who { width: min(440px, 100% - 28px); } .who h2 { margin-right: 36px; margin-bottom: 8px; } .who > p { margin-bottom: 18px; color: #d9cfd2; }
+    .who-row { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 12px 16px; margin-top: 10px; border: 1px solid rgba(94, 230, 160, .5); border-radius: var(--radius); background: var(--weave), #0e0709; color: #fff; }
+    .who-row > span:nth-child(2) { flex: 1; } .who-row b { display: block; font-size: 18px; } .who-row small { font-size: 15px; color: #cfe9da; white-space: nowrap; } .who-row .avatar { flex: none; } .who-row > svg { width: 30px; height: 30px; flex: none; color: var(--leaf); }
+    .who-row:hover { border-color: var(--leaf); } .who-row:focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
+    @media (max-width: 359px) { .who-row { gap: 10px; padding: 10px; } .who-row .avatar { width: 42px; height: 42px; } .who-row > svg { width: 26px; height: 26px; } }
     .finder::backdrop { background: rgba(5, 3, 4, .78); }
     .finder[open] { animation: f-in .6s cubic-bezier(.16, .84, .24, 1); }
     @keyframes f-in { from { opacity: 0; transform: perspective(1200px) translateY(60px) rotateX(-16deg); } }
@@ -892,7 +897,7 @@
       <div class="nav-cta">
         <button class="lang-btn" id="langBtn" type="button" lang="hi">हिन्दी</button>
         <button class="sound-btn" id="soundBtn" aria-label="8D sound" title="8D sound, best with headphones" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#i-phones"/></svg><span>8D sound</span></button>
-        <a href="tel:+917275198910" class="btn btn-ghost btn-call"><svg><use href="#i-phone"/></svg>Call us</a>
+        <a href="#contact" class="btn btn-ghost btn-call"><svg><use href="#i-phone"/></svg>Call us</a>
         <a href="#contact" class="btn btn-primary">Get started</a>
         <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><svg><use href="#i-menu"/></svg></button>
       </div>
@@ -1654,6 +1659,13 @@
     <button class="f-close" id="insideClose" type="button" aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
     <div id="insideBody"></div>
   </dialog>
+  <dialog class="finder who" id="who" aria-labelledby="whoTitle">
+    <button class="f-close" id="whoClose" type="button" aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    <h2 id="whoTitle" tabindex="-1" autofocus>Who do you want to chat with?</h2>
+    <p id="whoNote"></p>
+    <a class="who-row" data-wa="917275198910" target="_blank" rel="noopener" href="https://wa.me/917275198910"><span class="avatar" aria-hidden="true">R</span><span><b>Raghwendra</b><small>+91 72751 98910</small></span><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+    <a class="who-row" data-wa="917398445880" target="_blank" rel="noopener" href="https://wa.me/917398445880"><span class="avatar" aria-hidden="true">S</span><span><b>Shivam</b><small>+91 73984 45880</small></span><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+  </dialog>
   <dialog class="finder pic" id="pic" aria-labelledby="picTitle">
     <button class="f-close" id="picClose" type="button" aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
     <h2 id="picTitle">Your name in lights</h2>
@@ -1778,6 +1790,7 @@
         "The ride moves by itself. Touch anywhere to stop.": "राइड अपने आप चलती है। रोकने के लिए कहीं भी छुएँ।", "The ride moves by itself. Click anywhere to stop.": "राइड अपने आप चलती है। रोकने के लिए कहीं भी क्लिक करें।", "Stopped. It starts again by itself.": "रुक गई। थोड़ी देर में अपने आप चलेगी।", "Stopped. Press Go to continue.": "राइड रुकी है। आगे बढ़ने के लिए “चलाएँ” दबाएँ।",
         "Domain name and hosting are separate. You pay for those directly.": "डोमेन नेम और होस्टिंग अलग हैं। उनका भुगतान आप सीधे करते हैं।", "Domain name and hosting are separate.": "डोमेन नेम और होस्टिंग अलग हैं।",
         "Are the domain name and hosting included in the website price?": "क्या वेबसाइट की कीमत में डोमेन नेम और होस्टिंग शामिल हैं?", "No. The website price is for designing and building your website. You pay directly for the domain name (your website address) and the hosting (which keeps the website online).": "नहीं। वेबसाइट की कीमत उसे डिज़ाइन करने और बनाने की है। डोमेन नेम (आपकी वेबसाइट का पता) और होस्टिंग (जिससे वेबसाइट ऑनलाइन रहती है) का भुगतान आप सीधे करते हैं।",
+        "Who do you want to chat with?": "किससे बात करना चाहेंगे?", "We work together, so pick either one.": "हम साथ काम करते हैं, किसी को भी चुनें।",
         "What do you need?": "आपको क्या चाहिए?", "Only e-commerce": "सिर्फ़ ई-कॉमर्स", "Only a website": "सिर्फ़ वेबसाइट", "Both together": "दोनों साथ में", "from {a}": "{a} से शुरू",
         "+ Website {a} to {b}": "+ वेबसाइट {a} से {b}", "Together, first 30 days: {a} to {b}": "दोनों मिलाकर, पहले 30 दिन: {a} से {b}", "Add a website too": "साथ में वेबसाइट भी जोड़ें", "Added to your plan": "आपके प्लान के साथ", "Get a website": "वेबसाइट बनवाएँ", "Website + e-commerce": "वेबसाइट + ई-कॉमर्स",
         "Hi, I want the {p} plan and a website too. Please share more details.": "नमस्ते, मुझे {p} प्लान और साथ में वेबसाइट भी चाहिए। कृपया पूरी जानकारी भेजें।", "Hi, I only want a website. Please share more details.": "नमस्ते, मुझे सिर्फ़ वेबसाइट चाहिए। कृपया पूरी जानकारी भेजें।",
@@ -1851,13 +1864,25 @@
         if (form.brand.value.trim()) lines.push(t("Brand") + ": " + form.brand.value.trim());
         lines.push(t("Plan") + ": " + t(form.plan.value));
         if (form.message.value.trim()) lines.push("", form.message.value.trim());
-        // open WhatsApp through a normal link (works inside embedded viewers too), then clear the form
-        var link = document.createElement("a");
-        link.href = waLink(lines.join("\n"));
-        link.target = "_blank"; link.rel = "noopener";
-        document.body.appendChild(link); link.click(); link.remove();
-        form.reset();
+        askWho(waLink(lines.join("\n")), function () { form.reset(); }); // the form is cleared only once a chat is opened
       });
+
+      // ---------- WhatsApp: a link can open one number only, so ask which of us ----------
+      var who = $("who"), whoRows = all(".who-row"), whoDone = null;
+      function askWho(href, done) {
+        whoDone = done || null;
+        whoRows.forEach(function (a) { a.href = href.replace(WA_NUMBER, a.dataset.wa); });
+        $("whoTitle").textContent = t("Who do you want to chat with?"); $("whoNote").textContent = t("We work together, so pick either one.");
+        if (who.showModal) who.showModal(); else window.open(href, "_blank", "noopener");
+      }
+      document.addEventListener("click", function (e) { // every WhatsApp button, except the ones already under a name
+        var a = !e.defaultPrevented && e.target.closest && e.target.closest('a[href^="https://wa.me/' + WA_NUMBER + '"]');
+        if (!a || a.matches(".who-row, .icon-btn")) return;
+        e.preventDefault(); askWho(a.href);
+      });
+      whoRows.forEach(function (a) { a.addEventListener("click", function () { var d = whoDone; setTimeout(function () { who.close(); if (d) d(); }, 0); }); });
+      $("whoClose").addEventListener("click", function () { who.close(); });
+      who.addEventListener("click", function (e) { if (e.target === who) who.close(); });
 
       // Free store check → WhatsApp. The button is a normal link that always carries what was typed
       var checkIn = document.getElementById("checkIn"), checkGo = document.getElementById("checkGo"), checkNote = document.getElementById("checkNote");
@@ -2895,12 +2920,12 @@
         if (auto.on && Math.abs(moved) > 3) letGo(moved > 0 ? SOON : 1600); // the page was scrolled some other way
         else if (!auto.on && Math.abs(moved) > 0.6) auto.at = Math.max(auto.at, now + (moved > 0 ? SOON : 1600));
         auto.seen = y;
-        var go = near && !end && !auto.off && !auto.held && now >= auto.at && !finder.open && !pic.open && !inside.open && document.activeElement !== brandIn && !header.classList.contains("menu-open") &&
+        var go = near && !end && !auto.off && !auto.held && now >= auto.at && !finder.open && !who.open && !pic.open && !inside.open && document.activeElement !== brandIn && !header.classList.contains("menu-open") &&
           !(jump && jump.el !== services && now - jump.at < 2500) && !(coming && document.querySelector(":focus-visible"));
         // after the gold name there is one more stop: the street, just below the ride
         if (!end) auto.endAt = now + LOOK;
         var onward = riding && end && y < outTop - 2 && auto.down && !auto.off && !auto.held && now >= auto.at && (now >= auto.endAt + (brand ? LOOK : 0) || y > last + 30) &&
-          !finder.open && !pic.open && !inside.open && !header.classList.contains("menu-open") && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && !(jump && now - jump.at < 2500);
+          !finder.open && !who.open && !pic.open && !inside.open && !header.classList.contains("menu-open") && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && !(jump && now - jump.at < 2500);
         go = go || onward;
         if (go && !auto.on) { auto.on = true; auto.y = y; auto.v = 0; }
         if (!go) auto.on = false;
