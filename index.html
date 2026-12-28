@@ -300,10 +300,12 @@
     .climb p { color: rgba(255, 255, 255, .8); font-size: 18px; max-width: 46ch; }
     .climb h2 span { display: block; } .climb .btn { margin-top: 24px; }
     /* the last picture: a closed street at night, one shop open */
-    #street, #again { scroll-margin-top: -84px; }
+    #street, #again, #online { scroll-margin-top: -84px; }
     .street { position: relative; z-index: 1; overflow: hidden; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 20px; padding: 104px 0 48px; background: #0a0507; }
     .stage-host, .stage, .stage canvas, .night { position: absolute; inset: 0; width: 100%; height: 100%; }
     .stage canvas { display: none; touch-action: pan-y; cursor: grab; -webkit-tap-highlight-color: transparent; } .stage canvas:active { cursor: grabbing; } .stage.is3d canvas { display: block; } .stage.is3d .night { display: none; }
+    #sells { display: none; } .has3d #sells { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+    .no3d { position: absolute; right: max(24px, calc(50vw - 590px)); top: 50%; width: min(42vw, 520px); height: auto; border-radius: 12px; transform: translateY(-50%); } .has3d .no3d { display: none; }
     .stage-tip { display: none; } .stage.is3d .stage-tip { display: block; position: absolute; right: max(24px, calc(50vw - 590px)); top: 100px; z-index: 2; padding: 7px 13px; border-radius: 6px; background: rgba(14, 7, 9, .84); color: #fff; font-size: 14.5px; font-weight: 600; pointer-events: none; transition: opacity .5s; } .stage.turned .stage-tip { opacity: 0; }
     .street::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 5, 7, .93) 0%, rgba(10, 5, 7, .82) 34%, rgba(10, 5, 7, 0) 50%); pointer-events: none; }
     .street .container { position: relative; z-index: 1; pointer-events: none; } .street .container > * { pointer-events: auto; } .street .container > * { max-width: 540px; } .street .street-ask :is(.goals, .last-row) { max-width: 600px; }
@@ -329,7 +331,7 @@
     @media (max-width: 860px) {
       .street { min-height: 0; justify-content: flex-start; gap: 0; padding: 96px 0 44px; } .street::after { display: none; }
       .street .street-text { order: 1; } .street .stage-host { order: 2; position: relative; inset: auto; height: clamp(290px, 88vw, 480px); margin: 0 0 18px; }
-      .street .street-name label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .street .street-name { margin: 0; } #street .street-p { display: none; } #street { padding-bottom: 0; } #street .stage-host { height: clamp(330px, 100svh - 330px, 560px); margin: 0; }
+      .street .street-name label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .street .street-name { margin: 0; } #street .street-p { display: none; } .has3d #sells { position: relative; z-index: 2; flex-wrap: nowrap; justify-content: center; margin: 10px 0 -56px; } #sells button { min-height: 44px; padding: 8px 14px; } #sells button[aria-pressed="false"] { background: rgba(14, 7, 9, .82); } #street .stage.is3d .stage-tip { top: 62px; } .no3d { position: static; display: block; width: calc(100% - 32px); margin: 20px 16px 0; transform: none; } #online { padding-bottom: 0; } #online .stage-host { height: clamp(340px, 100vw, 560px); margin: 0; } #street { padding-bottom: 0; } #street .stage-host { height: clamp(330px, 100svh - 330px, 560px); margin: 0; }
       .stage.is3d .stage-tip { right: 0; left: 0; top: 8px; margin: auto; width: max-content; max-width: calc(100% - 24px); padding: 4px 10px; font-size: 13.5px; background: rgba(14, 7, 9, .72); } .street .street-ask { order: 3; }
     }
     .goals { display: flex; flex-wrap: wrap; gap: 8px; max-width: 620px; margin-top: 20px; } .goals p { flex: 1 0 100%; margin: 0; font-weight: 700; color: #fff; }
@@ -1145,13 +1147,14 @@
 <g class="n-open"><path d="M1262 402v16M1318 402v16" stroke="#ecc073" stroke-width="2"/><rect x="1246" y="416" width="88" height="36" rx="5" fill="url(#nLeaf)"/><text id="signOpen" x="1290" y="441" text-anchor="middle" font-size="20" font-weight="800" fill="#06230f">OPEN</text></g>
 </svg>
       <canvas id="shop3d" aria-hidden="true"></canvas>
-      <p class="stage-tip" id="stageTip">Drag to turn the shop. Tap to open or close it.</p>
+      <p class="stage-tip" id="stageTip">Drag to turn it. Tap to change what it sells.</p>
       </div></div>
       <div class="container street-text">
         <p class="street-lead">It's 11 at night.</p>
         <h2><span class="l1">The whole street is closed.</span> <span class="l2"><span class="mark">Yours is still open.</span></span></h2>
         <div class="street-name"><label for="signIn">Put your shop name on the sign</label>
         <input id="signIn" type="text" maxlength="28" autocomplete="organization" enterkeyhint="done" spellcheck="false" placeholder="Type your shop name" /></div>
+        <div class="sells goals" id="sells" role="group" aria-label="What do you sell?"><button type="button" aria-pressed="true">Clothes</button><button type="button" aria-pressed="false">Jewellery</button><button type="button" aria-pressed="false">Home items</button></div>
         <p class="street-p">Online, people can find you and order at any hour.</p>
       </div>
     </section>
@@ -1218,11 +1221,11 @@
       </div>
     </section>
 
-    <!-- ================= THE RIDE'S LAST STOP: THE SAME SHOP, AND ONE QUESTION ================= -->
+    <!-- ================= THE RIDE'S LAST STOP: THE DELIVERY, AND ONE QUESTION ================= -->
     <section class="street again" id="again">
       <div class="stage-host"></div>
       <div class="container street-text">
-        <p class="street-lead">Your shop is still open.</p>
+        <p class="street-lead">Next stop: your customer's door.</p>
         <h2><span class="l1">The next 30 days will pass anyway.</span> <span class="mark" id="lastLine">Let them build your brand.</span></h2>
       </div>
       <div class="container street-ask">
@@ -1348,6 +1351,17 @@
         </div>
 
         <p class="plans-note reveal" id="plansNote">Ad spend and paid AI tools are not included in plan prices. You pay for those directly. Not sure which plan fits? <a href="#contact">Talk to us</a>.</p>
+      </div>
+    </section>
+
+    <!-- ================= THE SHOP IN A PHONE (3D) ================= -->
+    <section class="street online" id="online">
+      <div class="stage-host"><img class="no3d" src="samples/pics/murriya.webp" width="640" height="400" loading="lazy" alt="" /></div>
+      <div class="container street-text">
+        <p class="street-lead">Your own website</p>
+        <h2><span class="l1">Your whole shop,</span> <span class="mark">in their pocket.</span></h2>
+        <p class="street-p">A website in your colours, under your own name. <strong>₹10,000 to ₹20,000.</strong> Domain name and hosting are separate.</p>
+        <div class="last-row"><a class="btn hl" href="https://wa.me/917275198910?text=Hi%2C%20I%20want%20a%20website.%20Please%20share%20more%20details." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> <span>Ask about a website</span></a></div>
       </div>
     </section>
 
@@ -1780,7 +1794,10 @@
         "What should we work on first?": "सबसे पहले किस पर काम करें?", "More orders": "ज़्यादा ऑर्डर", "Better photos": "बेहतर फ़ोटो", "A new product": "नया प्रोडक्ट", "My own website": "मेरी अपनी वेबसाइट", "Work on first": "सबसे पहले काम",
         "Not sure yet? Get 3 free tips first": "अभी तय नहीं? पहले 3 मुफ़्त सुझाव लें", "Hi, I want to start my day 1 with you.": "नमस्ते, मैं आपके साथ अपना पहला दिन शुरू करना चाहता/चाहती हूँ।",
         "It's 11 at night.": "रात के 11 बजे हैं।", "The whole street is closed.": "पूरा बाज़ार बंद है।", "Yours is still open.": "आपकी दुकान अब भी खुली है।", 
-        "Put your shop name on the sign": "बोर्ड पर अपनी दुकान का नाम लिखें", "Type your shop name": "अपनी दुकान का नाम लिखें", "Drag to turn the shop. Tap to open or close it.": "दुकान घुमाने के लिए खींचें। खोलने या बंद करने के लिए छुएँ।", "Online, people can find you and order at any hour.": "ऑनलाइन लोग आपको किसी भी समय ढूँढ सकते हैं और ऑर्डर कर सकते हैं।", "Your shop is still open.": "आपकी दुकान अब भी खुली है।", "Your Shop": "आपकी दुकान", "OPEN": "खुला है", "Is this": "क्या यह", "available?": "मिलेगा?",
+        "Put your shop name on the sign": "बोर्ड पर अपनी दुकान का नाम लिखें", "Type your shop name": "अपनी दुकान का नाम लिखें", "Drag to turn it. Tap to change what it sells.": "घुमाने के लिए खींचें। सामान बदलने के लिए छुएँ।", "Drag to turn it. Tap to send the delivery.": "घुमाने के लिए खींचें। डिलीवरी भेजने के लिए छुएँ।", "Drag to turn it. Tap the phone to shop.": "घुमाने के लिए खींचें। खरीदारी के लिए फ़ोन छुएँ।",
+        "What do you sell?": "आप क्या बेचते हैं?", "Clothes": "कपड़े", "Jewellery": "गहने", "Home items": "घर का सामान", "Next stop: your customer's door.": "अगला पड़ाव: आपके ग्राहक का दरवाज़ा।", "On the": "रास्ते", "way!": "में है!", "Handle with care": "सावधानी से रखें",
+        "Your own website": "आपकी अपनी वेबसाइट", "Your whole shop,": "आपकी पूरी दुकान,", "in their pocket.": "ग्राहक की जेब में।", "A website in your colours, under your own name.": "आपके रंगों में, आपके अपने नाम से वेबसाइट।", "₹10,000 to ₹20,000.": "₹10,000 से ₹20,000।", "Ask about a website": "वेबसाइट के बारे में पूछें",
+        "New arrivals": "नया सामान", "Open day and night": "दिन-रात खुला", "Shop now": "खरीदें", "Made for you": "आपके लिए बना", "Add to cart": "कार्ट में डालें", "Thank you!": "धन्यवाद!", "Your order is placed.": "आपका ऑर्डर हो गया।", "Keep shopping": "और देखें", "Online, people can find you and order at any hour.": "ऑनलाइन लोग आपको किसी भी समय ढूँढ सकते हैं और ऑर्डर कर सकते हैं।", "Your shop is still open.": "आपकी दुकान अब भी खुली है।", "Your Shop": "आपकी दुकान", "OPEN": "खुला है", "Is this": "क्या यह", "available?": "मिलेगा?",
         "You scrolled down.": "आप नीचे आए।", "The line went up.": "लाइन ऊपर गई।", "That was 30 days, the length of one plan. You look after your products and orders. We keep working on the line.": "ये 30 दिन थे, यानी एक प्लान की अवधि। आप अपने प्रोडक्ट और ऑर्डर संभालें, लाइन पर काम हम करते रहेंगे।", "Start your day 1": "अपना पहला दिन शुरू करें", "The line is an illustration, not a sales forecast.": "यह लाइन सिर्फ़ एक चित्र है, सेल का अनुमान नहीं।",
 
         "Let's grow your business together": "आइए, मिलकर आपका बिज़नेस बढ़ाएँ", "Call, WhatsApp or email us to discuss your store and find the right plan.": "अपने स्टोर के बारे में बात करने और सही प्लान चुनने के लिए कॉल, WhatsApp या ईमेल करें।", "Call": "कॉल", "Call Raghwendra": "Raghwendra को कॉल करें", "Call Shivam": "Shivam को कॉल करें", "WhatsApp Raghwendra": "Raghwendra को WhatsApp करें", "WhatsApp Shivam": "Shivam को WhatsApp करें",
@@ -2541,7 +2558,7 @@
         return dpr;
       }
       // st = { day, rest, end, grow, t, orbDay, orbA, vel }
-      function behindShop() { return [$("street"), $("again")].some(function (e) { var q = e.getBoundingClientRect(); return q.top <= 0 && q.bottom >= H; }); } // fully covered: nothing to draw
+      function behindShop() { return [$("street"), $("again"), $("online")].some(function (e) { var q = e.getBoundingClientRect(); return q.top <= 0 && q.bottom >= H; }); } // fully covered: nothing to draw
       function drawWorld(st) {
         var dpr = sizeGL(), sy = window.scrollY, q = [], n = 0;
         quiet.forEach(function (r) { if (n < 10 && r[3] > sy - 50 && r[1] < sy + H + 50) { q.push(r[0], r[1] - sy, r[2], r[3] - sy); n++; } });
@@ -2848,13 +2865,14 @@
         var stage = $("stage"), cvs = $("shop3d"), hosts = all(".stage-host"), g = null, P, U = {}, N = 0, NR = 0, bubble, tex, here = hosts[0];
         var yaw = -0.5, yawTo = -0.5, pit = 0.1, pitTo = 0.1, spin = 0, zoom = 1, touched = 0, begun = 0, wantOpen = 0, open = 0, room = 0, neon = 0, stuff = 0, chat = 0, cw = 0, ch = 0, res = 1, slow = 0, count = 0, last = 0, dead = false, drag = null, drawn = -9999, poor = 0;
         var VS = "#version 300 es\nlayout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec3 c;layout(location=3)in vec2 m;layout(location=4)in vec2 u;uniform mat4 vp;uniform vec4 grp[8];uniform float mir;out vec3 P;out vec3 L;out vec3 N;out vec3 C;out vec2 T;flat out int M;flat out int G;void main(){G=int(m.y+.5);M=int(m.x+.5);vec4 g=grp[G];L=p;P=p+g.xyz;N=n;C=c;T=u;vec3 q=P;q.y*=mir;gl_Position=g.w<.01?vec4(2.,2.,2.,1.):vp*vec4(q,1.);}";
-        var FS = "#version 300 es\nprecision highp float;in vec3 P;in vec3 L;in vec3 N;in vec3 C;in vec2 T;flat in int M;flat in int G;uniform float open,room,neon,t,mir,dim;uniform vec3 eye;uniform sampler2D tx;out vec4 o;\n" +
+        var FS = "#version 300 es\nprecision highp float;in vec3 P;in vec3 L;in vec3 N;in vec3 C;in vec2 T;flat in int M;flat in int G;uniform float open,room,neon,t,mir,dim,sc;uniform vec3 eye;uniform sampler2D tx,tp;out vec4 o;\n" +
           "float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}\n" +
           "void main(){vec3 n=normalize(N),c=C,V=normalize(eye-P);float a=1.;if(G==1&&P.y>2.86)discard;if(mir<0.&&P.y<.02)discard;\n" +
           "if(M==1){float w=L.y*44.;n=normalize(n+vec3(0,cos(w)*.75,0));c*=.72+.28*sin(w);}\n" +
           "if(M==8){c*=.86+.14*step(.06,fract(P.x*.8+floor(P.y*4.)*.5))*step(.08,fract(P.y*4.));}\n" +
           "vec3 warm=vec3(1.,.67,.31),l=vec3(.2,.15,.18)+vec3(.24,.24,.36)*max(dot(n,normalize(vec3(-.4,.8,.6))),0.);\n" +
           // the lamp inside: it reaches the street only through the open part of the door
+          "if(sc>1.5)l=vec3(.3,.25,.29)+vec3(1.1,.98,.9)*max(dot(n,normalize(vec3(.45,.6,.75))),0.)+vec3(.75,.1,.17)*max(dot(n,normalize(vec3(-.9,.1,.2))),0.);else if(sc>.5)l=vec3(.42,.28,.32)+vec3(1.3,.72,.42)*max(dot(n,normalize(vec3(.75,.42,.55))),0.);\n" +
           "vec3 S=vec3(0.,2.3,-1.05),D=S-P;float d=length(D);vec3 ld=D/d;float nl=max(dot(n,ld),0.);float top=.15+open*2.7;\n" +
           "if(P.z<.02&&abs(P.x)<1.75&&P.y<2.95){l+=warm*room*(nl*3.4/(1.+.42*d*d)+.42);}\n" +
           "else if(P.z>0.){float k=(0.-P.z)/(S.z-P.z);vec3 q=mix(P,S,k);float s=.03+.05*P.z;float b=smoothstep(-1.6-s,-1.6+s,q.x)*smoothstep(1.6+s,1.6-s,q.x)*smoothstep(top+s,top-s,q.y)*step(.01,open);l+=warm*room*b*(nl*8.5+.25)/(1.+.3*d*d);}\n" +
@@ -2866,14 +2884,18 @@
           "if(M==4)k=mix(c*.2,vec3(1.,.93,.74)*2.2,room);\n" +
           "if(M==5){k=c*(.5+.5*T.y)+vec3(.05,.05,.08)*pow(1.-max(dot(n,V),0.),3.);}\n" +
           "if(M==6){vec4 x=texture(tx,T);k=x.rgb;a=x.a;}\n" +
-          "if(M==7){float r=ns(P.xz*7.)*.5+ns(P.xz*23.)*.5;k=c*(.75+.5*r)*l;float line=step(abs(P.z-4.6),.06)*step(.45,fract(P.x*.26));k+=vec3(.17,.13,.13)*line*(.4+l);float w=ns(P.xz*vec2(.7,1.1));a=mix(.93,.56,smoothstep(.35,.75,w));a=mix(a,.97,smoothstep(4.,11.,length(P.xz)));}\n" +
-          "float z=length(P.xz*vec2(.8,.6));if(M!=6&&M!=3&&M!=2)k=mix(k,vec3(.045,.018,.028),smoothstep(8.,20.,z)*.88);\n" +
-          "if(mir<0.)k*=.62;if(M!=6)k=pow(1.-exp(-k*1.75),vec3(.88));o=vec4(k*dim*a,a);}";
+          "if(M==7){float r=ns(P.xz*7.)*.5+ns(P.xz*23.)*.5;k=c*(.75+.5*r)*l;float line=step(abs(P.z-4.6),.06)*step(.45,fract(P.x*.26))*step(sc,1.5);k+=vec3(.17,.13,.13)*line*(.4+l);float w=ns(P.xz*vec2(.7,1.1));a=mix(.93,.56,smoothstep(.35,.75,w));a=mix(a,.97,smoothstep(4.,11.,length(P.xz)));}\n" +
+          "if(M==9){vec4 x=texture(tp,T);k=x.rgb+vec3(.05)*smoothstep(.02,0.,abs(fract(T.x*.6+T.y*.35+dot(V,vec3(.5,0.,0.)))-.5)-.05);}\n" +
+          "if(M==10)k=c*2.4;\n" +
+          "if(M==11){vec3 R=reflect(-V,n);k=c*l*.8+vec3(1.,.8,.45)*(pow(max(dot(R,normalize(vec3(.3,.6,.7))),0.),14.)*1.5+pow(1.-max(dot(n,V),0.),3.)*.35)*(.35+max(room,step(.5,sc)*.75));}\n" +
+          "if(M==12)k=texture(tx,T).rgb*min(l,vec3(1.3));\n" +
+          "float z=length((P.xz-vec2(0.,sc>1.5?9.:0.))*vec2(.8,.6));vec3 far=sc>1.5?vec3(.07,.018,.03):sc>.5?vec3(.36,.11,.1):vec3(.045,.018,.028);if(M!=6&&M!=3&&M!=2&&M!=9)k=mix(k,far,sc>1.5?smoothstep(1.8,4.8,z):smoothstep(8.,20.,z)*.88);\n" +
+          "if(mir<0.)k*=.62;if(M!=6&&M!=9)k=pow(1.-exp(-k*1.75),vec3(.88));o=vec4(k*dim*a,a);}";
         var SV = "#version 300 es\nout vec2 q;void main(){q=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(q,.9999,1.);}";
-        var SF = "#version 300 es\nprecision highp float;in vec2 q;uniform float yaw,as,t,dim;out vec4 o;float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}void main(){float y=q.y*.5+.5;vec3 c=mix(vec3(.15,.03,.065),vec3(.03,.013,.022),smoothstep(.25,.95,y));vec2 s=vec2(q.x*as*.5+yaw*1.4,q.y*.5)*46.;vec2 i=floor(s);float r=h(i);vec2 f=fract(s)-.5-.3*(vec2(h(i+3.),h(i+7.))-.5);float w=step(.965,r)*smoothstep(.11,.0,length(f))*(.45+.4*sin(t*1.4+r*90.))*smoothstep(.55,.8,y);o=vec4((c+w)*dim,1.);}";
-        var SP, SU = {}, vao, V = [];
+        var SF = "#version 300 es\nprecision highp float;in vec2 q;uniform float yaw,as,t,dim,sc;out vec4 o;float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}void main(){float y=q.y*.5+.5;vec3 c=mix(vec3(.15,.03,.065),vec3(.03,.013,.022),smoothstep(.25,.95,y));if(sc>1.5)c=mix(vec3(.155,.05,.075),vec3(.03,.012,.02),smoothstep(.0,1.,length(vec2(q.x*as*.55-(as>1.2?as*.27:0.),q.y))*.85));else if(sc>.5)c=mix(vec3(.62,.27,.19),vec3(.16,.04,.09),smoothstep(.4,1.05,y));vec2 s=vec2(q.x*as*.5+yaw*1.4,q.y*.5)*46.;vec2 i=floor(s);float r=h(i);vec2 f=fract(s)-.5-.3*(vec2(h(i+3.),h(i+7.))-.5);float w=step(.965,r)*smoothstep(.11,.0,length(f))*(.45+.4*sin(t*1.4+r*90.))*smoothstep(.55,.8,y);o=vec4((c+w*(sc>.5?.25:1.))*dim,1.);}";
+        var SP, SU = {}, vao, V = [], gk = 0, at = [0, 0, 0, 1], parts = {}, scene = 0, sell = 0, next = -1, page = 0, drove = 0, texP;
 
-        function vert(p, n, c, m, k, u) { V.push(p[0], p[1], p[2], n[0], n[1], n[2], c[0], c[1], c[2], m, k, u ? u[0] : 0, u ? u[1] : 0); }
+        function vert(p, n, c, m, k, u) { k = k || gk; V.push(p[0] * at[3] + at[0], p[1] * at[3] + at[1], p[2] * at[3] + at[2], n[0], n[1], n[2], c[0], c[1], c[2], m, k, u ? u[0] : 0, u ? u[1] : 0); }
         function quad(a, b, c, d, col, m, k, uv) { // corners in order; the normal follows from them
           var x = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], y = [d[0] - a[0], d[1] - a[1], d[2] - a[2]], n = [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]], l = Math.hypot(n[0], n[1], n[2]) || 1;
           n = [n[0] / l, n[1] / l, n[2] / l]; uv = uv || [[0, 0], [1, 0], [1, 1], [0, 1]];
@@ -2895,6 +2917,75 @@
           col = hex(col); for (var i = 1; i < pts.length - 1; i++) { var a = pts[0], b = pts[i], c = pts[i + 1]; [[a, b, c, Z, 1], [a, c, b, z, -1]].forEach(function (q) { for (var k = 0; k < 3; k++) vert([q[k][0], q[k][1], q[3]], [0, 0, q[4]], col, 0, 0); }); }
           pts.forEach(function (a, i) { var b = pts[(i + 1) % pts.length]; quad([a[0], a[1], z], [b[0], b[1], z], [b[0], b[1], Z], [a[0], a[1], Z], col, 0, 0); });
         }
+        function tube(pts, R, col, m, closed, seg) { // a round bar along any line
+          col = hex(col); seg = seg || 8; var n = pts.length, rings = pts.map(function (p, i) {
+            var a = pts[closed ? (i + n - 1) % n : Math.max(i - 1, 0)], b = pts[closed ? (i + 1) % n : Math.min(i + 1, n - 1)], d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], l = Math.hypot(d[0], d[1], d[2]) || 1; d = d.map(function (v) { return v / l; });
+            var h = Math.abs(d[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0]; if (closed) h = closed; var x = [d[1] * h[2] - d[2] * h[1], d[2] * h[0] - d[0] * h[2], d[0] * h[1] - d[1] * h[0]]; l = Math.hypot(x[0], x[1], x[2]) || 1; x = x.map(function (v) { return v / l; });
+            var y = [x[1] * d[2] - x[2] * d[1], x[2] * d[0] - x[0] * d[2], x[0] * d[1] - x[1] * d[0]], q = typeof R === "number" ? R : R[i], o = [];
+            for (var j = 0; j < seg; j++) { var A = j / seg * 6.2832, N = [0, 1, 2].map(function (k) { return x[k] * Math.cos(A) + y[k] * Math.sin(A); }); o.push([[p[0] + N[0] * q, p[1] + N[1] * q, p[2] + N[2] * q], N]); } return o; });
+          for (var i = 0; i < (closed ? n : n - 1); i++) for (var j = 0; j < seg; j++) { var a = rings[i], b = rings[(i + 1) % n], J = (j + 1) % seg; [a[j], b[j], b[J], a[j], b[J], a[J]].forEach(function (v) { vert(v[0], v[1], col, m || 0, 0); }); }
+        }
+        function ring(x, y, z, R, th, col, m, axis, seg) { // axis: the way the hole looks
+          var o = [], k = seg || (R < 0.15 ? 12 : 20); for (var i = 0; i < k; i++) { var A = i / k * 6.2832, c = R * Math.cos(A), q = R * Math.sin(A); o.push(axis === "y" ? [x + c, y, z + q] : [x + c, y + q, z]); } tube(o, th, col, m, axis === "y" ? [0, 1, 0] : [0, 0, 1], R < 0.15 ? 5 : 8);
+        }
+        function pot(x, y, z, prof, col, m, sides) { // turned on a wheel: [radius, height] pairs
+          tube(prof.map(function (q) { return [x, y + q[1], z]; }), prof.map(function (q) { return Math.max(q[0], 0.001); }), col, m, 0, sides || 10);
+        }
+        function bust(x, y, z, s, col) { // a neck stand with a gold necklace
+          pot(x, y, z, [[.0, 0], [.13 * s, 0], [.15 * s, .06 * s], [.13 * s, .2 * s], [.05 * s, .29 * s], [.045 * s, .4 * s], [0, .41 * s]], col); var o = [], i, A;
+          for (i = 0; i < 8; i++) { A = Math.PI * (i / 7); o.push([x + Math.cos(A) * .1 * s, y + (.27 - Math.sin(A) * .16) * s, z + (.075 + Math.sin(A) * .075) * s]); } tube(o, .016 * s, "#ffc94f", 11, 0, 4); ball(x, y + .09 * s, z + .165 * s, .035 * s, .045 * s, .02 * s, "#e0274f", 11, 0, 6, 4);
+        }
+        var VASE = [[0, 0], [.07, 0], [.13, .1], [.12, .2], [.05, .29], [.07, .34], [0, .34]], BOWL = [[0, 0], [.06, 0], [.14, .09], [.15, .13], [0, .11]], JAR = [[0, 0], [.1, 0], [.11, .04], [.11, .2], [.07, .24], [.08, .27], [0, .3]], KETTLE = [[0, 0], [.12, 0], [.16, .08], [.13, .19], [.05, .23], [.02, .27], [0, .28]];
+        function goods(k) { // what the shop sells: 0 clothes, 1 jewellery, 2 home things
+          var seed = 11 + k * 7, R = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }, x, z, i, j, cs = ["#a3162f", "#fff1d2", "#1f8f57", "#d23a55", "#d9a54a", "#5c0f22", "#2f6f8f"], home = ["#c2562f", "#2f6f8f", "#fff1d2", "#1f8f57", "#d9a54a"], C = function (a) { return a[Math.floor(R() * a.length)]; };
+          [.95, 1.5, 2.05].forEach(function (y, row) {
+            if (k === 0) for (x = -1.44; x < 1.3;) { var w = .13 + R() * .16, h = .2 + R() * .2; if (x + w < 1.46) box(x, y + .05, -2.8, x + w, y + .05 + h, -2.46, C(cs)); x += w + .03 + R() * .06; }
+            if (k === 1) for (x = -1.26, i = 0; x < 1.4; x += .42, i++) { if ((i + row) % 3 === 2) { box(x - .13, y + .05, -2.75, x + .13, y + .13, -2.5, "#5c0f22"); ring(x, y + .2, -2.6, .075, .018, "#ffc94f", 11); ball(x, y + .29, -2.6, .03, .03, .03, "#bff3ff", 11, 0, 8, 6); } else bust(x, y + .05, -2.62, .92, (i + row) % 2 ? "#6b1228" : "#fff1d2"); }
+            if (k === 2) for (x = -1.28, i = 0; x < 1.4; x += .37, i++) pot(x, y + .05, -2.62, [VASE, BOWL, JAR, KETTLE][(i + row * 2) % 4].map(function (q) { return [q[0] * 1.12, q[1] * 1.12]; }), home[(i + row) % 5], i % 3 === 1 ? 11 : 0);
+          });
+          [-1, 1].forEach(function (d) { for (j = 0; j < 3; j++) { var X = d * 1.4, y = .59 + j * .62; for (z = -2.1; z < -1; z += .33) {
+            if (k === 0) box(X - .12, y, z, X + .12, y + .12 + R() * .2, z + .22, C(cs)); if (k === 1) { if (R() > .4) bust(X, y, z + .1, .75, "#fff1d2"); else { box(X - .1, y, z, X + .1, y + .07, z + .2, "#a3162f"); ball(X, y + .1, z + .1, .035, .035, .035, "#ffc94f", 11, 0, 8, 6); } } if (k === 2) pot(X, y, z + .1, [JAR, VASE, BOWL][Math.floor(R() * 3)], C(home), 0);
+          } } });
+          if (k === 0) { [["#a3162f", -1.18], ["#1f8f57", -.66], ["#d23a55", .66], ["#d9a54a", 1.18]].forEach(function (q) { kurta(q[1], 2.38, -.5, q[0], .92); }); box(.35, 1.02, -1.6, .72, 1.28, -1.36, "#c98f4e"); box(-.5, 1.02, -1.55, -.2, 1.05, -1.38, "#fff1d2"); }
+          if (k === 1) { [-1.25, -.85, -.45, .45, .85, 1.25].forEach(function (q, i) { var y = 2.2 - (i % 2) * .12; box(q - .006, y + .1, -.506, q + .006, 2.5, -.494, "#d8b98a"); ring(q, y, -.5, .12, .02, "#ffc94f", 11); ball(q, y - .17, -.5, .04, .055, .04, i % 2 ? "#e0274f" : "#35c98a", 11, 0, 8, 6); }); bust(-.55, 1.02, -1.5, 1.25, "#fff1d2"); bust(.55, 1.02, -1.5, 1.25, "#6b1228"); bust(0, 1.02, -1.45, 1.45, "#fff1d2"); }
+          if (k === 2) { [[-1.2, "#c2562f"], [-.68, "#d9a54a"], [.68, "#1f8f57"], [1.2, "#d23a55"]].forEach(function (q, i) { var y = 2.1 - (i % 2) * .14; box(q[0] - .006, y + .2, -.506, q[0] + .006, 2.5, -.494, "#d8b98a"); pot(q[0], y - .18, -.5, [[0, 0], [.09, 0], [.19, .12], [.19, .24], [.09, .36], [.03, .38], [0, .4]], q[1]); ring(q[0], y, -.5, .195, .014, "#ffc94f", 11, "y"); ring(q[0], y - .19, -.5, .07, .02, "#ffd98a", 10, "y", 12); }); pot(-.5, 1.02, -1.5, KETTLE.map(function (q) { return [q[0] * 1.35, q[1] * 1.35]; }), "#ffc94f", 11, 16); pot(.05, 1.02, -1.45, VASE.map(function (q) { return [q[0] * 1.5, q[1] * 1.5]; }), "#2f6f8f"); pot(.55, 1.02, -1.5, BOWL.map(function (q) { return [q[0] * 1.5, q[1] * 1.5]; }), "#c2562f"); }
+        }
+        function scooter() { // looks to the right; the delivery box carries the visitor's name
+          gk = 7; at = [0, 0, 3.1, 1.42]; var i, z;
+          [[-.64], [.7]].forEach(function (q) { ring(q[0], .25, 0, .185, .068, "#1c1416", 0, "z", 22); ring(q[0], .25, 0, .1, .03, "#d8d0d2", 11, "z", 16); ball(q[0], .25, 0, .05, .05, .09, "#d8d0d2", 11); });
+          ball(-.52, .53, 0, .44, .27, .2, "#b3162f", 11, 0, 18, 12); ball(-.55, .45, .1, .3, .19, .14, "#d23a55", 11, 0, 16, 10); ball(-.55, .45, -.1, .3, .19, .14, "#d23a55", 11, 0, 16, 10); ball(-.97, .56, 0, .04, .06, .09, "#ff3a4a", 10);
+          slab([[-.25, .25], [.5, .25], [.5, .34], [-.25, .34]], -.17, .17, "#7d1022"); slab([[.4, .27], [.53, .27], [.68, .93], [.58, .95]], -.21, .21, "#b3162f"); slab([[.53, .42], [.57, .42], [.655, .8], [.63, .8]], -.12, .12, "#fff1d2");
+          ball(.72, .38, 0, .25, .15, .1, "#b3162f", 11, 0, 16, 10); tube([[.64, .9, 0], [.71, .27, 0]], .04, "#d8d0d2", 11); ball(.63, 1.02, 0, .14, .11, .13, "#b3162f", 11); ball(.75, 1.02, 0, .045, .075, .075, "#fff1d2", 10);
+          tube([[.56, 1.08, -.34], [.6, 1.07, 0], [.56, 1.08, .34]], .022, "#d8d0d2", 11); [-1, 1].forEach(function (d) { tube([[.565, 1.08, d * .22], [.555, 1.08, d * .37]], .034, "#1c1416"); tube([[.58, 1.09, d * .24], [.6, 1.27, d * .32]], .01, "#d8d0d2", 11); ball(.6, 1.31, d * .33, .02, .055, .07, "#d8d0d2", 11); });
+          ball(-.3, .81, 0, .38, .07, .17, "#2a1418"); box(-1.12, .8, -.2, -.52, .83, .2, "#1c1416");
+          box(-1.16, .84, -.31, -.55, 1.4, .31, "#0f7a45"); box(-1.18, 1.36, -.33, -.53, 1.43, .33, "#0b5c34"); [[1, .316], [-1, -.316]].forEach(function (q) { var a = q[0] > 0 ? -1.13 : -.58, b = q[0] > 0 ? -.58 : -1.13; quad([a, .92, q[1]], [b, .92, q[1]], [b, 1.29, q[1]], [a, 1.29, q[1]], [1, 1, 1], 12, 7, [[0, .75], [.3516, .75], [.3516, .5156], [0, .5156]]); });
+          // the rider
+          tube([[-.22, .84, 0], [-.18, 1.1, 0], [-.08, 1.38, 0], [-.06, 1.46, 0]], [.15, .165, .17, .07], "#1f3f5c", 0, 0, 14); tube([[-.215, .93, 0], [-.19, 1.05, 0]], [.168, .17], "#5ee6a0", 0, 0, 14);
+          [-1, 1].forEach(function (d) { tube([[-.09, 1.36, d * .15], [.1, 1.13, d * .27], [.5, 1.1, d * .3]], [.07, .055, .04], "#1f3f5c"); ball(.54, 1.1, d * .3, .05, .045, .045, "#8a5a3c"); tube([[-.2, .86, d * .09], [.24, .8, d * .13], [.2, .42, d * .13]], [.095, .08, .055], "#2a2230"); ball(.25, .385, d * .13, .12, .05, .06, "#f4e9e0"); });
+ball(.0, 1.56, 0, .1, .12, .1, "#8a5a3c"); ball(-.02, 1.66, 0, .175, .18, .165, "#fff1d2", 11, 0, 20, 14); ball(-.022, 1.68, 0, .179, .17, .045, "#b3162f", 11, 0, 20, 14); ball(.045, 1.655, 0, .132, .075, .15, "#120a10", 5, 0, 18, 10);
+          gk = 0; at = [0, 0, 0, 1];
+        }
+        function home() { // the customer's front door, early in the morning
+          var i, x; box(-2.9, 0, -3, 2.9, 3.25, 0, "#d08a5c"); box(-3, 3.2, -3, 3, 3.36, .22, "#8a2a2a"); box(-3, 3.36, -.1, 3, 3.72, .04, "#d08a5c"); box(-3.04, 3.7, -.14, 3.04, 3.78, .1, "#8a2a2a"); box(-2.92, 0, 0, 2.92, .42, .05, "#8a2a2a");
+          box(-1.1, 0, 0, 1.1, .16, 1.15, "#b9a08a"); box(-.95, .16, 0, .95, .31, .7, "#cbb39c"); box(-.5, .31, .2, .5, .335, .62, "#7d1022"); box(-.44, .333, .25, .44, .34, .57, "#c9a35c");
+          box(-.76, .31, -.02, .76, 2.62, .09, "#5a2410"); box(-.63, .33, .05, .63, 2.5, .12, "#17704a"); [-.32, .32].forEach(function (q) { [[.5, 1.2], [1.35, 2.3]].forEach(function (h) { box(q - .22, h[0], .12, q + .22, h[1], .145, "#0f5236"); }); }); box(-.012, .33, .12, .012, 2.5, .135, "#0b3a26"); ball(.1, 1.3, .17, .045, .045, .045, "#ffc94f", 11); ball(-.1, 1.3, .17, .045, .045, .045, "#ffc94f", 11);
+          box(-1.05, 2.72, 0, 1.05, 2.84, .75, "#8a2a2a"); for (i = 0; i <= 14; i++) { x = -.77 + i * .11; ball(x, 2.6 - Math.sin(i / 14 * Math.PI * 3) * Math.sin(i / 14 * Math.PI * 3) * .13, .15, .058, .058, .05, i % 2 ? "#ff8a1f" : "#ffc23a", 0, 0, 7, 5); if (i % 2) ball(x, 2.44 - Math.sin(i / 14 * Math.PI * 3) * Math.sin(i / 14 * Math.PI * 3) * .13, .15, .04, .09, .02, "#1f8f57", 0, 0, 6, 5); }
+          [-1.85, 1.85].forEach(function (q) { box(q - .62, 1.1, -.02, q + .62, 2.42, .07, "#fff1d2"); box(q - .52, 1.2, .06, q + .52, 2.32, .08, "#8a4a1c", 10); for (i = 0; i < 6; i++) box(q - .5 + i * .195, 1.2, .1, q - .475 + i * .195, 2.32, .125, "#3a1c10"); box(q - .52, 1.74, .1, q + .52, 1.77, .125, "#3a1c10"); box(q - .7, .98, 0, q + .7, 1.08, .3, "#8a2a2a"); [-.42, 0, .42].forEach(function (d, k) { pot(q + d, 1.08, .16, [[0, 0], [.08, 0], [.11, .15], [0, .15]], "#c2562f"); ball(q + d, 1.32, .16, .13, .12, .11, "#2a9a58", 0, 0, 8, 6); ball(q + d + .04, 1.38, .25, .035, .035, .035, k % 2 ? "#ffd14a" : "#ff5a72", 0, 0, 6, 5); }); });
+          [-.95, .95].forEach(function (q) { box(q - .03, 2.1, 0, q + .03, 2.16, .14, "#3a1c10"); ball(q, 2.02, .16, .07, .1, .07, "#ffcf7a", 10); });
+          [[-1.45, 1], [1.45, 1.15]].forEach(function (q) { pot(q[0], 0, .62, [[0, 0], [.17, 0], [.25, .4], [.27, .42], [0, .42]], "#c2562f"); for (i = 0; i < 7; i++) { var A = i * .9; ball(q[0] + Math.cos(A) * .19, .72 + (i % 3) * .17, .62 + Math.sin(A) * .16, .16, .2, .15, i % 2 ? "#1f7a45" : "#2fa862", 0, 0, 8, 6); } });
+          [[.62, "#ff5a72"], [.46, "#ffc23a"], [.3, "#fff1d2"], [.14, "#35c98a"]].forEach(function (q) { ring(0, .012, 1.95, q[0], .03, q[1], 0, "y", 30); }); for (i = 0; i < 12; i++) ball(Math.cos(i * .5236) * .76, .014, 1.95 + Math.sin(i * .5236) * .76, .06, .012, .06, i % 2 ? "#ff8a1f" : "#fff1d2", 0, 0, 7, 4);
+          [[-7.2, 2.7, "#8f5a6a"], [7.1, 4.6, "#a8644a"], [-12.6, 4.9, "#7a4a4a"], [12.8, 3, "#8f5a6a"]].forEach(function (q) { box(q[0] - 2.4, 0, -3, q[0] + 2.4, q[1], -.2, q[2]); box(q[0] - 2.5, q[1], -3, q[0] + 2.5, q[1] + .13, .02, "#5a2224"); box(q[0] - .5, 0, -.2, q[0] + .5, 2.2, -.12, "#4a2418"); [-1.5, 1.5].forEach(function (w) { box(q[0] + w - .45, 1.1, -.2, q[0] + w + .45, 2.1, -.14, "#2a1418", 5); }); });
+          [[-3.95, 1.15], [3.95, 1], [9.9, 1.2], [-10, 1]].forEach(function (q) { tube([[q[0], 0, -.9], [q[0] + .06, 1.3, -.9], [q[0] - .03, 2.3 * q[1], -.9]], [.17, .13, .09], "#4a2a1c"); for (i = 0; i < 9; i++) ball(q[0] + Math.cos(i * 2.4) * .5, (2.5 + (i % 4) * .33) * q[1], -.9 + Math.sin(i * 2.4) * .4, .52, .42, .48, i % 2 ? "#1c5f3a" : "#2a7f4c", 0, 0, 9, 7); });
+          box(-6, 0, .2, -3, .85, .36, "#9a5a44"); box(3, 0, .2, 6, .85, .36, "#9a5a44"); box(-6.05, .85, .16, -2.95, .93, .4, "#5a2224"); box(2.95, .85, .16, 6.05, .93, .4, "#5a2224");
+        }
+        function rounded(w, h, c) { var o = []; [[1, 1, 0], [-1, 1, 1], [-1, -1, 2], [1, -1, 3]].forEach(function (q) { for (var i = 0; i <= 5; i++) { var A = (q[2] + i / 5) * 1.5708; o.push([q[0] * (w / 2 - c) + Math.cos(A) * c, q[1] * (h / 2 - c) + Math.sin(A) * c]); } }); return o; }
+        function handset() { // the shop inside a phone, with its goods floating around it
+          at = [0, 2.05, 9, 1]; var W3 = 1.52, H3 = 3.06; slab(rounded(W3, H3, .2), -.09, .07, "#8a6a3a"); slab(rounded(W3 - .05, H3 - .05, .18), .07, .085, "#0c0709"); quad([-.7, -1.45, .09], [.7, -1.45, .09], [.7, 1.45, .09], [-.7, 1.45, .09], [1, 1, 1], 9, 0, [[0, 1], [1, 1], [1, 0], [0, 0]]); box(-.16, 1.33, .09, .16, 1.385, .094, "#0c0709"); box(.76, .2, -.03, .785, .62, .03, "#c9a35c");
+          at = [0, 0, 9, 1]; pot(0, 0, 0, [[0, 0], [1.42, 0], [1.42, .16], [1.3, .24], [0, .24]], "#4b0b1b", 0, 40); ring(0, .17, 0, 1.44, .028, "#2fd07f", 10, "y", 40); pot(0, .24, 0, [[0, 0], [.95, 0], [.95, .12], [0, .12]], "#7d1730", 0, 32); ring(0, .37, 0, .95, .016, "#ffcf7a", 10, "y", 32);
+          gk = 2; kurta(-1.5, 3.1, .15, "#1f8f57", 1.15); gk = 3; ring(1.5, 2.9, .2, .24, .05, "#ffc94f", 11, "z", 26); ball(1.5, 3.2, .2, .1, .1, .1, "#bff3ff", 11, 0, 8, 5);
+          gk = 4; pot(1.62, 1.35, .3, VASE.map(function (q) { return [q[0] * 2, q[1] * 2]; }), "#2f8fae", 11, 20); gk = 5; parcel(-1.78, 1.15, .1, .56, .46, .46, 5); gk = 0; at = [0, 0, 0, 1];
+        }
+        function part(name, f) { var a = V.length / 13; f(); parts[name] = [a, V.length / 13 - a]; }
         function kurta(x, y, z, col, s) {
           slab([[x - .1 * s, y], [x + .1 * s, y], [x + .17 * s, y - .22 * s], [x + .25 * s, y - .86 * s], [x - .25 * s, y - .86 * s], [x - .17 * s, y - .22 * s]].reverse(), z - .04, z + .04, col);
           [-1, 1].forEach(function (d) { var q = [[x + d * .1 * s, y], [x + d * .19 * s, y - .04 * s], [x + d * .37 * s, y - .34 * s], [x + d * .26 * s, y - .42 * s], [x + d * .13 * s, y - .2 * s]]; slab(d > 0 ? q.reverse() : q, z - .035, z + .035, col); });
@@ -2912,11 +3003,11 @@
           box(-2.25, -.02, .1, 2.25, .15, .62, "#8a1f38"); box(-2.3, 3.86, -.2, 2.3, 4, .34, "#4b0b1b");
           // shelves full of stock
           var cs = ["#a3162f", "#fff1d2", "#1f8f57", "#d23a55", "#d9a54a", "#5c0f22", "#2f6f8f"];
-          [.95, 1.5, 2.05].forEach(function (y) { box(-1.5, y, -2.9, 1.5, y + .05, -2.38, "#6b3412"); for (x = -1.44; x < 1.3;) { var w = .13 + R() * .16, h = .2 + R() * .2; if (x + w < 1.46) box(x, y + .05, -2.8, x + w, y + .05 + h, -2.46, cs[Math.floor(R() * 7)]); x += w + .03 + R() * .06; } });
-          [[-1, -.6], [1, -.6]].forEach(function (q) { for (j = 0; j < 3; j++) { var X = q[0] * 1.55, y = .55 + j * .62; box(Math.min(X, X - q[0] * .34), y, -2.2, Math.max(X, X - q[0] * .34), y + .04, -.9, "#6b3412"); for (var z = -2.12; z < -1.1; z += .3) box(Math.min(X - q[0] * .04, X - q[0] * .28), y + .04, z, Math.max(X - q[0] * .04, X - q[0] * .28), y + .16 + R() * .2, z + .22, cs[Math.floor(R() * 7)]); } });
+          [.95, 1.5, 2.05].forEach(function (y) { box(-1.5, y, -2.9, 1.5, y + .05, -2.38, "#6b3412"); });
+          [-1, 1].forEach(function (d) { for (j = 0; j < 3; j++) { var y = .55 + j * .62; box(d > 0 ? 1.22 : -1.55, y, -2.2, d > 0 ? 1.55 : -1.22, y + .04, -.9, "#6b3412"); } });
           // clothes on a rail, counter, lamp
-          box(-1.58, 2.5, -.52, 1.58, 2.54, -.48, "#d8b98a"); [["#a3162f", -1.18], ["#1f8f57", -.66], ["#d23a55", .66], ["#d9a54a", 1.18]].forEach(function (q) { kurta(q[1], 2.38, -.5, q[0], .92); });
-          box(-.95, .15, -1.75, .95, .95, -1.25, "#6b2f12"); box(-1.02, .95, -1.82, 1.02, 1.02, -1.18, "#a5622a"); box(-.8, .3, -1.25, .8, .8, -1.235, "#8a4218"); box(.35, 1.02, -1.6, .72, 1.28, -1.36, "#c98f4e"); box(-.5, 1.02, -1.55, -.2, 1.05, -1.38, "#fff1d2");
+          box(-1.58, 2.5, -.52, 1.58, 2.54, -.48, "#d8b98a");
+          box(-.95, .15, -1.75, .95, .95, -1.25, "#6b2f12"); box(-1.02, .95, -1.82, 1.02, 1.02, -1.18, "#a5622a"); box(-.8, .3, -1.25, .8, .8, -1.235, "#8a4218");
           box(-.01, 2.5, -1.06, .01, 2.86, -1.04, "#3a1c10"); for (i = 0; i < 16; i++) { var A = i / 16 * 6.2832, B = (i + 1) / 16 * 6.2832; quad([.24 * Math.cos(B), 2.36, -1.05 + .24 * Math.sin(B)], [.24 * Math.cos(A), 2.36, -1.05 + .24 * Math.sin(A)], [.07 * Math.cos(A), 2.52, -1.05 + .07 * Math.sin(A)], [.07 * Math.cos(B), 2.52, -1.05 + .07 * Math.sin(B)], hex("#a3162f"), 0); } ball(0, 2.34, -1.05, .1, .1, .1, "#fff1d2", 4);
           // the shutter: group 1 rolls up
           quad([-1.6, .15, .02], [1.6, .15, .02], [1.6, 2.86, .02], [-1.6, 2.86, .02], hex("#a98a92"), 1, 1); quad([1.6, .15, .005], [-1.6, .15, .005], [-1.6, 2.86, .005], [1.6, 2.86, .005], hex("#7a6068"), 1, 1); box(-1.6, .15, 0, 1.6, .25, .06, "#d9bcc2", 0, 1); box(-.16, .27, .03, .16, .33, .08, "#ecc073", 0, 1);
@@ -2941,6 +3032,8 @@
           N = V.length / 13;
           quad([-34, 0, 26], [34, 0, 26], [34, 0, .6], [-34, 0, .6], hex("#5a3a44"), 7); NR = V.length / 13 - N;
           bubble = V.length / 13; quad([-.8, -.5, 0], [.8, -.5, 0], [.8, .5, 0], [-.8, .5, 0], [1, 1, 1], 6, 6, [[.375, .5078], [.75, .5078], [.75, .2734], [.375, .2734]]);
+          quad([-.8, -.5, 0], [.8, -.5, 0], [.8, .5, 0], [-.8, .5, 0], [1, 1, 1], 6, 6, [[.375, .75], [.75, .75], [.75, .5156], [.375, .5156]]);
+          [0, 1, 2].forEach(function (k) { part("goods" + k, function () { goods(k); }); }); part("home", home); part("scooter", scooter); part("phone", handset);
         }
         var sheet = document.createElement("canvas"); sheet.width = sheet.height = 1024;
         function paint() { // everything written on the shop
@@ -2952,8 +3045,29 @@
           q.fillStyle = "#06230f"; q.font = '800 72px "Plus Jakarta Sans", sans-serif'; var o = t("OPEN"), w = q.measureText(o).width; if (w > 220) q.font = '800 ' + 72 * 220 / w + 'px "Plus Jakarta Sans", sans-serif'; q.fillText(o, 128, 327);
           q.fillStyle = "#fff"; q.beginPath(); if (q.roundRect) q.roundRect(390, 284, 340, 200, 26); else q.rect(390, 284, 340, 200); q.fill(); q.beginPath(); q.moveTo(690, 470); q.lineTo(752, 512); q.lineTo(724, 440); q.fill();
           q.textAlign = "left"; q.fillStyle = "#1a0d11"; q.font = '800 56px "Plus Jakarta Sans", sans-serif'; q.fillText(t("Is this"), 418, 328); q.fillText(t("available?"), 418, 390); q.fillStyle = "#1a7f45"; q.font = '700 36px "Plus Jakarta Sans", sans-serif'; q.fillText("11:07 PM", 418, 446);
-          g.bindTexture(g.TEXTURE_2D, tex); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, sheet); g.generateMipmap(g.TEXTURE_2D);
+          q.fillStyle = "#fff"; q.beginPath(); if (q.roundRect) q.roundRect(390, 540, 340, 180, 26); else q.rect(390, 540, 340, 180); q.fill(); q.beginPath(); q.moveTo(420, 712); q.lineTo(396, 764); q.lineTo(486, 712); q.fill(); q.fillStyle = "#1a0d11"; q.font = '800 52px "Plus Jakarta Sans", sans-serif'; q.fillText(t("On the"), 418, 594); q.fillText(t("way!"), 418, 656);
+          q.fillStyle = "#fff6df"; q.fillRect(0, 528, 360, 240); q.fillStyle = "#7d1022"; q.fillRect(0, 528, 360, 16); q.fillRect(0, 752, 360, 16); q.textAlign = "center"; q.font = 84 + face; s = Math.min(84, 84 * 316 / Math.max(q.measureText(name).width, 1)); q.font = s + face; q.fillText(name, 180, 630); q.fillStyle = "#1a7f45"; q.font = '700 32px "Plus Jakarta Sans", sans-serif'; q.fillText(t("Handle with care"), 180, 706);
+          g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, tex); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, sheet); g.generateMipmap(g.TEXTURE_2D); paintPhone(); tip();
         }
+        var glass = document.createElement("canvas"); glass.width = 512; glass.height = 1060;
+        function icon(q, k, x, y, s, col) { // one product, drawn flat for the phone's screen
+          q.save(); q.translate(x, y); q.scale(s, s); q.fillStyle = q.strokeStyle = col; q.beginPath();
+          if (k === 0) { [[-10, -40], [10, -40], [40, -14], [28, -2], [18, -12], [26, 44], [-26, 44], [-18, -12], [-28, -2], [-40, -14]].forEach(function (c) { q.lineTo(c[0], c[1]); }); q.fill(); q.fillStyle = "#f0cf8a"; q.fillRect(-3, -38, 6, 34); }
+          if (k === 1) { q.lineWidth = 7; q.arc(0, -8, 30, .15, Math.PI - .15); q.stroke(); q.beginPath(); q.arc(0, 32, 11, 0, 7); q.fillStyle = "#e0274f"; q.fill(); }
+          if (k === 2) { q.moveTo(-12, -40); q.lineTo(12, -40); q.lineTo(8, -24); q.quadraticCurveTo(44, 8, 20, 44); q.lineTo(-20, 44); q.quadraticCurveTo(-44, 8, -8, -24); q.fill(); q.fillStyle = "rgba(255,255,255,.55)"; q.fillRect(-29, 2, 58, 7); }
+          q.restore();
+        }
+        function paintPhone() { // three screens: the shop, one product, the thank you
+          var q = glass.getContext("2d"), name = brand || t("Your Shop"), J = 'px "Plus Jakarta Sans", sans-serif', G = 'px Gloock, "Rozha One", Georgia, serif', cols = [["#a3162f", "#1f8f57", "#d23a55", "#d9a54a"], ["#c98a1e", "#d9a54a", "#b7791f", "#c98a1e"], ["#c2562f", "#2f6f8f", "#1f8f57", "#d9a54a"]][sell];
+          function rr(x, y, w, h, c, col) { q.fillStyle = col; q.beginPath(); if (q.roundRect) q.roundRect(x, y, w, h, c); else q.rect(x, y, w, h); q.fill(); }
+          function say(txt, x, y, size, font, col, max) { q.font = size + font; var w = q.measureText(txt).width; if (w > max) q.font = size * max / w + font; q.fillStyle = col; q.fillText(txt, x, y); }
+          q.textAlign = "center"; q.textBaseline = "middle"; q.fillStyle = "#fbf3e4"; q.fillRect(0, 0, 512, 1060); q.fillStyle = "#6b0f24"; q.fillRect(0, 0, 512, 168); say(name, 256, 112, 58, G, "#ffe3a8", 440);
+          if (page === 0) { rr(28, 196, 456, 190, 22, "#a3162f"); q.textAlign = "left"; say(t("New arrivals"), 56, 262, 46, G, "#fff", 250); say(t("Open day and night"), 56, 320, 25, "" + J, "#ffe3a8", 250); icon(q, sell, 402, 292, 1.5, sell === 1 ? "#ffd15c" : "#ffe9c4"); q.textAlign = "center"; for (var i = 0; i < 4; i++) { var x = 28 + (i % 2) * 238, y = 412 + (i >> 1) * 244; rr(x, y, 218, 222, 18, "#fff"); icon(q, sell, x + 109, y + 88, 1.5, cols[i]); rr(x + 42, y + 176, 134, 16, 8, "#e9d9c0"); } rr(28, 916, 456, 96, 20, "#1fa85f"); say(t("Shop now"), 256, 966, 40, J.replace("px", "px"), "#fff", 400); }
+          if (page === 1) { rr(28, 196, 456, 500, 22, "#fff"); icon(q, sell, 256, 440, 4.4, cols[0]); say(t("Made for you"), 256, 750, 50, G, "#3a0814", 430); [0, 1, 2, 3].forEach(function (i) { q.beginPath(); q.arc(154 + i * 68, 836, 24, 0, 7); q.fillStyle = cols[i]; q.fill(); }); rr(28, 916, 456, 96, 20, "#1fa85f"); say(t("Add to cart"), 256, 966, 40, J, "#fff", 400); }
+          if (page === 2) { q.beginPath(); q.arc(256, 430, 118, 0, 7); q.fillStyle = "#1fa85f"; q.fill(); q.lineWidth = 24; q.lineCap = q.lineJoin = "round"; q.strokeStyle = "#fff"; q.beginPath(); q.moveTo(200, 434); q.lineTo(242, 476); q.lineTo(316, 390); q.stroke(); say(t("Thank you!"), 256, 640, 66, G, "#3a0814", 430); say(t("Your order is placed."), 256, 722, 34, J, "#5a3a40", 430); rr(28, 916, 456, 96, 20, "#6b0f24"); say(t("Keep shopping"), 256, 966, 38, J, "#fff", 400); }
+          g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, texP); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, glass); g.generateMipmap(g.TEXTURE_2D); g.activeTexture(g.TEXTURE0);
+        }
+        function tip() { $("stageTip").textContent = t(["Drag to turn it. Tap to change what it sells.", "Drag to turn it. Tap to send the delivery.", "Drag to turn it. Tap the phone to shop."][scene]); }
         function program(a, b, names, into) {
           var p = g.createProgram(); [[g.VERTEX_SHADER, a], [g.FRAGMENT_SHADER, b]].forEach(function (q) { var s = g.createShader(q[0]); g.shaderSource(s, q[1]); g.compileShader(s); g.attachShader(p, s); if (!g.getShaderParameter(s, g.COMPILE_STATUS) && !g.isContextLost()) console.warn(g.getShaderInfoLog(s)); });
           g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) return null; names.split(" ").forEach(function (n) { into[n] = g.getUniformLocation(p, n); }); return p;
@@ -2961,57 +3075,64 @@
         function start() {
           try { g = cvs.getContext("webgl2", { alpha: false, antialias: true, powerPreference: "high-performance", failIfMajorPerformanceCaveat: true }); } catch (e) {}
           if (!g) return false;
-          P = program(VS, FS, "vp grp open room neon t mir dim eye tx", U); SP = program(SV, SF, "yaw as t dim", SU); if (!P || !SP) { g = null; return false; }
+          P = program(VS, FS, "vp grp open room neon t mir dim eye tx tp sc", U); SP = program(SV, SF, "yaw as t dim sc", SU); if (!P || !SP) { g = null; return false; }
           V = []; build(); vao = g.createVertexArray(); g.bindVertexArray(vao); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array(V), g.STATIC_DRAW); V = [];
           [[0, 3, 0], [1, 3, 12], [2, 3, 24], [3, 2, 36], [4, 2, 44]].forEach(function (q) { g.enableVertexAttribArray(q[0]); g.vertexAttribPointer(q[0], q[1], g.FLOAT, false, 52, q[2]); });
-          tex = g.createTexture(); g.bindTexture(g.TEXTURE_2D, tex); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
-          var an = g.getExtension("EXT_texture_filter_anisotropic"); if (an) g.texParameterf(g.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 8);
-          paint(); stage.classList.add("is3d"); return true;
+          var an = g.getExtension("EXT_texture_filter_anisotropic"), made = [0, 1].map(function () { var x = g.createTexture(); g.bindTexture(g.TEXTURE_2D, x); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE); if (an) g.texParameterf(g.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 8); return x; }); tex = made[0]; texP = made[1];
+          paint(); solid(true); return true;
         }
+        function solid(on) { stage.classList.toggle("is3d", on); root.classList.toggle("has3d", on); }
         function mul(a, b) { var o = new Float32Array(16); for (var i = 0; i < 4; i++) for (var j = 0; j < 4; j++) { var s = 0; for (var k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } return o; }
         function draw(time) {
           var w = stage.clientWidth, h = stage.clientHeight, d = Math.min(window.devicePixelRatio || 1, 2) * res, W2 = Math.round(w * d), H2 = Math.round(h * d); if (!w || !h) return;
           if (W2 !== cw || H2 !== ch) { cvs.width = cw = W2; cvs.height = ch = H2; }
-          var as = w / h, full = window.innerWidth > 860, tan = 0.325, dist = Math.max(3.05 / (tan * Math.min(as, full ? 9 : as)), full ? 9.4 : 8.7) * zoom, shift = full ? clamp(0.5 - (as - 1.9) * 0.08, 0.36, 0.5) : 0, look = full ? 1.95 : 2.0;
-          var cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pit), sp = Math.sin(pit), eye = [dist * sy * cp, look + dist * sp, dist * cy * cp];
-          var view = new Float32Array([cy, -sy * sp, sy * cp, 0, 0, cp, sp, 0, -sy, -cy * sp, cy * cp, 0, 0, -look * cp, -look * sp - dist, 1]), n = 0.5, f = 60;
+          var as = w / h, full = window.innerWidth > 860, tan = 0.325, half = [3.05, 2.55, 2.45][scene], near = full ? [9.4, 7.2, 8.6][scene] : [8.7, 5.9, 7.7][scene], dist = Math.max(half / (tan * Math.min(as, full ? 9 : as)), near) * zoom, shift = full ? clamp(0.5 - (as - 1.9) * 0.08, 0.36, 0.5) : 0;
+          var aim = [[0, full ? 1.95 : 2, 0], [0.1, 1.5, 3.1], [0, 1.95, 9]][scene], cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pit), sp = Math.sin(pit), eye = [aim[0] + dist * sy * cp, aim[1] + dist * sp, aim[2] + dist * cy * cp];
+          function on(a, b, c) { return -(a * aim[0] + b * aim[1] + c * aim[2]); }
+          var view = new Float32Array([cy, -sy * sp, sy * cp, 0, 0, cp, sp, 0, -sy, -cy * sp, cy * cp, 0, on(cy, 0, -sy), on(-sy * sp, cp, -cy * sp), on(sy * cp, sp, cy * cp) - dist, 1]), n = 0.5, f = 60;
           var proj = new Float32Array([1 / (tan * as), 0, 0, 0, 0, 1 / tan, 0, 0, -shift, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]), vp = mul(proj, view);
           g.viewport(0, 0, cw, ch); g.disable(g.BLEND); g.disable(g.DEPTH_TEST); g.clear(g.DEPTH_BUFFER_BIT); g.bindVertexArray(vao);
-          g.useProgram(SP); g.uniform1f(SU.yaw, yaw); g.uniform1f(SU.as, as); g.uniform1f(SU.t, time); g.uniform1f(SU.dim, 1); g.drawArrays(g.TRIANGLES, 0, 3);
-          g.enable(g.DEPTH_TEST); g.useProgram(P); g.uniformMatrix4fv(U.vp, false, vp); g.uniform3fv(U.eye, eye); g.uniform1f(U.t, reduceMotion ? 0 : time); g.uniform1f(U.dim, 1);
-          var op = ease(open), up = op * 2.66, drop = function (i) { var k = clamp(stuff * 2.2 - i * 0.5, 0, 1), b = 1 - k; return [0, b * b * 1.1 * Math.abs(Math.cos(k * 7.5)), 0, k > 0.01 ? 1 : 0]; }, sw = Math.sin(time * 1.7) * 0.015;
-          var b1 = clamp(chat, 0, 1), pop = 1 - Math.pow(1 - b1, 3);
-          g.uniform4fv(U.grp, new Float32Array([0, 0, 0, 1, 0, up, 0, 1].concat(drop(0), drop(1), drop(2), [reduceMotion ? 0 : sw, 0, 0, stuff > 0.05 ? 1 : 0], [0, 0, 0, 1], [0, 0, 0, 1])));
-          g.uniform1f(U.open, op); g.uniform1f(U.room, room); g.uniform1f(U.neon, neon);
-          g.uniform1f(U.mir, -1); g.drawArrays(g.TRIANGLES, 0, N); // the reflection in the wet road
-          g.uniform1f(U.mir, 1); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); g.drawArrays(g.TRIANGLES, N, NR); g.disable(g.BLEND);
-          g.drawArrays(g.TRIANGLES, 0, N);
-          if (b1 > 0.01) { // the message always faces the visitor
-            var c = [-2.32, 1.95 + (1 - pop) * -0.3 + (reduceMotion ? 0 : Math.sin(time * 1.3) * 0.03), 0.95], s = pop * (full ? 1 : 1.12), qx = cy * c[0] - sy * c[2], qz = dist - (sy * cp * c[0] + sp * (c[1] - look) + cy * cp * c[2]), edge = (-0.97 - shift) * tan * as * qz + 0.76 * s;
-            if (qx < edge) { c[0] += cy * (edge - qx); c[2] -= sy * (edge - qx); }
+          g.useProgram(SP); g.uniform1f(SU.yaw, yaw); g.uniform1f(SU.as, as); g.uniform1f(SU.t, time); g.uniform1f(SU.dim, 1); g.uniform1f(SU.sc, scene); g.drawArrays(g.TRIANGLES, 0, 3);
+          g.enable(g.DEPTH_TEST); g.useProgram(P); g.uniformMatrix4fv(U.vp, false, vp); g.uniform3fv(U.eye, eye); g.uniform1f(U.t, reduceMotion ? 0 : time); g.uniform1f(U.dim, 1); g.uniform1f(U.sc, scene); g.uniform1i(U.tx, 0); g.uniform1i(U.tp, 1);
+          var op = ease(open), up = op * 2.66, drop = function (i) { var k = clamp(stuff * 2.2 - i * 0.5, 0, 1), b = 1 - k; return [0, b * b * 1.1 * Math.abs(Math.cos(k * 7.5)), 0, k > 0.01 ? 1 : 0]; }, sw = Math.sin(time * 1.7) * 0.015, calm = reduceMotion ? 0 : 1;
+          var b1 = scene === 2 ? 0 : clamp(chat, 0, 1), pop = 1 - Math.pow(1 - b1, 3), sx = scene === 1 ? rideX(time) : 0, float = function (i) { return [0, calm * Math.sin(time * 1.1 + i * 1.7) * 0.07, 0, 1]; };
+          var mid = scene === 2 ? float(0).concat(float(1), float(2), float(3)) : drop(0).concat(drop(1), drop(2), [calm * sw, 0, 0, stuff > 0.05 ? 1 : 0]);
+          g.uniform4fv(U.grp, new Float32Array([0, 0, 0, 1, 0, up, 0, 1].concat(mid, [0, 0, 0, 1], [sx, calm * Math.abs(Math.sin(time * 9)) * 0.012, 0, 1])));
+          g.uniform1f(U.open, scene ? 0 : op); g.uniform1f(U.room, scene ? 0 : room); g.uniform1f(U.neon, scene ? 0 : neon);
+          var set = scene === 2 ? [parts.phone] : scene === 1 ? [parts.home, parts.scooter] : [[0, N], parts["goods" + sell]], all3 = function () { set.forEach(function (q) { g.drawArrays(g.TRIANGLES, q[0], q[1]); }); };
+          g.uniform1f(U.mir, -1); all3(); // the reflection in the wet road
+          g.uniform1f(U.mir, 1); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); g.drawArrays(g.TRIANGLES, N, NR); g.disable(g.BLEND); all3();
+          if (b1 > 0.01) { // the message always faces the visitor and always stays inside the picture
+            var hang = (1 - pop) * -0.3 + calm * Math.sin(time * 1.3) * 0.03, c = scene ? [sx + 1.32, 2.5 + hang, 3.1] : [-2.32, 1.95 + hang, 0.95], s = pop * (scene ? 0.62 : full ? 1 : 1.12), rx = c[0] - aim[0], ry = c[1] - aim[1], rz = c[2] - aim[2];
+            var qx = cy * rx - sy * rz, qz = dist - (sy * cp * rx + sp * ry + cy * cp * rz), edge = (-0.97 - shift) * tan * as * qz + 0.76 * s; if (!scene && qx < edge) { c[0] += cy * (edge - qx); c[2] -= sy * (edge - qx); }
             var m = new Float32Array([cy * s, 0, -sy * s, 0, 0, s, 0, 0, sy, 0, cy, 0, c[0], c[1], c[2], 1]);
-            g.uniformMatrix4fv(U.vp, false, mul(vp, m)); g.enable(g.BLEND); g.disable(g.DEPTH_TEST); g.drawArrays(g.TRIANGLES, bubble, 6); g.disable(g.BLEND);
+            g.uniformMatrix4fv(U.vp, false, mul(vp, m)); g.enable(g.BLEND); g.disable(g.DEPTH_TEST); g.drawArrays(g.TRIANGLES, bubble + (scene ? 6 : 0), 6); g.disable(g.BLEND);
           }
+        }
+        function rideX(time) { // away to the right, then back in from the left
+          if (!drove || reduceMotion) return 0; var u = time - drove; if (u < 0) return 0; if (u < 1.3) return 12 * Math.pow(u / 1.3, 2.4); u = clamp((u - 1.5) / 2.3, 0, 1); return -12 * Math.pow(1 - u, 3);
         }
         function towards(v, to, step) { return v < to ? Math.min(to, v + step) : Math.max(to, v - step); }
         function moveTo(host) { // the same picture, in its other place
-          here = host; host.appendChild(stage); if (host !== hosts[0]) { if (!reduceMotion) { zoom = 1.75; yaw = yawTo = 0.62; } else yaw = yawTo = 0.3; wantOpen = open = room = neon = stuff = chat = 1; begun = begun || 1; }
+          here = host; host.appendChild(stage); scene = hosts.indexOf(host); stage.classList.remove("turned"); tip();
+          if (scene) { next = -1; wantOpen = open = room = neon = stuff = chat = 1; begun = begun || 1; if (scene === 1) drove = performance.now() / 1000 - 1.5; }
+          yaw = yawTo = reduceMotion ? [-0.3, 0.38, -0.35][scene] : [-0.5, 0.8, -0.9][scene]; if (scene && !reduceMotion) zoom = 1.3;
         }
         function tick(now) {
-          requestAnimationFrame(tick); var dt = Math.min((now - last) / 1000, 0.1); last = now; if (dead || document.hidden) return;
+          requestAnimationFrame(tick); var dt = Math.min((now - last) / 1000, 0.1); last = now; if (document.hidden) return;
           var H = window.innerHeight, seen = null; hosts.forEach(function (q) { var r = q.getBoundingClientRect(); if (r.bottom > -40 && r.top < H + 40 && r.height) seen = q; });
-          if (!seen) return; if (seen !== here || !stage.parentNode) moveTo(seen); if (!g) return;
+          if (!seen || ((!g || dead) && seen === hosts[2])) return; if (seen !== here) moveTo(seen); if (!g || dead) return;
           var s = begun ? (now - begun) / 1000 : 0;
           if (begun && !reduceMotion) {
             neon = s < 0.35 ? 0 : s < 1.35 && here === hosts[0] && neon < 1 ? (Math.sin(s * 41) * Math.sin(s * 23) > -0.1 ? 0.75 : 0.08) : 1; if (s > 1) room = towards(room, 1, dt * 1.4);
-            if (s > 1.3) open = towards(open, wantOpen, dt / 1.9); stuff = towards(stuff, open >= 1 ? 1 : 0, dt * (open >= 1 ? 0.75 : 3)); chat = towards(chat, stuff >= 1 ? 1 : 0, dt * 3);
+            if (s > 1.3) open = towards(open, wantOpen, dt / (next < 0 && wantOpen ? 1.9 : 0.8)); if (next >= 0 && open <= 0) { sell = next; next = -1; wantOpen = 1; paintPhone(); } stuff = towards(stuff, open >= 1 ? 1 : 0, dt * (open >= 1 ? 0.75 : 3)); chat = towards(chat, stuff >= 1 ? 1 : 0, dt * 3);
           }
           zoom += (1 - zoom) * Math.min(1, dt * 1.1);
-          if (!drag) { if (!reduceMotion && now - touched > 2600) yawTo += ((here === hosts[0] ? -0.12 : 0.12) + Math.sin(now / 2600) * 0.42 - yawTo) * Math.min(1, dt * 0.7); yawTo += spin * dt; spin *= Math.pow(0.02, dt); }
+          if (!drag) { if (!reduceMotion && now - touched > 2600) yawTo += ([-0.12, 0.42, -0.1][scene] + Math.sin(now / 2600) * [0.42, 0.3, 0.45][scene] - yawTo) * Math.min(1, dt * 0.7); yawTo += spin * dt; spin *= Math.pow(0.02, dt); }
           yawTo = clamp(yawTo, -1.12, 1.12); pitTo = clamp(pitTo, 0.015, 0.55); yaw += (yawTo - yaw) * Math.min(1, dt * 9); pit += (pitTo - pit) * Math.min(1, dt * 9);
           draw(now / 1000); drawn = now;
           slow += dt; if (++count >= 40 || slow > 1.2) { var avg = slow / count; slow = count = 0; if (avg > 0.026 && res > 0.55) res = avg > 0.06 ? 0.55 : Math.max(0.55, res * 0.8);
-            else if (avg > 0.085 && ++poor > 1) { dead = true; stage.classList.remove("is3d"); if (gl && window.scrollY < rideTop) { goFlat(); measureAll(); } } } // hopeless: a still drawing is better than a jerky one
+            else if (avg > 0.085 && ++poor > 1) { dead = true; solid(false); if (gl && window.scrollY < rideTop) { goFlat(); measureAll(); } } } // hopeless: a still drawing is better than a jerky one
         }
         // turn it with a finger or the mouse; up and down still scrolls the page on a phone. A tap works the shutter
         cvs.addEventListener("pointerdown", function (e) { drag = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now(), far: 0 }; spin = 0; touched = performance.now(); try { cvs.setPointerCapture(e.pointerId); } catch (x) {} });
@@ -3021,10 +3142,18 @@
         });
         ["pointerup", "pointercancel"].forEach(function (n) { cvs.addEventListener(n, function (e) {
           if (!drag) return; var tap = n === "pointerup" && drag.far < 9 && performance.now() - drag.t < 450; if (performance.now() - touched > 90) spin = 0; drag = null; touched = performance.now(); spin = clamp(spin, -2.5, 2.5);
-          if (tap && begun) { wantOpen = wantOpen ? 0 : 1; if (reduceMotion) { open = room = wantOpen; stuff = chat = wantOpen; } if (sound) sound.note(wantOpen ? 24 : 12); }
+          if (tap && begun) {
+            if (scene === 0) change((next < 0 ? sell : next) + 1); else if (scene === 1) { if (!reduceMotion && performance.now() / 1000 - drove > 3.8) drove = performance.now() / 1000; } else { page = (page + 1) % 3; paintPhone(); }
+            if (sound) sound.note([18, 24, 30][scene]);
+          }
           if (auto) auto.shopT = performance.now() + 6000;
         }); });
-        cvs.addEventListener("webglcontextlost", function (e) { e.preventDefault(); dead = true; stage.classList.remove("is3d"); });
+        function change(k) { // the shutter comes down and goes up again on different goods
+          k = k % 3; all("#sells button").forEach(function (b, i) { b.setAttribute("aria-pressed", String(i === k)); }); if (!g || dead) return;
+          if (reduceMotion) { sell = k; paintPhone(); } else if (k !== sell || next >= 0) { next = k; wantOpen = 0; }
+        }
+        all("#sells button").forEach(function (b, i) { b.addEventListener("click", function () { change(i); if (auto) auto.shopT = performance.now() + 6000; }); });
+        cvs.addEventListener("webglcontextlost", function (e) { e.preventDefault(); dead = true; solid(false); });
         cvs.addEventListener("webglcontextrestored", function () { dead = false; cw = ch = 0; if (!start()) dead = true; });
         start(); if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("40px Gloock"), document.fonts.load('800 40px "Plus Jakarta Sans"')]).then(paint, function () {});
         if (reduceMotion) { begun = wantOpen = open = room = neon = stuff = chat = 1; yaw = yawTo = -0.3; }
@@ -3221,7 +3350,7 @@
       var langBtn = $("langBtn"), words = null, waLinks = all('a[href*="wa.me"][href*="text="]:not(.plan-btn):not(#lastBtn)').map(function (a) { return [a, decodeURIComponent(a.href.split("text=")[1])]; });
       function findWords() { // every piece of text and label that has a Hindi version
         words = [];
-        var skip = "script,style,svg,.want small,.web-too,#heroTitle,#lastLine,#lastDate,#sumDate,#lastBtn,.ruler,.finder,.lang-btn,.count,.ride-end,.in-plan,.ledger-row dl,.ride-stop,.ride-msg", w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
+        var skip = "script,style,svg,.want small,.web-too,#heroTitle,#lastLine,#lastDate,#sumDate,#lastBtn,.ruler,.finder,.lang-btn,.count,.ride-end,.in-plan,.ledger-row dl,.ride-stop,.ride-msg,#stageTip", w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
         while ((n = w.nextNode())) {
           var raw = n.data, en = raw.replace(/\s+/g, " ").trim();
           if (HI[en] && !n.parentNode.closest(skip)) words.push({ node: n, en: raw, hi: raw.match(/^\s*/)[0] + HI[en] + raw.match(/\s*$/)[0] });
