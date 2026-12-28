@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dabu Lane wholesale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600;700&family=Shrikhand&display=swap">
+<style>
+/* Jaipur pink walls, indigo dye, haldi yellow. The printing table is the picture and it works. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14122f);--ink:light-dark(#1b1a4b,#f4f1ff);--soft:light-dark(#54527e,#bcb8e2);--line:light-dark(#d9d6ee,#383466);--pink:#f39a8b;--neel:#23206b;--haldi:#ffc928;--madder:#b2222f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Hind,system-ui,sans-serif;overflow-x:clip;padding-bottom:92px}
+h1,h2,h3{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}h2{font-size:clamp(32px,5vw,50px)}h3{font-size:22px}p{margin:0;max-width:62ch}
+a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--madder);outline-offset:3px}
+.in{max-width:1240px;margin:auto;padding-inline:max(20px,4vw)}.band{padding-block:clamp(52px,7vw,92px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:2px 22px 0;border:0;border-radius:8px;background:var(--neel);color:#fff;font-weight:700;text-decoration:none}.btn:hover{filter:brightness(1.18)}.alt{background:#fff;color:#1b1a4b}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:2px 16px 0;border:2px solid currentColor;border-radius:8px;background:none;font-weight:600}.chips [aria-pressed=true]{background:var(--neel);border-color:var(--neel);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.note{background:#1b1a4b;color:#fff;font-size:14px;text-align:center;padding:9px 16px;max-width:none}
+.hero{background:var(--pink);color:#1b1a4b}
+.top{display:flex;align-items:center;gap:26px;padding-block:20px}.logo{font:400 28px/1 Shrikhand,serif;text-decoration:none;margin-right:auto}
+.top nav{display:flex;gap:24px}.top nav a{font-weight:700;text-decoration:none}.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.lead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px 60px;align-items:end;padding-block:18px 30px}
+.lead h1{font-size:clamp(40px,6vw,74px)}.lead p{font-size:19px}
+.table{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);background:#fff;border-radius:14px 14px 0 0;overflow:hidden}
+.cloth{position:relative;background:#fff}.cloth canvas{display:block;width:100%;height:clamp(300px,42vw,500px);cursor:none;touch-action:manipulation}
+.ghost{position:absolute;pointer-events:none;width:92px;height:92px;margin:-46px;border-radius:12px;background:#9c6237;border:5px solid #7b4826;display:none;opacity:.92}.ghost svg{width:100%;height:100%}
+.wear{background:var(--haldi)}.wear svg{display:block;width:100%;height:100%;max-height:500px}
+.tools{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px 34px;padding:18px 20px;background:#1b1a4b;color:#fff;align-items:center}
+.tools .chips button{padding:0;width:52px;height:52px;border-color:#7470b8}.tools .chips svg{width:38px;height:38px;display:block;margin:auto}.tools .chips [aria-pressed=true]{background:#fff;color:#1b1a4b;border-color:#fff}
+.tools .ink button{border-radius:50%;width:44px;height:44px;border:3px solid #fff}.tools .ink [aria-pressed=true]{background:var(--c);outline:3px solid var(--haldi);outline-offset:3px}
+.tools .act button{width:auto;padding:0 16px;height:48px}
+@media(max-width:820px){.top nav{display:none}.lead,.table{grid-template-columns:1fr}.wear svg{max-height:340px}}
+</style>
+<p class="note">Sample website by Growvia Digital. The brand, designs and prices are made up.</p>
+<main id="top">
+<section class="hero"><div class="in">
+<header class="top"><a class="logo" href="#top">Dabu Lane</a><nav aria-label="Main"><a href="#designs">Designs</a><a href="#rates">Bulk rates</a><a href="#how">How to order</a></nav></header>
+<div class="lead"><h1>Block-print kurtis for your shop, from Jaipur</h1><p>Order from 24 pieces and mix any designs. Stamp the cloth below to see how a print looks when it is worn.</p></div>
+<div class="table">
+<div class="cloth"><canvas id="cloth" role="img" aria-label="Printing table. Click to stamp a block print."></canvas><div class="ghost" id="ghost"></div></div>
+<div class="wear" id="wear"></div>
+<div class="tools"><div class="chips" id="blocks" role="group" aria-label="Wooden block"></div><div class="chips ink" id="inks" role="group" aria-label="Dye colour"></div><div class="chips act"><button id="fillb">Print whole cloth</button><button id="undo">Undo</button><button id="clear">New cloth</button></div></div>
+</div></div></section>
+
+<style>
+.dh{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 20px}
+.d .pic{border-radius:10px;overflow:hidden}.d svg{display:block;width:100%;height:auto}.d h3{margin-top:12px}.d p{color:var(--soft)}
+.d .r{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}.d .r b{font-size:21px}
+.step{display:flex;align-items:center;border:2px solid var(--line);border-radius:8px}.step button{width:44px;height:44px;border:0;background:none;font-size:22px}.step span{min-width:26px;text-align:center;font-weight:700}
+.d.on .step{border-color:var(--madder)}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}.d .r{flex-direction:column;align-items:stretch}.step{justify-content:space-between}}
+</style>
+<section class="band" id="designs"><div class="in">
+<div class="dh"><div><h2>Pick your designs</h2><p style="margin-top:10px">One set is 6 pieces, one each of S, M, L, XL, XXL and 3XL.</p></div><div class="chips" id="filt" role="group" aria-label="Filter by dye"></div></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.rates{background:var(--neel);color:#fff}.rates .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px)}
+.rates label{display:block;font-weight:700;margin-top:26px}.rates input{width:100%;height:44px;accent-color:var(--haldi)}
+.big{font:400 clamp(54px,8vw,88px)/1 Shrikhand,serif;color:var(--haldi)}
+.rb{display:flex;flex-direction:column;gap:14px;justify-content:center}.rb div{display:grid;grid-template-columns:130px 1fr;align-items:center;gap:14px}
+.rb i{display:block;height:46px;background:#4b47a3;border-radius:0 8px 8px 0;font-style:normal;font-weight:700;padding:11px 14px;white-space:nowrap}.rb .on i{background:var(--haldi);color:#1b1a4b}
+@media(max-width:820px){.rates .in{grid-template-columns:1fr}.rb div{grid-template-columns:104px 1fr}}
+</style>
+<section class="band rates" id="rates"><div class="in">
+<div><h2>Bigger orders cost less per piece</h2><label for="pcs">Pieces in one order: <output id="oPcs" for="pcs"></output></label><input id="pcs" type="range" min="24" max="300" step="6" value="96"><p class="big" id="save" aria-live="polite"></p><p id="saveT"></p></div>
+<div class="rb" id="rb"></div>
+</div></section>
+
+<style>
+.how{background:var(--haldi);color:#1b1a4b}.how ol{margin:34px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.how li{border-top:6px solid #1b1a4b;padding-top:14px}.how li p{margin-top:6px}
+@media(max-width:820px){.how ol{grid-template-columns:1fr 1fr}}@media(max-width:480px){.how ol{grid-template-columns:1fr}}
+</style>
+<section class="band how" id="how"><div class="in"><h2>How a bulk order works</h2>
+<ol><li><h3>Choose sets</h3><p>Add sets of any design until you reach 24 pieces.</p></li><li><h3>Send the list</h3><p>Copy your order and send it to us on WhatsApp.</p></li><li><h3>Pay the advance</h3><p>We confirm stock first. Then you pay half.</p></li><li><h3>Get your parcel</h3><p>You pay the rest before dispatch and get a tracking number.</p></li></ol>
+</div></section>
+
+<style>
+.made{background:var(--madder);color:#fff}.made .in{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:center;justify-content:space-between;padding-block:34px}
+.bar{position:fixed;inset:auto 0 0;z-index:9;background:#1b1a4b;color:#fff;border-top:4px solid var(--haldi)}
+.bar .in{display:grid;grid-template-columns:auto 1fr auto;gap:8px 28px;align-items:center;padding-block:12px}.bar b{font-size:22px;white-space:nowrap}
+.prog{height:12px;border-radius:9px;background:#4b47a3;overflow:hidden}.prog i{display:block;height:100%;background:var(--haldi);transition:width .3s}.bar small{font-size:14px}
+@media(max-width:620px){.bar .in{grid-template-columns:1fr auto}.bar .mid{grid-column:1/-1;grid-row:2}.bar b{font-size:18px}}
+</style>
+</main>
+<div class="made"><div class="in"><p><b>Want a wholesale website like this?</b> Growvia Digital designs and builds them.</p><a class="btn alt" href="https://wa.me/917275198910" target="_blank" rel="noopener">WhatsApp 72751 98910</a></div></div>
+<aside class="bar" aria-label="Your order"><div class="in"><b id="tot"></b><div class="mid"><div class="prog"><i id="prog"></i></div><small id="msg" aria-live="polite"></small></div><button class="btn alt" id="copy">Copy order</button></div></aside>
+
+<script>
+{
+const $=i=>document.getElementById(i),R=n=>'₹'+Math.round(n).toLocaleString('en-IN'),still=matchMedia('(prefers-reduced-motion: reduce)');
+/* blocks are plain path data, so one drawing serves the stamp, the button and the print */
+const BL={buta:['Buta','M50 92C22 90 12 64 24 44C33 28 54 28 56 12C74 20 86 44 80 66C76 82 66 92 50 92ZM50 80C36 78 30 64 36 52C42 42 56 42 60 32C70 44 72 58 67 68C64 76 58 80 50 80Z','M61 38C54 48 50 60 50 76C54 66 60 58 63 50C64 45 63 41 61 38ZM46 74C41 70 38 64 40 56C45 60 47 66 46 74ZM55 74C60 72 64 66 64 58C58 61 55 67 55 74ZM10 90a4 4 0 1 0 .1 0M86 90a4 4 0 1 0 .1 0'],
+phool:['Phool','M50 40C38 26 42 10 50 4C58 10 62 26 50 40M60 47C64 29 80 24 88 28C89 37 78 50 60 47M57 58C75 58 84 72 82 81C73 83 59 76 57 58M43 58C41 76 27 83 18 81C16 72 25 58 43 58M40 47C22 50 11 37 12 28C20 24 36 29 40 47','M50 42a8 8 0 1 0 .1 0'],
+kamal:['Kamal','M50 88C46 66 30 62 14 64C20 46 34 44 42 50C36 34 42 18 50 8C58 18 64 34 58 50C66 44 80 46 86 64C70 62 54 66 50 88','M50 30a4 4 0 1 0 .1 0M28 82a4 4 0 1 0 .1 0M72 82a4 4 0 1 0 .1 0'],
+jaal:['Jaal','M50 4L96 50L50 96L4 50ZM50 16L16 50L50 84L84 50Z','M50 34C42 42 42 58 50 66C58 58 58 42 50 34M34 50a4 4 0 1 0 .1 0M66 50a4 4 0 1 0 .1 0'],
+leher:['Leher','M0 34C16 14 34 14 50 34C66 54 84 54 100 34V46C84 66 66 66 50 46C34 26 16 26 0 46ZM0 66C16 46 34 46 50 66C66 86 84 86 100 66V74C84 94 66 94 50 74C34 54 16 54 0 74Z','M25 80a4 4 0 1 0 .1 0M75 20a4 4 0 1 0 .1 0']};
+const IN={madder:['Madder red','#b2222f'],neel:['Indigo','#23308f'],syahi:['Black','#1d1a24'],leaf:['Leaf green','#2f6b3c'],haldi:['Haldi yellow','#e2a100'],rani:['Rani pink','#cf1d74']};
+const icon=(b,c='currentColor')=>`<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="${c}" fill-rule="evenodd" d="${BL[b][1]}"/><path fill="${c}" d="${BL[b][2]}"/></svg>`;
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+/* a stamp has dry specks, like real block print */
+const stamp=(b,ink,s,dp)=>{const c=document.createElement('canvas');c.width=c.height=s*dp;const x=c.getContext('2d');x.scale(s*dp/100,s*dp/100);x.fillStyle=IN[ink][1];x.fill(new Path2D(BL[b][1]),'evenodd');x.fill(new Path2D(BL[b][2]));x.globalCompositeOperation='destination-out';for(let i=0;i<70;i++){x.globalAlpha=.25+rnd()*.5;x.beginPath();x.arc(rnd()*100,rnd()*100,.5+rnd()*1.3,0,7);x.fill()}return c};
+let uid=0;
+const CUT={straight:'M112 58C122 60 128 55 133 48C140 66 160 66 167 48C172 55 178 60 188 58C196 78 197 100 196 124L208 340C170 350 130 350 92 340L104 124C103 100 104 78 112 58Z',flare:'M112 58C122 60 128 55 133 48C140 66 160 66 167 48C172 55 178 60 188 58C196 78 196 100 192 134L191 156C216 220 238 290 250 340C186 364 114 364 50 340C62 290 84 220 109 156L108 134C104 100 104 78 112 58Z'};
+const kurti=(url,base,trim,cut,bg,w=300,h=430)=>{const k='k'+(++uid),hg=bg==='#23206b'?'#fff':'#1b1a4b',B=CUT[cut],S='M112 58C96 66 88 82 83 104L66 176C74 184 86 186 93 184L107 132ZM188 58C204 66 212 82 217 104L234 176C226 184 214 186 207 184L193 132Z',hy=cut==='flare'?340:340;
+ return `<svg viewBox="0 0 300 430" preserveAspectRatio="xMidYMid ${bg?'slice':'meet'}" role="img" aria-label="Printed kurti"><defs><clipPath id="${k}"><path d="${B}"/></clipPath><clipPath id="${k}s"><path d="${S}"/></clipPath><linearGradient id="${k}g"><stop offset="0" stop-color="#14122f" stop-opacity=".26"/><stop offset=".32" stop-color="#fff" stop-opacity=".2"/><stop offset=".65" stop-color="#14122f" stop-opacity="0"/><stop offset="1" stop-color="#14122f" stop-opacity=".28"/></linearGradient></defs>${bg?`<rect x="-200" width="700" height="430" fill="${bg}"/>`:''}
+<path d="M150 34C150 22 164 24 162 14C160 5 147 7 148 16" fill="none" stroke="${hg}" stroke-width="3" stroke-linecap="round"/><path d="M116 62L150 36L184 62" fill="none" stroke="${hg}" stroke-width="4"/>
+<path d="M114 326L108 412C120 417 134 417 143 412L149 340L157 412C166 417 180 417 192 412L186 326Z" fill="${trim}"/>
+<path d="${S}" fill="${base}"/><g clip-path="url(#${k}s)"><image href="${url}" width="300" height="430" preserveAspectRatio="xMidYMid slice"/><rect width="300" height="430" fill="#14122f" opacity=".1"/><path d="M60 166L98 176L94 190L56 184ZM240 166L202 176L206 190L244 184Z" fill="${trim}"/></g>
+<path d="${B}" fill="${base}"/><g clip-path="url(#${k})"><image href="${url}" width="300" height="430" preserveAspectRatio="xMidYMid slice"/><path d="M30 ${hy-16}Q150 ${hy+(cut==='flare'?14:4)} 270 ${hy-16}V400H30Z" fill="${trim}"/><path d="M128 50C136 78 164 78 172 50L178 56C168 90 156 88 154 92V150H146V92C144 88 132 90 122 56Z" fill="${trim}"/><g fill="#fff"><circle cx="150" cy="104" r="1.8"/><circle cx="150" cy="118" r="1.8"/><circle cx="150" cy="132" r="1.8"/></g><rect width="300" height="430" fill="url(#${k}g)"/><g fill="#14122f" opacity=".09"><path d="M120 170C114 240 104 300 98 380H114C118 300 124 240 120 170M180 170C186 240 196 300 202 380H186C182 300 176 240 180 170M140 200C138 260 132 320 130 380H141C143 320 144 260 140 200"/></g></g></svg>`};
+
+/* printing table */
+let blk='buta',ink='madder',marks=[],timer=0;const cv=$('cloth'),cx=cv.getContext('2d'),SZ=64;let W=0,H=0,dp=1;const cache={};
+const st=(b,i)=>cache[b+i]||(cache[b+i]=stamp(b,i,SZ,2));
+const base=()=>{cx.setTransform(dp,0,0,dp,0,0);cx.fillStyle='#fffdf8';cx.fillRect(0,0,W,H);cx.strokeStyle='#23206b0b';cx.lineWidth=1;cx.beginPath();for(let x=0;x<W;x+=4){cx.moveTo(x+.5,0);cx.lineTo(x+.5,H)}for(let y=0;y<H;y+=4){cx.moveTo(0,y+.5);cx.lineTo(W,y+.5)}cx.stroke()};
+const put=m=>{cx.save();cx.translate(m.x,m.y);cx.rotate(m.r);cx.globalAlpha=.94;cx.drawImage(st(m.b,m.i),-SZ/2,-SZ/2,SZ,SZ);cx.restore()};
+const draw=()=>{base();marks.forEach(put);wear()};
+/* the kurti wears a tile made from what is on the table */
+let wq=0;const wear=()=>{if(wq)return;wq=requestAnimationFrame(()=>{wq=0;const c=document.createElement('canvas');c.width=600;c.height=860;const x=c.getContext('2d'),s=.62*600/300*.74,tw=W*s,th=H*s;if(tw>0)for(let y=0;y<860;y+=th)for(let q=0;q<600;q+=tw)x.drawImage(cv,q,y,tw+1,th+1);const last=marks[marks.length-1]?.i||ink;$('wear').innerHTML=kurti(c.toDataURL('image/jpeg',.85),'#fffdf8',IN[last][1],'flare','')})};
+const seedCloth=()=>{marks=[];const nx=Math.max(3,Math.round(W/84)),ny=Math.max(3,Math.round(H/84));for(let j=0;j<ny;j++)for(let i=0;i<nx*.62;i++)marks.push({x:(i+.5+(j%2)*.5)*W/nx,y:(j+.5)*H/ny,r:(rnd()-.5)*.05,b:(i+j)%2?'phool':'buta',i:(i+j)%2?'neel':'madder'})};
+let first=true;const tro=new ResizeObserver(()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||(w===W&&h===H))return;const ox=W,oy=H;W=w;H=h;dp=Math.min(devicePixelRatio||1,2);cv.width=W*dp;cv.height=H*dp;if(first){seedCloth();first=false}else marks.forEach(m=>{m.x*=W/ox;m.y*=H/oy});draw()});tro.observe(cv);
+const gh=$('ghost'),gi=()=>{gh.innerHTML=icon(blk,'#f0d3b6')};gi();
+cv.onpointermove=e=>{if(e.pointerType==='touch')return;const r=cv.getBoundingClientRect();gh.style.display='block';gh.style.left=e.clientX-r.left+'px';gh.style.top=e.clientY-r.top+'px'};cv.onpointerleave=()=>gh.style.display='none';
+const stop=()=>{clearInterval(timer);timer=0};
+cv.onclick=e=>{stop();const r=cv.getBoundingClientRect(),m={x:e.clientX-r.left,y:e.clientY-r.top,r:(rnd()-.5)*.08,b:blk,i:ink};marks.push(m);put(m);wear();if(!still.matches)gh.animate([{transform:'scale(1)'},{transform:'scale(.86)'},{transform:'scale(1)'}],160)};
+const tools=()=>{$('blocks').innerHTML=Object.keys(BL).map(b=>`<button data-b="${b}" aria-label="${BL[b][0]} block" aria-pressed="${b===blk}">${icon(b)}</button>`).join('');$('inks').innerHTML=Object.entries(IN).map(([k,v])=>`<button data-i="${k}" style="--c:${v[1]};background:${v[1]}" aria-label="${v[0]}" aria-pressed="${k===ink}"></button>`).join('')};tools();
+$('blocks').onclick=e=>{const b=e.target.closest('button');if(b){blk=b.dataset.b;tools();gi();$('blocks').querySelector('[aria-pressed=true]').focus()}};$('inks').onclick=e=>{const b=e.target.closest('button');if(b){ink=b.dataset.i;tools();$('inks').querySelector('[aria-pressed=true]').focus()}};
+$('undo').onclick=()=>{stop();marks.pop();draw()};$('clear').onclick=()=>{stop();marks=[];draw()};
+$('fillb').onclick=()=>{stop();marks=[];draw();const g=blk==='jaal'?66:blk==='leher'?64:78,nx=Math.ceil(W/g)+1,ny=Math.ceil(H/g)+1,l=[];for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)l.push({x:i*g+(blk==='jaal'||blk==='leher'?0:(j%2)*g/2),y:j*g+g/2,r:(rnd()-.5)*.03,b:blk,i:ink});if(still.matches){marks=l;draw();return}let n=0;timer=setInterval(()=>{for(let q=0;q<2&&n<l.length;q++){marks.push(l[n]);put(l[n++])}wear();if(n>=l.length)stop()},34)};
+
+/* designs */
+const G=[['Hawa','buta','madder','#fff8ec','straight',520],['Amer','phool','neel','#ffffff','flare',640],['Bapu Bazaar','kamal','rani','#fff3d6','flare',610],['Sanganer','jaal','leaf','#f8fbf1','straight',540],['Nahargarh','leher','neel','#e6eeff','straight',495],['Johari','buta','syahi','#ffd25c','flare',660],['Bagru','kamal','syahi','#f2dfc4','straight',560],['Chandpol','phool','madder','#ffd9d6','flare',630]].map((g,i)=>({i,n:g[0],b:g[1],k:g[2],bg:g[3],cut:g[4],p:g[5],q:i===1?1:i===2?1:0}));
+const print=g=>{const c=document.createElement('canvas');c.width=420;c.height=602;const x=c.getContext('2d'),s=g.b==='jaal'?46:g.b==='leher'?44:42,gap=g.b==='jaal'||g.b==='leher'?s:s*1.32,t=stamp(g.b,g.k,s,2);x.fillStyle=g.bg;x.fillRect(0,0,420,602);for(let j=0;j*gap<620;j++)for(let i=-1;i*gap<440;i++)x.drawImage(t,i*gap+(gap===s?0:(j%2)*gap/2),j*gap,s,s);return c.toDataURL('image/jpeg',.86)};
+G.forEach(g=>g.svg=kurti(print(g),g.bg,IN[g.k][1],g.cut,['#ffc928','#f39a8b','#23206b','#f39a8b','#ffc928','#b2222f','#f39a8b','#ffc928'][g.i]));
+let dye='all';const grid=()=>{$('grid').innerHTML=G.filter(g=>dye==='all'||g.k===dye).map(g=>`<article class="d ${g.q?'on':''}"><div class="pic">${g.svg}</div><h3>${g.n}</h3><p>${BL[g.b][0]} print, ${IN[g.k][0].toLowerCase()}</p><div class="r"><b>${R(g.p)}</b><div class="step" role="group" aria-label="Sets of ${g.n}"><button data-i="${g.i}" data-d="-1" aria-label="Remove a set">−</button><span>${g.q}</span><button data-i="${g.i}" data-d="1" aria-label="Add a set">+</button></div></div></article>`).join('')};
+const filt=()=>{const ks=[...new Set(G.map(g=>g.k))];$('filt').innerHTML=[['all','All dyes'],...ks.map(k=>[k,IN[k][0]])].map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===dye}">${n}</button>`).join('')};filt();grid();
+$('filt').onclick=e=>{const b=e.target.closest('button');if(b){dye=b.dataset.k;filt();grid();$('filt').querySelector('[aria-pressed=true]').focus()}};
+const TR=[[24,0],[60,5],[120,9],[240,13]],tier=n=>TR.filter(t=>n>=t[0]).pop();
+const sum=()=>{const n=G.reduce((a,g)=>a+g.q*6,0),v=G.reduce((a,g)=>a+g.q*6*g.p,0),t=tier(n)||[0,0],nx=TR.find(t=>n<t[0]);$('tot').textContent=`${n} pieces, ${R(v*(1-t[1]/100))}`;$('prog').style.width=(nx?Math.min(100,n/nx[0]*100):100)+'%';$('msg').textContent=!nx?'You have the best rate, 13% off. GST and delivery are extra.':nx[1]?`${nx[0]-n} more pieces for ${nx[1]}% off. GST and delivery are extra.`:`Add ${nx[0]-n} more pieces to reach the 24-piece minimum.`};sum();
+$('grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=G[b.dataset.i];g.q=Math.max(0,g.q+ +b.dataset.d);grid();sum();$('grid').querySelector(`[data-i="${g.i}"][data-d="${b.dataset.d}"]`).focus()};
+$('copy').onclick=async()=>{const l=G.filter(g=>g.q);if(!l.length){$('msg').textContent='Add a set first.';return}try{await navigator.clipboard.writeText('Hello Dabu Lane, my order:\n'+l.map(g=>`${g.n}: ${g.q} set${g.q>1?'s':''} (${g.q*6} pieces)`).join('\n')+'\n'+$('tot').textContent);$('msg').textContent='Order copied. Paste it in WhatsApp.'}catch{$('msg').textContent='Copying is blocked in this browser.'}};
+
+/* bulk rates, on a 600 rupee kurti */
+const rate=()=>{const n=+$('pcs').value,t=tier(n);$('oPcs').textContent=n;$('save').textContent=t[1]?R(n*600*t[1]/100):R(n*600);$('saveT').textContent=t[1]?`saved on ${n} kurtis at ₹600 each. You pay ${R(n*600*(1-t[1]/100))}.`:`for ${n} kurtis at ₹600 each. The first discount starts at 60 pieces.`;$('rb').innerHTML=TR.map((r,i)=>`<div class="${r===t?'on':''}"><span>${r[0]}${TR[i+1]?' to '+(TR[i+1][0]-1):' or more'}</span><i style="width:${100-r[1]*3.2}%">${R(600*(1-r[1]/100))} each</i></div>`).join('')};
+$('pcs').addEventListener('input',rate);rate();
+}
+</script>
+</body>
+</html>

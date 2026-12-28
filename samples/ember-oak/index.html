@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+  <title>Ember &amp; Oak — Specialty Coffee House</title>
+    <meta name="description" content="Small-batch roasted coffee, house-baked pastry and slow mornings at Ember &amp; Oak.">
+  <meta name="theme-color" content="#17100c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2317100c'/%3E%3Ctext x='32' y='43' font-family='serif' font-size='32' text-anchor='middle' fill='%23c9a26b'%3EE%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="assets/img/hero.jpg" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+<p style="margin:0;padding:9px 16px;max-width:none;position:relative;z-index:30;background:#14060a;color:#fff;font:14px/1.5 system-ui,sans-serif;text-align:center">Sample website by Growvia Digital. The café, prices and reviews are made up.</p>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top">Ember <span>&amp;</span> Oak</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
+  <nav class="links" id="links" aria-label="Primary">
+    <a href="#story">Our Story</a>
+    <a href="#menu">Menu</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#visit">Visit</a>
+    <a class="btn btn-small" href="#reserve">Reserve a Table</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="eyebrow">Specialty Coffee House · Est. 2016</p>
+      <h1>Slow mornings,<br><em>beautifully poured.</em></h1>
+      <p class="lead">Single-origin beans roasted in small batches, pastry baked before sunrise, and a room made for lingering.</p>
+      <div class="actions">
+        <a class="btn" href="#menu">Explore the Menu</a>
+        <a class="btn btn-ghost" href="#reserve">Book a Table</a>
+      </div>
+    </div>
+    <a class="scroll" href="#story" aria-label="Scroll to our story"><span></span></a>
+  </section>
+
+  <div class="strip">
+    <ul>
+      <li>Single-origin beans</li><li>Roasted in-house</li><li>Baked every morning</li><li>Oat &amp; almond milk</li><li>Free Wi-Fi</li>
+    </ul>
+  </div>
+
+  <section class="section story" id="story">
+    <div class="story-media reveal">
+      <img src="assets/img/story.jpg" alt="Barista pouring water over a filter coffee" loading="lazy">
+      <img class="inset" src="assets/img/story-small.jpg" alt="Milk being poured into latte art" loading="lazy">
+    </div>
+    <div class="story-text reveal">
+      <p class="eyebrow">Our Story</p>
+      <h2>Coffee worth <em>slowing down</em> for</h2>
+      <p>Ember &amp; Oak began with one roaster, two stools and a stubborn belief that a good cup should never be rushed. We work directly with growers, roast twice a week, and brew each order by hand.</p>
+      <p>Come for the pour-over, stay for the warm cardamom buns and the corner seat by the window.</p>
+      <dl class="stats">
+        <div><dt>8</dt><dd>Partner farms</dd></div>
+        <div><dt>24</dt><dd>Hour cold brew</dd></div>
+        <div><dt>40</dt><dd>Seats indoors &amp; out</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section signature">
+    <header class="section-head reveal">
+      <p class="eyebrow">House Favourites</p>
+      <h2>The signatures</h2>
+    </header>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="card-img"><img src="assets/img/sig-latte.jpg" alt="Flat white with leaf latte art" loading="lazy"></div>
+        <h3>Oak Flat White</h3>
+        <p>Double ristretto, velvet milk, a whisper of smoked honey.</p>
+        <span class="price">₹260</span>
+      </article>
+      <article class="card reveal">
+        <div class="card-img"><img src="assets/img/sig-iced.jpg" alt="Iced coffee with milk in a glass" loading="lazy"></div>
+        <h3>Ember Cold Brew</h3>
+        <p>Steeped for 24 hours, finished with jaggery cream.</p>
+        <span class="price">₹290</span>
+      </article>
+      <article class="card reveal">
+        <div class="card-img"><img src="assets/img/sig-croissant.jpg" alt="Croissants dusted with sugar" loading="lazy"></div>
+        <h3>Butter Croissant</h3>
+        <p>Three days of lamination, baked fresh at 6 am.</p>
+        <span class="price">₹220</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="section menu" id="menu">
+    <header class="section-head reveal">
+      <p class="eyebrow">The Menu</p>
+      <h2>Brewed, baked &amp; plated</h2>
+    </header>
+    <div class="tabs reveal" role="tablist" aria-label="Menu categories">
+      <button role="tab" id="tab-coffee" aria-controls="p-coffee" aria-selected="true">Coffee</button>
+      <button role="tab" id="tab-cold" aria-controls="p-cold" aria-selected="false" tabindex="-1">Cold &amp; Tea</button>
+      <button role="tab" id="tab-kitchen" aria-controls="p-kitchen" aria-selected="false" tabindex="-1">Kitchen</button>
+      <button role="tab" id="tab-bakery" aria-controls="p-bakery" aria-selected="false" tabindex="-1">Bakery</button>
+    </div>
+
+    <ul class="menu-list" id="p-coffee" role="tabpanel" aria-labelledby="tab-coffee">
+      <li><h3>Espresso</h3><b>₹160</b><p>Dark chocolate, orange peel</p></li>
+      <li><h3>Cortado</h3><b>₹200</b><p>Equal parts espresso and warm milk</p></li>
+      <li><h3>Cappuccino</h3><b>₹240</b><p>Classic, with a dense microfoam</p></li>
+      <li><h3>Oak Flat White</h3><b>₹260</b><p>Double ristretto, smoked honey</p></li>
+      <li><h3>Hand Pour-over</h3><b>₹320</b><p>Rotating single origin</p></li>
+      <li><h3>South Indian Filter</h3><b>₹180</b><p>Chicory blend, served in brass</p></li>
+    </ul>
+    <ul class="menu-list" id="p-cold" role="tabpanel" aria-labelledby="tab-cold" hidden>
+      <li><h3>Ember Cold Brew</h3><b>₹290</b><p>24-hour steep, jaggery cream</p></li>
+      <li><h3>Iced Latte</h3><b>₹270</b><p>Espresso over cold milk</p></li>
+      <li><h3>Espresso Tonic</h3><b>₹280</b><p>Citrus, tonic, double shot</p></li>
+      <li><h3>Ceremonial Matcha</h3><b>₹320</b><p>Hot or iced</p></li>
+      <li><h3>Masala Chai</h3><b>₹150</b><p>Fresh ginger and green cardamom</p></li>
+      <li><h3>Peach Iced Tea</h3><b>₹220</b><p>Cold-steeped black tea</p></li>
+    </ul>
+    <ul class="menu-list" id="p-kitchen" role="tabpanel" aria-labelledby="tab-kitchen" hidden>
+      <li><h3>Smashed Avocado Toast</h3><b>₹380</b><p>Sourdough, fried egg, chilli flakes</p></li>
+      <li><h3>Truffle Mushroom Melt</h3><b>₹420</b><p>Gruyère, thyme, brioche</p></li>
+      <li><h3>Burrata &amp; Tomato</h3><b>₹460</b><p>Basil oil, toasted focaccia</p></li>
+      <li><h3>Shakshuka</h3><b>₹390</b><p>Slow tomato, two eggs, feta</p></li>
+    </ul>
+    <ul class="menu-list" id="p-bakery" role="tabpanel" aria-labelledby="tab-bakery" hidden>
+      <li><h3>Butter Croissant</h3><b>₹220</b><p>Three-day lamination</p></li>
+      <li><h3>Cardamom Bun</h3><b>₹190</b><p>Brown sugar glaze</p></li>
+      <li><h3>Dark Chocolate Cake</h3><b>₹340</b><p>70% cacao ganache</p></li>
+      <li><h3>Basque Cheesecake</h3><b>₹360</b><p>Burnt top, soft centre</p></li>
+    </ul>
+    <p class="note">Prices inclusive of taxes. Please tell us about any allergies.</p>
+  </section>
+
+  <section class="band">
+    <blockquote class="reveal">
+      <p>“We don't serve coffee fast.<br>We serve it <em>right</em>.”</p>
+      <cite>— The Ember &amp; Oak roasting team</cite>
+    </blockquote>
+  </section>
+
+  <section class="section gallery" id="gallery">
+    <header class="section-head reveal">
+      <p class="eyebrow">Gallery</p>
+      <h2>Inside the house</h2>
+    </header>
+    <div class="grid">
+      <button class="tile wide reveal"><img src="assets/img/g-counter.jpg" alt="The coffee counter with warm pendant lights" loading="lazy"></button>
+      <button class="tile tall reveal"><img src="assets/img/g-cups.jpg" alt="Cappuccinos lined up among plants" loading="lazy"></button>
+      <button class="tile reveal"><img src="assets/img/g-toast.jpg" alt="Egg and avocado toast" loading="lazy"></button>
+      <button class="tile reveal"><img src="assets/img/g-garden.jpg" alt="Leafy indoor garden seating" loading="lazy"></button>
+      <button class="tile reveal"><img src="assets/img/g-cake.jpg" alt="Chocolate drip cake" loading="lazy"></button>
+      <button class="tile reveal"><img src="assets/img/g-window.jpg" alt="Window table with a French press" loading="lazy"></button>
+    </div>
+  </section>
+
+  <section class="section reviews">
+    <header class="section-head reveal">
+      <p class="eyebrow">Kind Words</p>
+      <h2>From our regulars</h2>
+    </header>
+    <div class="quotes">
+      <figure class="reveal"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>The pour-over ruined every other coffee for me. The window seat is my second office.</blockquote><figcaption>Sample review · Regular guest</figcaption></figure>
+      <figure class="reveal"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>Warm, unhurried and genuinely beautiful. The cardamom bun alone is worth the drive.</blockquote><figcaption>Sample review · Weekend visitor</figcaption></figure>
+      <figure class="reveal"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>We booked a birthday brunch here. Thoughtful service from start to finish.</blockquote><figcaption>Sample review · Private booking</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="section reserve" id="reserve">
+    <div class="reserve-card reveal">
+      <p class="eyebrow">Reservations</p>
+      <h2>Save your seat</h2>
+      <p>Tell us when you're coming and we'll keep a table warm.</p>
+      <form id="form">
+        <label>Name<input id="f-name" name="name" type="text" autocomplete="name" required></label>
+        <label>Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel" pattern="[0-9+\-\s]{7,16}" title="7 to 16 digits" required></label>
+        <label>Date<input id="f-date" name="date" type="date" required></label>
+        <label>Time<input id="f-time" name="time" type="time" min="07:00" max="22:00" required></label>
+        <label class="full">Guests
+          <select id="f-guests" name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select>
+        </label>
+        <button class="btn full" type="submit">Request Reservation</button>
+        <p class="form-msg full" id="msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section visit" id="visit">
+    <div class="reveal">
+      <p class="eyebrow">Visit</p>
+      <h2>Find us</h2>
+      <address>12 Linden Lane, Old Town<br>Your City 000000<br><br><a href="tel:+910000000000">+91 00000 00000</a><br><a href="mailto:hello@emberandoak.example">hello@emberandoak.example</a></address>
+    </div>
+    <div class="reveal">
+      <h3>Opening hours</h3>
+      <table>
+        <tr><th scope="row">Monday – Thursday</th><td>7 am – 10 pm</td></tr>
+        <tr><th scope="row">Friday – Saturday</th><td>7 am – 11 pm</td></tr>
+        <tr><th scope="row">Sunday</th><td>8 am – 10 pm</td></tr>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a class="logo" href="#top">Ember <span>&amp;</span> Oak</a>
+  <p>Coffee, slowly.</p>
+  <small>© <span id="year">2026</span> Ember &amp; Oak · Concept website for demonstration</small>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+  <button class="close" aria-label="Close">×</button>
+  <img alt="">
+</dialog>
+
+<!-- Keeps typed form values when the hosted preview updates -->
+</body>
+</html>

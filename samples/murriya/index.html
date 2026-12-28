@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Murriya chikankari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Mulish:wght@400;600;700&display=swap">
+<style>
+/* Neel blue is the washable ink used to print chikankari patterns. It is the brand ground; white thread is the drawing. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1433);--ink:light-dark(#0f1a42,#eef2ff);--soft:light-dark(#46507a,#b4bde2);--line:light-dark(#cdd6f3,#2c386d);--tile:light-dark(#eaf0ff,#17214c);--neel:#3450b4;--deep:#1d2f7c;--rose:#ffb8c9}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Mulish,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Italiana,Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}h2{font-size:clamp(34px,5vw,52px)}h3{font-size:25px}p{margin:0;max-width:62ch}
+a{color:inherit}button,select,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.in{max-width:1240px;margin:auto;padding-inline:max(20px,4vw)}.band{padding-block:clamp(56px,8vw,104px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:1px solid currentColor;border-radius:2px;background:none;font-weight:700;text-decoration:none;transition:transform .2s}.btn:hover{transform:translateY(-2px)}
+.fill{background:#fff;color:var(--deep);border-color:#fff}.dark{background:var(--deep);color:#fff;border-color:var(--deep)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:99px;background:none}.chips [aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.sw{width:44px;height:44px;border-radius:50%;border:1px solid #8893bd;padding:0}.sw[aria-pressed=true]{outline:3px solid var(--rose);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.note{background:#0f1a42;color:#fff;font-size:14px;text-align:center;padding:9px 16px}
+.top{position:sticky;top:0;z-index:20;background:var(--neel);color:#fff}
+.top .in{display:flex;align-items:center;gap:28px;height:66px}
+.logo{font:400 30px/1 Italiana,serif;text-decoration:none;margin-right:auto}
+.top nav{display:flex;gap:26px}.top nav a{text-decoration:none;font-weight:600}.top nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.bagbtn{min-height:44px;padding:0 18px;border:1px solid #fff;background:none;border-radius:99px;font-weight:700}
+@media(max-width:820px){.top nav{display:none}}
+</style>
+<p class="note" style="max-width:none">Sample website by Growvia Digital. The brand, products and prices are made up.</p>
+<header class="top"><div class="in">
+<a class="logo" href="#top">Murriya</a>
+<nav aria-label="Main"><a href="#shop">Shop</a><a href="#studio">Design yours</a><a href="#stitches">Stitches</a><a href="#size">Find your size</a></nav>
+<button class="bagbtn" id="bagOpen">Bag (<span id="bagN">0</span>)</button>
+</div></header>
+
+<style>
+.hero{position:relative;background:var(--neel);color:#fff;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.hero .in{position:relative;pointer-events:none;min-height:min(760px,calc(100svh - 70px));display:flex;flex-direction:column;justify-content:center;gap:24px;padding-block:60px 130px}
+.hero h1{font-size:clamp(46px,7vw,92px);max-width:9.5em;width:min(100%,54vw)}
+.hero p{font-size:19px;width:min(100%,430px)}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px;pointer-events:auto;width:fit-content}
+.hero small{font-size:14px}
+@media(max-width:820px){.hero h1,.hero p{width:100%}.hero .in{justify-content:flex-start;padding-block:40px 460px;min-height:0}}
+</style>
+<main id="top">
+<section class="hero">
+<canvas id="cloth" role="img" aria-label="White chikankari embroidery being stitched on blue cloth"></canvas>
+<div class="in">
+<h1>Chikankari kurtas, stitched by hand in Lucknow</h1>
+<p>Light cotton, muslin and georgette with white thread work. Choose one from the shop, or design your own.</p>
+<div class="row"><a class="btn fill" href="#shop">Shop kurtas</a><a class="btn" href="#studio">Design yours</a></div>
+<small>Tap the cloth to stitch a flower.</small>
+</div>
+</section>
+
+<style>
+.shophead{display:grid;grid-template-columns:1fr auto;gap:22px 40px;align-items:end;margin-bottom:34px}
+.shophead select{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 22px}
+.card{border:0;background:none;text-align:left;padding:0;display:block;width:100%}
+.pic{display:block;background:var(--tile);overflow:hidden}.pic svg{display:block;width:100%;height:auto;transition:transform .5s}
+.card:hover .pic svg{transform:scale(1.05)}
+.card b{display:block;font:400 23px/1.15 Italiana,serif;margin-top:14px}.card span{color:var(--soft)}.card i{font-style:normal;font-weight:700;display:block}
+@media(max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}.shophead{grid-template-columns:1fr}.card b{font-size:20px}}
+</style>
+<section class="band" id="shop"><div class="in">
+<div class="shophead"><h2>The winter collection</h2>
+<label for="sort">Sort by <select id="sort"><option value="new">Newest</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></select></label>
+<div class="chips" id="cuts" role="group" aria-label="Filter by shape"></div></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.studio{background:var(--rose);color:#0f1a42}
+.studio .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.stage{background:#fff;}.stage svg{display:block;width:100%;height:auto;max-height:680px}
+.opts{display:flex;flex-direction:column;gap:22px}.opts fieldset{border:0;margin:0;padding:0}.opts legend{font-weight:700;margin-bottom:10px;padding:0}
+.studio .chips button{border-color:#0f1a42}.price{font:400 54px/1 Italiana,serif}
+@media(max-width:820px){.studio .in{grid-template-columns:1fr}.stage svg{max-height:460px}}
+</style>
+<section class="band studio" id="studio"><div class="in">
+<div class="stage" id="stage"></div>
+<div class="opts"><h2>Design your own kurta</h2>
+<fieldset><legend>Shape</legend><div class="chips" id="sCut"></div></fieldset>
+<fieldset><legend>Cloth colour: <span id="sName"></span></legend><div class="chips" id="sCloth"></div></fieldset>
+<fieldset><legend>Embroidery</legend><div class="chips" id="sWork"></div></fieldset>
+<fieldset><legend>Dupatta</legend><div class="chips" id="sDup"></div></fieldset>
+<div><p class="price" id="sPrice" aria-live="polite"></p><p>Includes matching trousers.</p></div>
+<button class="btn dark" id="sAdd">Add this design to bag</button></div>
+</div></section>
+
+<style>
+.st{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:40px}
+.st article{background:var(--neel);color:#fff;padding:0 18px 24px}.st article:nth-child(even){background:var(--deep)}
+.st svg{display:block;width:calc(100% + 36px);margin:0 -18px 18px}.st p{font-size:15px;margin-top:8px}
+@media(max-width:1000px){.st{grid-template-columns:repeat(2,minmax(0,1fr))}.st article:last-child{grid-column:1/-1}.st article:last-child svg{height:170px}}
+@media(max-width:1000px){.st article:nth-child(4n+2),.st article:nth-child(4n+3){background:var(--deep)}.st article:nth-child(4n+1),.st article:nth-child(4n){background:var(--neel)}}
+</style>
+<section class="band" id="stitches"><div class="in">
+<h2>Five stitches to look for</h2>
+<div class="st" id="st"></div>
+</div></section>
+
+<style>
+.steps{background:var(--deep);color:#fff}.steps ol{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:2px dashed #fff}
+.steps li{padding:22px 18px 0 0;position:relative}.steps li::before{content:"";position:absolute;top:-9px;left:0;width:16px;height:16px;border-radius:50%;background:var(--rose)}
+.steps b{font:400 24px Italiana,serif;display:block}.steps li p{font-size:15px}
+@media(max-width:820px){.steps ol{grid-template-columns:1fr;border-top:0;border-left:2px dashed #fff}.steps li{padding:0 0 24px 26px}.steps li::before{top:8px;left:-9px}}
+</style>
+<section class="band steps"><div class="in"><h2>How one kurta is made</h2>
+<ol><li><b>Cut</b><p>The cloth is cut to the size of the kurta.</p></li><li><b>Sew</b><p>Panels are joined before the embroidery starts.</p></li><li><b>Print</b><p>Wooden blocks mark the pattern in washable blue.</p></li><li><b>Embroider</b><p>White thread follows the blue lines by hand.</p></li><li><b>Wash</b><p>The blue washes away and only the thread stays.</p></li><li><b>Finish</b><p>The kurta is starched, ironed and checked.</p></li></ol>
+</div></section>
+
+<style>
+.size .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px)}
+.size label{display:block;font-weight:700;margin-top:22px}.size output{float:right}
+.size input{width:100%;height:44px;accent-color:var(--neel)}
+.res{background:var(--neel);color:#fff;padding:clamp(24px,4vw,44px);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.res strong{font:400 clamp(90px,15vw,170px)/.9 Italiana,serif}
+.res div{display:flex;gap:6px}.res div span{flex:1;text-align:center;padding:9px 0;border-top:3px solid #7f95e0}.res div .on{border-color:var(--rose);font-weight:700}
+@media(max-width:820px){.size .in{grid-template-columns:1fr}}
+</style>
+<section class="band size" id="size"><div class="in">
+<div><h2>Find your size</h2><p style="margin-top:14px">Measure over a fitted top, in inches.</p>
+<label for="bust">Bust <output id="oBust" for="bust"></output></label><input id="bust" type="range" min="32" max="48" step="0.5" value="37">
+<label for="waist">Waist <output id="oWaist" for="waist"></output></label><input id="waist" type="range" min="26" max="44" step="0.5" value="31">
+<label for="hip">Hip <output id="oHip" for="hip"></output></label><input id="hip" type="range" min="34" max="52" step="0.5" value="40"></div>
+<div class="res" aria-live="polite"><p>Your size is</p><strong id="rSize"></strong><p id="rText"></p><div id="rBar"></div></div>
+</div></section>
+</main>
+
+<style>
+footer{background:#0f1a42;color:#fff}footer .in{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:36px;padding-block:56px}
+footer ul{list-style:none;margin:0;padding:0}footer li a{display:inline-block;padding:6px 0}footer .logo{font-size:58px}
+.made{background:var(--rose);color:#0f1a42}.made .in{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center;justify-content:space-between;padding-block:24px}
+@media(max-width:820px){footer .in{grid-template-columns:1fr}}
+</style>
+<footer><div class="in"><div><p class="logo">Murriya</p><p style="margin-top:12px">Hand-embroidered kurtas from Lucknow.</p></div>
+<ul><li><a href="#shop">Shop</a></li><li><a href="#studio">Design yours</a></li><li><a href="#stitches">Stitches</a></li><li><a href="#size">Find your size</a></li></ul>
+<p>Hand wash in cold water with mild soap. Dry in shade. Iron on the back.</p></div></footer>
+<div class="made"><div class="in"><p><b>Want a website like this for your brand?</b> Growvia Digital designs and builds them.</p><a class="btn dark" href="https://wa.me/917275198910" target="_blank" rel="noopener">WhatsApp 72751 98910</a></div></div>
+
+<style>
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(960px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}dialog::backdrop{background:#0f1a42cc}
+.pd{display:grid;grid-template-columns:1fr 1fr}.pd .info{padding:clamp(22px,4vw,44px);display:flex;flex-direction:column;gap:16px}
+.pd .info h2,.bagin h2{font-size:38px;padding-right:44px}.x{position:absolute;right:10px;top:10px;width:46px;height:46px;border:0;background:var(--bg);border-radius:50%;font-size:26px;line-height:1;z-index:2}
+.bagin{padding:clamp(22px,4vw,44px)}.li{display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}.li svg{width:76px;background:var(--tile);display:block}
+.li button{width:44px;height:44px;border:1px solid var(--line);background:none}.tot{display:flex;justify-content:space-between;font:400 32px Italiana,serif;margin:20px 0}
+@media(max-width:700px){.pd{grid-template-columns:1fr}.pd .pic svg{max-height:380px}}
+</style>
+<dialog id="pdlg" aria-label="Kurta details"></dialog><dialog id="bdlg" aria-label="Your bag"></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),R=n=>'₹'+n.toLocaleString('en-IN'),still=matchMedia('(prefers-reduced-motion: reduce)');
+const CUTS={straight:'Straight',aline:'A-line',anarkali:'Anarkali',short:'Short'};
+const CL={white:['Chandni white','#f7f7f4'],sky:['Neel blue','#8fb0ea'],rose:['Gulabi pink','#f3a9bb'],mint:['Pista','#b9d8b4'],lilac:['Falsa','#b79ad0'],sun:['Champa yellow','#f5d982'],night:['Raat blue','#33448c'],coral:['Anaar','#d9545f']};
+const WORK={1:['Light',0],2:['Medium',900],3:['Heavy',2200]},BASE={straight:2450,aline:2750,anarkali:3650,short:1650};
+let uid=0;
+/* one drawing function makes every garment on the page */
+function kurta({cut='straight',cloth='white',work=2,dup=false}){
+ const k='k'+(++uid),c=CL[cloth][1],lt=cloth==='white',th=lt?'#8c98b8':'#ffffff',sh=lt?'#ffffff':'#00000040';
+ const B={straight:'M112 58C122 60 128 55 133 48C140 66 160 66 167 48C172 55 178 60 188 58C196 78 197 100 196 124L206 352C170 360 130 360 94 352L104 124C103 100 104 78 112 58Z',
+ aline:'M112 58C122 60 128 55 133 48C140 66 160 66 167 48C172 55 178 60 188 58C196 78 197 100 195 130C202 210 222 290 234 350C180 366 120 366 66 350C78 290 98 210 105 130C103 100 104 78 112 58Z',
+ anarkali:'M112 58C122 60 128 55 133 48C140 66 160 66 167 48C172 55 178 60 188 58C196 78 196 100 192 134L190 158C216 220 246 300 262 352C190 380 110 380 38 352C54 300 84 220 110 158L108 134C104 100 104 78 112 58Z',
+ short:'M112 58C122 60 128 55 133 48C140 66 160 66 167 48C172 55 178 60 188 58C196 78 197 100 196 124L204 262C170 270 130 270 96 262L104 124C103 100 104 78 112 58Z'}[cut];
+ const hem={straight:[352,96,204],aline:[350,70,230],anarkali:[352,46,254],short:[262,98,202]}[cut],curve=cut==='anarkali'?18:cut==='aline'?10:5;
+ const SL='M112 58C96 66 88 82 83 104L60 206C68 212 80 214 88 212L107 132Z',SR='M188 58C204 66 212 82 217 104L240 206C232 212 220 214 212 212L193 132Z';
+ const fl=(x,y,s,r=0)=>`<g transform="translate(${x} ${y}) scale(${s}) rotate(${r})"><path d="M0-3C-5-9-3-15 0-17C3-15 5-9 0-3M3-1C9-6 15-4 17-1C15 3 9 4 3-1M2 3C8 6 9 12 7 15C3 15-1 9 2 3M-2 3C-8 6-9 12-7 15C-3 15 1 9-2 3M-3-1C-9-6-15-4-17-1C-15 3-9 4-3-1"/><circle r="2"/></g>`;
+ const lf=(x,y,s,r)=>`<path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M0 0C6-8 14-8 20 0C14 8 6 8 0 0M3 0H16"/>`;
+ let e='';const n=Math.round((hem[2]-hem[1])/22),hy=i=>{const t=(i+.5)/n;return hem[0]+4*curve*t*(1-t)*.62};
+ for(let i=0;i<n;i++){const x=hem[1]+(hem[2]-hem[1])*(i+.5)/n,y=hy(i);e+=fl(x,y-16,.58,i*20);e+=lf(x-9,y-4,.42,0);if(work>1)e+=fl(x,y-38,.36,i*31)+lf(x+4,y-30,.34,-70);if(work>2)e+=`<path d="M${x} ${y-48}q-9-12 0-24q9 12 0 24M${x} ${y-52}v-14"/>`+fl(x,y-84,.4,i*17)}
+ e+=`<path d="M128 56C134 80 166 80 172 56" stroke-dasharray="3 2"/>`;
+ const yk=work===1?3:work===2?5:8;for(let i=0;i<yk;i++){const y=88+i*17;e+=fl(150,y,.5,i*36);if(work>1)e+=lf(156,y+5,.55,-28)+lf(144,y+5,.55,208);if(work>2&&i<5)e+=fl(174-i*2,y+2,.34)+fl(126+i*2,y+2,.34)}
+ const bs=work===1?[]:[[1,1]];if(bs.length)for(let y=work>2?150:176;y<hem[0]-(work>2?96:58);y+=26)for(let x=70+((y/26|0)%2)*14;x<240;x+=28)if(Math.abs(x-150)>18)e+=fl(x,y,.26,x);
+ let cu='';for(const s of[-1,1])for(let i=0;i<3;i++)cu+=fl(150+s*(82-i*8),198+i*2.5,.36,i*40);if(work>1)for(const s of[-1,1])for(let i=0;i<4;i++)cu+=fl(150+s*(72-i*5.5),176-i*24,.3);
+ const legs=`<path d="M112 ${hem[0]-14}L108 414C120 419 134 419 143 414L149 ${hem[0]}L157 414C166 419 180 419 192 414L188 ${hem[0]-14}Z" fill="${c}"/><path d="M112 ${hem[0]-14}L108 414C120 419 134 419 143 414L149 ${hem[0]}L157 414C166 419 180 419 192 414L188 ${hem[0]-14}Z" fill="#0f1a42" opacity=".13"/>`;
+ const grp=(b,w)=>`<g fill="none" stroke-width="${w}" stroke-linecap="round">${b}</g>`,D=dup?`<path d="M176 52C206 120 196 220 226 330L262 322C238 220 236 120 200 58Z" fill="${c}"/><path d="M176 52C206 120 196 220 226 330L262 322C238 220 236 120 200 58Z" fill="#fff" opacity=".28"/><path d="M190 58C216 130 210 220 240 326M198 60C226 130 222 220 252 324" fill="none" stroke="#0f1a42" opacity=".14" stroke-width="2"/><g fill="none" stroke="${th}" stroke-width="1.1">${[90,130,170,210,250,290].map((y,i)=>fl(203+i*8,y,.42,i*30)).join('')}</g>`:'';
+ return `<svg viewBox="0 0 300 430" role="img" aria-label="${CL[cloth][0]} ${CUTS[cut]} kurta with ${WORK[work][0].toLowerCase()} embroidery"><defs><clipPath id="${k}b"><path d="${B}"/></clipPath><clipPath id="${k}s"><path d="${SL}"/><path d="${SR}"/></clipPath><linearGradient id="${k}g"><stop offset="0" stop-color="#0f1a42" stop-opacity=".2"/><stop offset=".3" stop-color="#fff" stop-opacity=".22"/><stop offset=".62" stop-color="#0f1a42" stop-opacity="0"/><stop offset="1" stop-color="#0f1a42" stop-opacity=".22"/></linearGradient></defs>
+<ellipse cx="150" cy="420" rx="74" ry="5" fill="#0f1a42" opacity=".14"/><path d="M150 34C150 22 164 24 162 14C160 5 147 7 148 16" fill="none" stroke="#5a668f" stroke-width="3" stroke-linecap="round"/><path d="M116 62L150 36L184 62" fill="none" stroke="#5a668f" stroke-width="4" stroke-linejoin="round"/>
+${legs}<path d="${SL}" fill="${c}"/><path d="${SR}" fill="${c}"/><g clip-path="url(#${k}s)"><path d="${SL}${SR}" fill="#0f1a42" opacity=".08"/><g stroke="${sh}" transform="translate(.8 1)">${grp(cu,1)}</g><g stroke="${th}">${grp(cu,1.05)}</g></g>
+<path d="${B}" fill="${c}"/><g clip-path="url(#${k}b)"><rect width="300" height="430" fill="url(#${k}g)"/><g fill="#0f1a42" opacity=".07"><path d="M118 170C112 240 104 300 98 380H112C116 300 122 240 118 170M182 170C188 240 196 300 202 380H188C184 300 178 240 182 170M138 200C136 260 130 320 128 380H138C140 320 142 260 138 200"/></g><g stroke="${sh}" transform="translate(.8 1)">${grp(e,1.05)}</g><g stroke="${th}">${grp(e,1.1)}</g></g>${D}</svg>`}
+
+const P=[['Subah','straight','white',2,2950,'Cotton muslin'],['Neelam','anarkali','sky',3,5450,'Georgette'],['Gulaab','aline','rose',2,3450,'Cotton'],['Raatrani','straight','night',3,4650,'Georgette'],['Champa','short','sun',1,1650,'Cotton'],['Pistachio','aline','mint',3,4850,'Muslin'],['Falsa','anarkali','lilac',2,4350,'Georgette'],['Anaar','straight','coral',2,3250,'Cotton'],['Chandni','short','white',3,2850,'Muslin']].map((p,i)=>({i,n:p[0],cut:p[1],cloth:p[2],work:p[3],price:p[4],fab:p[5]}));
+const chips=(el,o,get,set)=>{const d=()=>{el.innerHTML=Object.entries(o).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${String(get())===k}">${v}</button>`).join('')};el.onclick=e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.k);d();el.querySelector(`[data-k="${b.dataset.k}"]`).focus()};d()};
+const sws=(el,get,set)=>{const d=()=>{el.innerHTML=Object.entries(CL).map(([k,v])=>`<button type="button" class="sw" data-k="${k}" style="background:${v[1]}" aria-label="${v[0]}" aria-pressed="${get()===k}"></button>`).join('')};el.onclick=e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.k);d();el.querySelector(`[data-k="${b.dataset.k}"]`).focus()};d()};
+
+let cut='all';
+const grid=()=>{const s=$('sort').value,l=P.filter(p=>cut==='all'||p.cut===cut);if(s!=='new')l.sort((a,b)=>s==='low'?a.price-b.price:b.price-a.price);
+ $('grid').innerHTML=l.map(p=>`<button class="card" data-i="${p.i}"><span class="pic">${kurta(p)}</span><b>${p.n}</b><span>${CUTS[p.cut]}, ${p.fab.toLowerCase()}</span><i>${R(p.price)}</i></button>`).join('')};
+chips($('cuts'),{all:'All shapes',...CUTS},()=>cut,k=>{cut=k;grid()});$('sort').onchange=grid;grid();
+
+/* bag */
+let bag=[];try{bag=JSON.parse(localStorage.getItem('murriya-bag'))||[]}catch{}
+const save=()=>{try{localStorage.setItem('murriya-bag',JSON.stringify(bag))}catch{}$('bagN').textContent=bag.reduce((a,b)=>a+b.q,0)};save();
+const add=o=>{const f=bag.find(b=>b.n===o.n&&b.size===o.size&&b.cloth===o.cloth&&b.cut===o.cut&&b.work===o.work&&b.dup===o.dup);f?f.q++:bag.push({...o,q:1});save();showBag()};
+const showBag=()=>{const t=bag.reduce((a,b)=>a+b.q*b.price,0);$('bdlg').innerHTML=`<button class="x" aria-label="Close">×</button><div class="bagin"><h2>Your bag</h2>${bag.length?bag.map((b,i)=>`<div class="li">${kurta(b)}<div><b>${b.n}</b><br>${CL[b.cloth][0]}, size ${b.size}<br>${R(b.price)}</div><div><button data-d="-1" data-i="${i}" aria-label="One less">−</button> ${b.q} <button data-d="1" data-i="${i}" aria-label="One more">+</button></div></div>`).join('')+`<div class="tot"><span>Total</span><span>${R(t)}</span></div><button class="btn dark" id="cp">Copy order message</button><p id="cpm" aria-live="polite" style="margin-top:10px">On a real shop, this button opens payment or WhatsApp.</p>`:'<p style="margin-top:14px">Nothing here yet. Pick a kurta from the shop, or design one.</p>'}</div>`;if(!$('bdlg').open)$('bdlg').showModal()};
+$('bagOpen').onclick=showBag;
+$('bdlg').onclick=async e=>{const b=e.target.closest('button');if(!b){if(e.target===$('bdlg'))$('bdlg').close();return}if(b.className==='x')$('bdlg').close();else if(b.dataset.d){const it=bag[b.dataset.i];it.q+=+b.dataset.d;if(it.q<1)bag.splice(b.dataset.i,1);save();showBag()}else if(b.id==='cp'){try{await navigator.clipboard.writeText('Hello Murriya, I would like to order:\n'+bag.map(b=>`${b.q} x ${b.n}, ${CL[b.cloth][0]}, size ${b.size}`).join('\n'));$('cpm').textContent='Copied.'}catch{$('cpm').textContent='Copying is blocked in this browser.'}}};
+
+/* product sheet */
+const SZ=['S','M','L','XL','XXL','3XL'];
+const openP=(p,cloth=p.cloth,size='M')=>{const d=$('pdlg');d.innerHTML=`<button class="x" aria-label="Close">×</button><div class="pd"><span class="pic">${kurta({...p,cloth})}</span><div class="info"><h2>${p.n}</h2><p>${CUTS[p.cut]} kurta in ${p.fab.toLowerCase()} with ${WORK[p.work][0].toLowerCase()} hand embroidery and matching trousers.</p><p class="price" style="font-size:44px">${R(p.price)}</p><div><b>Colour: ${CL[cloth][0]}</b><div class="chips" style="margin-top:10px">${Object.entries(CL).map(([k,v])=>`<button class="sw" data-c="${k}" style="background:${v[1]}" aria-label="${v[0]}" aria-pressed="${k===cloth}"></button>`).join('')}</div></div><div><b>Size</b><div class="chips" style="margin-top:10px">${SZ.map(s=>`<button data-s="${s}" aria-pressed="${s===size}">${s}</button>`).join('')}</div></div><button class="btn dark" data-add>Add to bag</button></div></div>`;
+ d.onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target===d)d.close();return}if(b.className==='x')d.close();else if(b.dataset.c)openP(p,b.dataset.c,size);else if(b.dataset.s)openP(p,cloth,b.dataset.s);else{d.close();add({n:p.n,cut:p.cut,work:p.work,cloth,size,price:p.price})}};if(!d.open)d.showModal()};
+$('grid').onclick=e=>{const c=e.target.closest('.card');if(c)openP(P[c.dataset.i])};
+
+/* studio */
+let S={cut:'anarkali',cloth:'coral',work:'3',dup:'1'};
+const cost=()=>BASE[S.cut]+WORK[S.work][1]+(S.dup==='1'?850:0),stu=()=>{$('stage').innerHTML=kurta({cut:S.cut,cloth:S.cloth,work:+S.work,dup:S.dup==='1'});$('sPrice').textContent=R(cost());$('sName').textContent=CL[S.cloth][0]};
+chips($('sCut'),CUTS,()=>S.cut,k=>{S.cut=k;stu()});sws($('sCloth'),()=>S.cloth,k=>{S.cloth=k;stu()});chips($('sWork'),{1:'Light',2:'Medium',3:'Heavy'},()=>S.work,k=>{S.work=k;stu()});chips($('sDup'),{1:'With dupatta',0:'Without'},()=>S.dup,k=>{S.dup=k;stu()});stu();
+$('sAdd').onclick=()=>add({n:'My design',cut:S.cut,cloth:S.cloth,work:+S.work,dup:S.dup==='1',size:$('rSize').textContent,price:cost()});
+
+/* stitches, each drawn close up */
+const T={Tepchi:['A long running stitch that outlines petals and stems.',()=>{let s='';for(let r=0;r<7;r++)for(let i=0;i<9;i++)s+=`<path d="M${i*26+(r%2)*8} ${22+r*26+Math.sin(i*.7+r)*7}l15 ${Math.cos(i*.7+r)*5}"/>`;return s}],
+Bakhiya:['Shadow work sewn from the back, so colour shows softly in front.',()=>{let s='<g opacity=".3" stroke-width="15"><path d="M30 170C20 90 80 40 170 34C180 110 120 175 30 170Z" fill="#fff"/></g>';for(let i=0;i<15;i++){const t=i/14;s+=`<path d="M${30+t*130} ${165-t*120}l${-10-22*Math.sin(t*3.1)} ${-10-26*Math.sin(t*3.1)}M${30+t*130} ${165-t*120}l${10+22*Math.sin(t*3.1)} ${10+20*Math.sin(t*3.1)}"/>`}return s}],
+Phanda:['Tiny round knots, like millet seeds, that fill flower centres.',()=>{let s='';for(let i=0;i<120;i++){const a=i*2.4,r=8*Math.sqrt(i);s+=`<circle cx="${100+Math.cos(a)*r}" cy="${100+Math.sin(a)*r}" r="2.7" fill="#fff"/>`}return s}],
+Murri:['Raised knots shaped like grains of rice.',()=>{let s='';for(const[r,n]of[[26,7],[54,13],[82,20]])for(let i=0;i<n;i++)s+=`<ellipse transform="translate(100 100) rotate(${i*360/n}) translate(${r} 0)" rx="10" ry="4.2" fill="#fff"/>`;return s}],
+Jaali:['Threads are gently pulled apart to make a net. Nothing is cut.',()=>{let s='';for(let y=0;y<10;y++)for(let x=0;x<10;x++)s+=`<path d="M${x*20+10} ${y*20+3}l7 7l-7 7l-7-7Z"/><circle cx="${x*20}" cy="${y*20}" r="2" fill="#fff"/>`;return s}]};
+$('st').innerHTML=Object.entries(T).map(([n,[t,f]])=>`<article><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round">${f()}</g></svg><h3>${n}</h3><p>${t}</p></article>`).join('');
+
+/* size finder: the largest of the three measurements decides */
+const CH=[[34,28,36],[36,30,38],[38,32,40],[40,34,42],[42,36,44],[44,38,46]];
+const fit=()=>{const v=[+$('bust').value,+$('waist').value,+$('hip').value];['oBust','oWaist','oHip'].forEach((o,i)=>$(o).textContent=v[i]+' in');const ix=v.map((x,j)=>{const k=CH.findIndex(c=>x<=c[j]);return k<0?6:k}),m=Math.max(...ix),w=['bust','waist','hip'][ix.indexOf(m)];
+ $('rSize').textContent=m>5?'Custom':SZ[m];$('rSize').style.fontSize=m>5?'72px':'';$('rText').textContent=m>5?`Your ${w} is larger than our chart, so this kurta would be cut to your measurements.`:`Your ${w} decides this size. A ${SZ[m]} fits up to ${CH[m][0]} in bust, ${CH[m][1]} in waist and ${CH[m][2]} in hip.`;$('rBar').innerHTML=SZ.map((s,i)=>`<span class="${i===m?'on':''}">${s}</span>`).join('')};
+['bust','waist','hip'].forEach(i=>$(i).addEventListener('input',fit));fit();
+
+/* hero embroidery: paths become stitches, stitches are laid down one by one */
+const cv=$('cloth'),cx=cv.getContext('2d');let Q=[],qi=0,raf=0,lastW=0;
+const NS='http://www.w3.org/2000/svg';
+const sample=(d,step,m)=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);const L=p.getTotalLength(),o=[];for(let s=0;s<L;s+=step){const a=p.getPointAtLength(s),b=p.getPointAtLength(Math.min(L,s+step*.7));o.push([...m(a.x,a.y),...m(b.x,b.y)])}return o};
+const flower=(x,y,r,rot=0)=>{const o=[];for(let i=0;i<6;i++){const a=rot+i*Math.PI/3;for(let j=0;j<=6;j++){const t=j/6,w=Math.sin(t*Math.PI)*.42;for(const s of[-1,1]){const f=u=>[x+Math.cos(a+s*Math.sin(u*Math.PI)*.42)*r*(.22+u*.78),y+Math.sin(a+s*Math.sin(u*Math.PI)*.42)*r*(.22+u*.78)];if(j<6)o.push([...f(t),...f(t+.11)])}}}for(let i=0;i<9;i++){const a=i*2.4,q=r*.05*Math.sqrt(i);o.push([x+Math.cos(a)*q,y+Math.sin(a)*q,x+Math.cos(a)*q+.1,y+Math.sin(a)*q,1])}return o};
+const leaf=(x,y,l,a)=>{const o=[];for(let j=0;j<7;j++){const t=(j+.5)/7,px=x+Math.cos(a)*l*t,py=y+Math.sin(a)*l*t,w=Math.sin(t*Math.PI)*l*.3;for(const s of[-1,1])o.push([px,py,px+Math.cos(a+s*1.1)*w,py+Math.sin(a+s*1.1)*w])}return o};
+const stitch=s=>{const knot=s[4],w=knot?4.6:2.3;cx.lineCap='round';cx.lineWidth=w;cx.strokeStyle='#14236a66';cx.beginPath();cx.moveTo(s[0]+1.4,s[1]+1.8);cx.lineTo(s[2]+1.4,s[3]+1.8);cx.stroke();cx.strokeStyle='#fff';cx.beginPath();cx.moveTo(s[0],s[1]);cx.lineTo(s[2],s[3]);cx.stroke()};
+const build=()=>{const W=cv.clientWidth,H=cv.clientHeight,dp=Math.min(devicePixelRatio||1,2);if(!W)return;cancelAnimationFrame(raf);cv.width=W*dp;cv.height=H*dp;cx.setTransform(dp,0,0,dp,0,0);
+ cx.fillStyle='#3450b4';cx.fillRect(0,0,W,H);cx.lineWidth=1;cx.strokeStyle='#ffffff0d';cx.beginPath();for(let x=0;x<W;x+=4){cx.moveTo(x+.5,0);cx.lineTo(x+.5,H)}for(let y=0;y<H;y+=4){cx.moveTo(0,y+.5);cx.lineTo(W,y+.5)}cx.stroke();
+ const big=W>820,sz=big?Math.min(H*.86,W*.5):Math.min(W*.86,390),k=sz/660,ox=big?W-sz*.93-Math.max(0,(W-1400)/2):(W-sz*.9)/2,oy=big?H*.02:H-sz-54,m=f=>(x,y)=>[ox+(300+(x-300)*f)*k,oy+(420+(y-420)*f)*k];
+ const D='M300 640C120 640 60 470 110 330C150 215 280 190 330 100C350 60 340 30 320 10C430 40 500 170 490 330C480 500 440 640 300 640Z',st=9;Q=[];
+ Q.push(...sample(D,st/k,m(1)),...sample(D,st/k/.93,m(.93)));
+ Q.push(...sample('M300 600C280 500 330 430 310 330C300 280 330 230 350 200',st/k,m(1)));
+ for(const[x,y,r]of[[300,410,72],[352,214,40],[214,500,44],[398,500,44],[232,345,34],[404,340,36]])Q.push(...flower(...m(1)(x,y),r*k,x));
+ for(const[x,y,l,a]of[[300,570,74,-2.6],[300,570,74,-.5],[306,300,64,-2.8],[314,300,64,-.3],[318,520,44,.2],[290,520,44,2.9],[338,150,48,-1.2]])Q.push(...leaf(...m(1)(x,y),l*k,a));
+ const p2=new Path2D(D),t=document.createElement('canvas').getContext('2d');for(let y=60;y<640;y+=21)for(let x=60;x<500;x+=21){const X=x+((y/21|0)%2)*10,ix=300+(X-300)/.84,iy=420+(y-420)/.84;if(t.isPointInPath(p2,ix,iy)&&![[300,410,88],[352,214,54],[214,500,58],[398,500,58],[232,345,46],[404,340,48]].some(f=>Math.hypot(X-f[0],y-f[1])<f[2])){const q=m(1)(X,y);Q.push([q[0],q[1],q[0]+.1,q[1],1])}}
+ for(let i=0;i<34;i++){const a=i/34,p=document.createElementNS(NS,'path');p.setAttribute('d',D);const L=p.getTotalLength(),c=p.getPointAtLength(a*L),n=p.getPointAtLength((a*L+4)%L),g=Math.atan2(n.y-c.y,n.x-c.x)+Math.PI/2,o=m(1.045)(c.x,c.y);Q.push(...leaf(o[0],o[1],26*k,g+Math.PI*(t.isPointInPath(p2,c.x+Math.cos(g)*8,c.y+Math.sin(g)*8)?1:0)))}
+ const by=H-34;for(let x=0;x<W;x+=9)Q.push([x,by+Math.sin(x/46)*13,x+6,by+Math.sin((x+6)/46)*13]);for(let x=36,i=0;x<W;x+=72,i++){const y=by+Math.sin(x/46)*13;Q.push(...(i%2?flower(x,y-13,13,i):[...leaf(x,y,22,-1.9),...leaf(x,y,20,.9)]))}
+ qi=still.matches?0:0;if(still.matches){Q.forEach(stitch);qi=Q.length}else run()};
+const run=()=>{cancelAnimationFrame(raf);const go=()=>{for(let i=0;i<9&&qi<Q.length;i++)stitch(Q[qi++]);if(qi<Q.length)raf=requestAnimationFrame(go)};raf=requestAnimationFrame(go)};
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,s=16+Math.random()*16,n=[...flower(x,y,s,x),...leaf(x+s*.9,y+s*.6,s*1.3,.7),...leaf(x-s*.9,y+s*.6,s*1.3,2.4)];if(still.matches)n.forEach(stitch);else{Q.splice(qi,0,...n);run()}});
+const hro=new ResizeObserver(()=>{if(Math.abs(cv.clientWidth-lastW)>2){lastW=cv.clientWidth;qi=0;build()}});hro.observe(cv);
+}
+</script>
+</body>
+</html>

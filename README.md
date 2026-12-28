@@ -5,7 +5,9 @@ Everything (HTML, CSS, JS) is in **`index.html`**, so there is no build step.
 
 ## Sections
 - Hero with the 3D growth line and city, then a ticker tape of marketplaces and services
-- Services, shown as a 3D ride (account setup, listings, creatives, new product launch, ads, marketing & social media, AI tools, account health)
+- Services, shown as a 3D ride (account setup, listings, creatives, new product launch, website development, ads, marketing & social media, AI tools, account health)
+- **Website Development, ₹10,000 to ₹20,000:** its own panel in the ride, separate from the plans, with your sample websites. Touching a sample opens it
+- **Touch any panel to look inside:** every service panel and plan card has a green button (and the whole panel can be touched). It opens a window with the details, read from the comparison table
 - 4 plans: **Basic ₹12,499 · Grow ₹17,999 · Plus ₹23,999 · Advanced ₹31,999** (30 days each, no GST added)
 - **Free store check:** a seller pastes their store link and WhatsApp opens with it filled in. You reply with three things to improve. To stop the offer, delete the `id="check"` section and the links to `#check` (first screen, end of the ride, footer) and its question in the FAQ
 - **Plan finder:** three questions, then the smallest plan that covers every answer, with a ready WhatsApp message
@@ -22,7 +24,7 @@ One real 3D world runs behind the whole page: a growth line, 30 days long like e
 - **Services:** the camera drops onto the line and the visitor rides it like a roller coaster. Each service is a billboard beside the track, and day numbers are painted on the track. The ride **moves slowly by itself** and lingers at each billboard. Any touch, click, key or scroll stops it at once, and it starts again a few seconds after the visitor lets go. **Stop / Go** holds it for as long as they like, and "Skip the ride" jumps to the plans
 - **The end of the ride:** after the last billboard the track races to day 30, where giant gold letters stand. The visitor types their shop or brand name and it lights up with sparks. Then they can start on WhatsApp (name and chosen plan filled in) or save a tall picture of their name for their WhatsApp status, with the agency's name on it. The name stays only in the visitor's own browser, and also fills the enquiry form and the last button
 - **A ready-made page for one customer:** on your own web address, add `?brand=Sharma+Kurtis` to the link and that customer finds their own name waiting at the top
-- **Ride through a plan:** the Basic / Grow / Plus / Advanced buttons (also on every plan card) change the billboards to show everything inside that plan, ending with its price and a WhatsApp button
+- **Ride through a plan:** the Basic / Grow / Plus / Advanced buttons (also in the window that opens from every plan card) change the billboards to show everything inside that plan, ending with its price and a WhatsApp button
 - **Plans to FAQ:** the camera circles the line to a new angle for every section
 - **End:** it pulls back to show the whole climb, with each section pinned to its day
 - **8D sound:** a button in the header, off by default. Music circles the listener's head, wind follows the scroll speed, and each new day plays a note. It is made live in the browser, with no audio files
@@ -38,7 +40,10 @@ To change the shape of the line, edit `trend()` and the `wob` numbers. To change
 | Agency name | Search for `Growvia` (logo, title, footer) |
 | Prices / plan features | Section `id="plans"` (cards) and `id="compare"` (table). In the table, `Y` = ✓ and `N` = ✗ |
 | Plan finder | It reads its limits from the comparison table (rows with `data-k`), so editing the table updates it. Prices come from `data-price` on the plan buttons |
-| What each plan's ride shows | It reads the comparison table, so edit the table. `data-board` on a table row (0 to 7, in the order of the services) says which billboard it appears on |
+| What each plan's ride shows | It reads the comparison table, so edit the table. `data-board` on a table row (0 to 8, but 4 is Website Development and has no rows, in the order of the services) says which billboard it appears on |
+| Website price | Search for `₹10,000 to ₹20,000`: the panel, the form option (`Website (₹10,000 to ₹20,000)`) and the same texts in the `HI` list |
+| Sample websites | The `SITES` list in the `<script>`: name, type, picture and link. Pictures are in `samples/pics/` (640 × 400). Made-up brands live in their own folders in `samples/` and say "Sample website by Growvia Digital" at the top. M.com and DRYFT are real shops, so they are only linked |
+| Green highlights | `--leaf` (buttons and edges) and `--weave` (the fine green texture) in the `<style>` block |
 | Speed of the ride | `selfDrive()` in the `<script>`: `read` is the seconds spent at each billboard, `0.44` is the speed between them, and `AGAIN` is the wait before it restarts (in thousandths of a second) |
 | Words at the end of the ride | Search for `id="rideWords"` and `id="summit"` in `index.html` (and the same sentences in the `HI` list for Hindi) |
 | Agency name on the saved picture | It uses the `aria-label` of the logo link at the top of the page, so change the name there too |
