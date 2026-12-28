@@ -298,7 +298,13 @@
     .climb-pin { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; z-index: 1; padding-top: 128px; }
     .climb h2 { font-size: clamp(35px, min(6.4vw, 11.5vh), 92px); line-height: 1.02; margin-bottom: 22px; }
     .climb p { color: rgba(255, 255, 255, .8); font-size: 18px; max-width: 46ch; }
-    .climb .btn { margin-top: 28px; }
+    .climb h2 { max-width: 15em; font-size: clamp(34px, min(5vw, 9vh), 72px); line-height: 1.08; margin-bottom: 18px; } .climb h2 span { display: block; } .climb h2 .mark { display: inline; }
+    .climb .climb-lead { margin-bottom: 10px; font-size: 17px; font-weight: 600; color: var(--gold-light); }
+    .goals { display: flex; flex-wrap: wrap; gap: 8px; max-width: 620px; margin-top: 20px; } .climb .goals p { flex: 1 0 100%; margin: 0; font-weight: 700; color: #fff; }
+    .goals button { min-height: 46px; padding: 8px 16px; border: 1px solid rgba(94, 230, 160, .55); border-radius: var(--radius); background: #0e0709; color: #fff; font: inherit; font-size: 15.5px; font-weight: 600; cursor: pointer; }
+    .goals button:hover { border-color: var(--leaf); } .goals button[aria-pressed="true"] { background: var(--leaf); border-color: var(--leaf); color: #06230f; } .goals button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+    .last-row { max-width: 620px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-top: 20px; } .last-free { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: #fff; text-decoration: underline; text-underline-offset: 5px; }
+    @media (max-width: 860px) { .climb .last-free { padding: 0 12px; margin-left: -12px; border-radius: 6px; background: rgba(10, 6, 7, .8); } }
     .climb small { position: absolute; left: 0; right: 0; bottom: 26px; font-size: 13px; color: #8f8387; }
 
     /* ---------- Contact ---------- */
@@ -374,6 +380,10 @@
        ===================================================== */
     body { overflow-x: clip; }
     .section > .container { position: relative; z-index: 1; }
+    @media (max-height: 600px) { .riding .summit #sumDate { display: none; } }
+    @media (max-width: 860px) and (max-height: 740px) { /* short phones: the ending is taller than the screen, so it simply scrolls */
+      .climb.climb { height: auto; } .climb .climb-pin { position: relative; height: auto; min-height: 100svh; padding-bottom: 96px; background: rgba(10, 6, 7, .66); }
+    }
     .climb-chart { position: fixed; inset: 0; width: 100%; height: 100%; height: 100lvh; z-index: 0; pointer-events: none; }
 
     /* 30-day ruler under the header: one tick per day */
@@ -448,7 +458,8 @@
     .end-pick .f-choice { display: flex; flex-direction: column; align-items: center; gap: 2px; }
     .end-pick small { font-size: 14.5px; font-weight: 600; color: var(--gold-light); }
     .ride-end .f-foot { margin-top: 18px; } .ride-end .f-foot .btn { flex: 1 1 150px; }
-    html:not(.riding) .if-ride { display: none; }
+    html:not(.riding) .if-ride, .riding .if-list { display: none; }
+    .riding.to-ride .ride-bar { position: fixed; } /* the page is rolling towards the ride: Stop is already there */
     @media (max-width: 860px) {
       .in-ride .wa-float { opacity: 0; visibility: hidden; }
       .riding .ride-bar { display: grid; grid-template-columns: auto 1fr; width: min(480px, 100% - 20px); bottom: 12px; }
@@ -622,6 +633,11 @@
 
     /* Plan finder */
     .btn-gold { background: var(--gold-light); color: #1a0d05; }
+    /* green texture: only the one thing to look at or press on each screen */
+    .btn.hl, .plan.plus .btn.hl, .ribbon.hl { background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .2) 0 1px, transparent 1px 7px), linear-gradient(120deg, #7af0b3, #34cf82); border-color: transparent; color: #06230f; }
+    .btn.hl:hover, .plan.plus .btn.hl:hover { background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .3) 0 1px, transparent 1px 7px), linear-gradient(120deg, #9af7c7, #4fe09a); color: #06230f; }
+    .btn.hl:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .mark { padding: 0 .1em; margin-inline: -.1em; background: repeating-linear-gradient(135deg, rgba(94, 230, 160, .2) 0 1px, transparent 1px 7px) 0 0 / auto, linear-gradient(transparent 58%, rgba(46, 204, 122, .5) 58% 94%, transparent 94%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
     .finder-cta { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 18px; margin-top: 28px; font-size: 15px; font-weight: 600; color: rgba(255, 255, 255, .8); }
     .plan { scroll-margin-top: 104px; }
     .plan.picked { outline: 2px solid var(--gold-light); outline-offset: 5px; }
@@ -867,7 +883,7 @@
           <h1 id="heroTitle"><span class="ln">Sell more on every marketplace.</span> <span class="ln">Grow your brand everywhere.</span></h1>
           <p class="hero-lead reveal">From new product design and packaging to listings, ads, marketing and AI tools, we handle the work that gets your products seen and sold.</p>
           <div class="hero-actions reveal">
-            <a href="#plans" class="btn btn-primary">View plans <svg><use href="#i-arrow"/></svg></a>
+            <a href="#plans" class="btn hl">View plans <svg><use href="#i-arrow"/></svg></a>
             <a href="#check" class="btn btn-ghost">Free store check</a>
           </div>
         </div>
@@ -926,11 +942,11 @@
             <div id="sumAsk">
               <h3>This spot is saved for your brand.</h3>
               <label for="brandIn">Type your shop or brand name</label>
-              <div class="sum-row"><input id="brandIn" type="text" maxlength="22" autocomplete="organization" enterkeyhint="done" spellcheck="false" /><button class="btn btn-gold" id="lightBtn" type="button">Light it up</button></div>
+              <div class="sum-row"><input id="brandIn" type="text" maxlength="22" autocomplete="organization" enterkeyhint="done" spellcheck="false" /><button class="btn hl" id="lightBtn" type="button">Light it up</button></div>
             </div>
             <div id="sumDone" hidden>
               <h3 id="sumTitle" tabindex="-1">It belongs up there.</h3>
-              <p>The climb is our job. Day 1 starts with one message.</p>
+              <p id="sumDate"></p>
               <div class="f-foot"><a class="btn btn-wa" id="sumGo" href="#contact" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> Start my day 1</a><button class="btn btn-outline" id="picBtn" type="button">Save my picture</button></div>
               <button class="sum-edit" id="nameEdit" type="button">Change the name</button> <a class="sum-edit" href="#check">Free store check</a>
             </div>
@@ -945,7 +961,7 @@
         <div class="section-head reveal">
           <h2>Simple plans for every stage of your business</h2>
           <p>Start small and upgrade as you grow. Every plan runs for 30 days.</p>
-          <div class="finder-cta"><button class="btn btn-gold" type="button" data-finder>Find my plan <svg aria-hidden="true"><use href="#i-arrow"/></svg></button><span>3 quick questions</span></div>
+          <div class="finder-cta"><button class="btn hl" type="button" data-finder>Find my plan <svg aria-hidden="true"><use href="#i-arrow"/></svg></button><span>3 quick questions</span></div>
         </div>
 
         <div class="want" id="want" role="group" aria-label="What do you need?">
@@ -1010,7 +1026,7 @@
 
           <!-- PLUS -->
           <article class="plan plus reveal">
-            <div class="plan-name"><h3>Plus</h3><span class="ribbon">Most popular</span></div>
+            <div class="plan-name"><h3>Plus</h3><span class="ribbon hl">Most popular</span></div>
             <p class="plan-tag">For growing brands selling across major marketplaces.</p>
             <div class="price"><strong>₹23,999</strong><span>/ 30 days</span></div>
             <p class="web-too" hidden></p>
@@ -1026,7 +1042,7 @@
               <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>3</b> AI tools set up + <b>1</b> training session</span></li>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span>Weekly reports + monthly strategy call</li>
             </ul>
-            <a class="btn plan-btn" data-plan="Plus" data-price="₹23,999" href="#contact">Choose Plus</a>
+            <a class="btn plan-btn hl" data-plan="Plus" data-price="₹23,999" href="#contact">Choose Plus</a>
             <button class="see" type="button" data-inside="2"><svg aria-hidden="true"><use href="#i-tap"/></svg><span>See everything inside</span></button>
           </article>
 
@@ -1138,13 +1154,13 @@
       <div class="container check-grid">
         <div class="check-copy reveal">
           <div class="section-head">
-            <h2>Send your store link.<br />Get 3 free tips.</h2>
+            <h2>Send your store link.<br /><span class="mark">Get 3 free tips.</span></h2>
             <p>We look at your listing the way a buyer does and tell you the three changes to make first. Do them yourself or ask us to do it.</p>
           </div>
           <label for="checkIn">Your store or product link</label>
           <div class="check-row">
             <input id="checkIn" type="text" maxlength="400" placeholder="Paste the link or type your shop name" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" aria-describedby="checkNote" />
-            <a class="btn btn-gold" id="checkGo" href="#check" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Get my free check</span></a>
+            <a class="btn hl" id="checkGo" href="#check" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Get my free check</span></a>
           </div>
           <p class="check-note" id="checkNote" role="status"></p>
         </div>
@@ -1264,9 +1280,13 @@
     <section class="climb" id="climb">
       <div class="climb-pin">
         <div class="container">
-          <h2 class="reveal">You scrolled down.<br />The line went up.</h2>
-          <p class="reveal">That was 30 days, the length of one plan. You look after your products and orders. We keep working on the line.</p>
-          <a href="#contact" class="btn btn-primary reveal" id="lastBtn">Start your day 1 <svg><use href="#i-arrow"/></svg></a>
+          <p class="climb-lead reveal"><span>You scrolled down.</span> <span>The line went up.</span></p>
+          <h2 class="reveal"><span>The next 30 days will pass anyway.</span> <span class="mark" id="lastLine">Let them build your brand.</span></h2>
+          <p class="reveal" id="lastDate"></p>
+          <div class="goals reveal" id="goals" role="group" aria-labelledby="goalsAsk"><p id="goalsAsk">What should we work on first?</p>
+            <button type="button" aria-pressed="false">More orders</button><button type="button" aria-pressed="false">Better photos</button><button type="button" aria-pressed="false">A new product</button><button type="button" aria-pressed="false">My own website</button>
+          </div>
+          <div class="last-row reveal"><a href="#contact" class="btn hl" id="lastBtn" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> <span>Start your day 1</span></a><a class="last-free" href="#check">Not sure yet? Get 3 free tips first</a></div>
         </div>
         <small><span class="container" style="display:block">The line is an illustration, not a sales forecast.</span></small>
       </div>
@@ -1474,6 +1494,10 @@
         "Do you also help with marketing and social media?": "क्या आप मार्केटिंग और सोशल मीडिया में भी मदद करते हैं?", "Yes. Every plan includes a 30-day marketing plan. Grow, Plus and Advanced add campaigns and Instagram & Facebook posts designed for your brand, and Plus and Advanced add organic promotions.": "हाँ। हर प्लान में 30 दिन का मार्केटिंग प्लान शामिल है। Grow, Plus और Advanced में कैंपेन और आपके ब्रांड के लिए बने Instagram और Facebook पोस्ट भी मिलते हैं, और Plus और Advanced में ऑर्गेनिक प्रमोशन भी।",
         "What does help with AI tools include?": "AI टूल की मदद में क्या-क्या शामिल है?", "We choose AI tools that suit your shop, for example for product photos, descriptions and customer replies. We set them up and show you how to use them. If a tool has a paid version, you decide whether to buy it and pay for it directly.": "हम आपकी दुकान के लिए सही AI टूल चुनते हैं, जैसे प्रोडक्ट फ़ोटो, डिस्क्रिप्शन और ग्राहकों को जवाब देने के लिए। उन्हें सेट करते हैं और चलाना सिखाते हैं। अगर किसी टूल का पेड वर्ज़न है, तो उसे लेना है या नहीं यह आप तय करते हैं और भुगतान सीधे करते हैं।",
 
+        "The next 30 days will pass anyway.": "अगले 30 दिन तो वैसे भी बीत जाएँगे।", "Let them build your brand.": "इन्हें अपना ब्रांड बनाने में लगाइए।", "Let them build {b}.": "इन्हें {b} को बनाने में लगाइए।",
+        "Start today and your day 30 is {d}. The climb is our job.": "आज शुरू करें तो आपका 30वाँ दिन {d} है। मेहनत हमारी।", "Start today and your day 30 is {d}. You look after your products and orders. We keep working on the line.": "आज शुरू करें तो आपका 30वाँ दिन {d} है। आप अपने प्रोडक्ट और ऑर्डर संभालें, लाइन पर काम हम करते रहेंगे।",
+        "What should we work on first?": "सबसे पहले किस पर काम करें?", "More orders": "ज़्यादा ऑर्डर", "Better photos": "बेहतर फ़ोटो", "A new product": "नया प्रोडक्ट", "My own website": "मेरी अपनी वेबसाइट", "Work on first": "सबसे पहले काम",
+        "Not sure yet? Get 3 free tips first": "अभी तय नहीं? पहले 3 मुफ़्त सुझाव लें", "Hi, I want to start my day 1 with you.": "नमस्ते, मैं आपके साथ अपना पहला दिन शुरू करना चाहता/चाहती हूँ।",
         "You scrolled down.": "आप नीचे आए।", "The line went up.": "लाइन ऊपर गई।", "That was 30 days, the length of one plan. You look after your products and orders. We keep working on the line.": "ये 30 दिन थे, यानी एक प्लान की अवधि। आप अपने प्रोडक्ट और ऑर्डर संभालें, लाइन पर काम हम करते रहेंगे।", "Start your day 1": "अपना पहला दिन शुरू करें", "The line is an illustration, not a sales forecast.": "यह लाइन सिर्फ़ एक चित्र है, सेल का अनुमान नहीं।",
 
         "Let's grow your business together": "आइए, मिलकर आपका बिज़नेस बढ़ाएँ", "Call, WhatsApp or email us to discuss your store and find the right plan.": "अपने स्टोर के बारे में बात करने और सही प्लान चुनने के लिए कॉल, WhatsApp या ईमेल करें।", "Call": "कॉल", "Call Raghwendra": "Raghwendra को कॉल करें", "Call Shivam": "Shivam को कॉल करें", "WhatsApp Raghwendra": "Raghwendra को WhatsApp करें", "WhatsApp Shivam": "Shivam को WhatsApp करें",
@@ -1984,8 +2008,8 @@
         var lead = hero.querySelector(".hero-lead"), start = clamp((grid.offsetLeft + lead.offsetWidth) / W - 0.04, 0.49, 0.6);
         heroCam = fitShot(0.5, 0.24, wide ? start : 0.06, wide ? 0.86 : low, wide ? 0.925 : 0.88, wide ? 0.21 : high);
         var box = climb.querySelector(".container"), last = box.lastElementChild;
-        copyBox = { r: box.offsetLeft + Math.max(last.offsetWidth, box.querySelector("p").offsetWidth), b: last.offsetTop + last.offsetHeight };
-        finalCam = fitShot(0.34, 0.24, wide ? 0.09 : 0.06, wide ? 0.84 : 0.85, wide ? 0.92 : 0.88, wide ? 0.22 : clamp((copyBox.b + 70) / H, 0.5, 0.72));
+        copyBox = { r: box.offsetLeft + Math.min(box.offsetWidth, Math.max($("goals").offsetWidth, $("lastDate").offsetWidth)), b: last.offsetTop + last.offsetHeight };
+        finalCam = fitShot(0.34, 0.24, wide ? 0.09 : 0.06, wide ? 0.84 : 0.85, wide ? 0.92 : 0.88, wide ? 0.22 : clamp((copyBox.b + 70) / H, 0.5, 0.78));
 
         // camera list: from .. to = stretch of page where the shot holds; between two shots the camera flies
         var sx = wide ? 0.55 : 0.45, u = wide ? 15 : 8.5, dim = wide ? 0.62 : 0.5;
@@ -2499,9 +2523,23 @@
         $("sumAsk").hidden = !!brand; $("sumDone").hidden = !brand; brandIn.value = brand; $("picBtn").hidden = !gl;
         $("sumGo").href = waLink(t("Hi, my brand is {b}. I want to start my day 1 with you.", { b: brand }) + (ridePlan >= 0 ? "\n" + t("Plan") + ": " + planLabel(FP[ridePlan]) : ""));
         $("fBrand").defaultValue = brand;
-        $("lastBtn").firstChild.data = (brand ? t("Start day 1 for {b}", { b: brand }) : t("Start your day 1")) + " ";
+        lastWords();
         showName(brand);
       }
+      var goal = "";
+      function dayThirty() { // a real date: start today and today is day 1
+        var d = new Date(); d.setDate(d.getDate() + 29); return d.toLocaleDateString(LANG === "hi" ? "hi-IN-u-nu-latn" : "en-IN", { day: "numeric", month: "long" });
+      }
+      function lastWords() { // the last thing a visitor reads, with their own name, date and goal in it
+        var d = { d: dayThirty() };
+        $("sumDate").textContent = t("Start today and your day 30 is {d}. The climb is our job.", d);
+        $("lastLine").textContent = brand ? t("Let them build {b}.", { b: brand }) : t("Let them build your brand.");
+        $("lastDate").textContent = t("Start today and your day 30 is {d}. You look after your products and orders. We keep working on the line.", d);
+        $("lastBtn").lastChild.textContent = brand ? t("Start day 1 for {b}", { b: brand }) : t("Start your day 1");
+        $("lastBtn").href = waLink((brand ? t("Hi, my brand is {b}. I want to start my day 1 with you.", { b: brand }) : t("Hi, I want to start my day 1 with you.")) + (goal ? "\n" + t("Work on first") + ": " + t(goal) : ""));
+        all("#goals button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.goal === goal)); });
+      }
+      all("#goals button").forEach(function (b) { b.dataset.goal = b.textContent; b.addEventListener("click", function () { goal = goal === b.dataset.goal ? "" : b.dataset.goal; lastWords(); }); });
       function lightUp() {
         var b = cleanName(brandIn.value); if (!b) { brandIn.focus(); return; }
         brand = b; try { localStorage.setItem("brand", b); } catch (e) {}
@@ -2553,15 +2591,19 @@
       // ---------- the ride drives itself ----------
       // It rolls slowly and lingers at every board. Any touch, click, key or scroll stops it at once;
       // it starts again by itself a moment after the visitor lets go. Stop holds it until Go is pressed.
-      var auto = { on: false, off: false, held: false, at: 0, y: 0, v: 0, seen: window.scrollY, shown: "" };
-      var AGAIN = 2000, rideStop = $("rideStop"), rideMsg = $("rideMsg");
+      var auto = { on: false, off: false, held: false, at: 0, y: 0, v: 0, seen: window.scrollY, shown: "", down: true, run: 0, went: 0 };
+      var AGAIN = 2000, SOON = 350, FIRST = 900, rideStop = $("rideStop"), rideMsg = $("rideMsg");
       function letGo(ms) { auto.on = false; auto.held = false; auto.at = performance.now() + ms; }
-      function hold() { auto.on = false; auto.held = true; }
+      function hold() { auto.on = false; auto.held = true; auto.went = 0; }
+      function released() { letGo(auto.went > 8 ? SOON : AGAIN); } // scrolling down asks for more: go on almost at once. A tap or scrolling up: wait
       window.addEventListener("touchstart", hold, { passive: true });
-      ["touchend", "touchcancel"].forEach(function (n) { window.addEventListener(n, function (e) { if (!e.touches.length) letGo(AGAIN); }, { passive: true }); });
+      ["touchend", "touchcancel"].forEach(function (n) { window.addEventListener(n, function (e) { if (!e.touches.length) released(); }, { passive: true }); });
       window.addEventListener("pointerdown", function (e) { if (e.pointerType === "mouse") hold(); });
       ["pointerup", "blur"].forEach(function (n) { window.addEventListener(n, function (e) { if (auto.held && (n === "blur" || e.pointerType === "mouse")) letGo(AGAIN); }); });
-      ["wheel", "keydown"].forEach(function (n) { window.addEventListener(n, function () { letGo(AGAIN); }, { passive: true }); });
+      window.addEventListener("wheel", function (e) { letGo(e.deltaY > 0 ? SOON : AGAIN); }, { passive: true });
+      window.addEventListener("keydown", function (e) { letGo(/^(ArrowDown|PageDown)$/.test(e.key) ? SOON : AGAIN); });
+      auto.at = performance.now() + FIRST; // long enough to read the headline, then the page rolls
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) letGo(FIRST); });
       function goToBoard(i) { auto.on = false; auto.seen = rideTop + i * rideStep; window.scrollTo({ top: auto.seen, behavior: "instant" }); auto.seen = window.scrollY; }
       rideStop.addEventListener("click", function () {
         if (auto.off) auto.off = false;
@@ -2570,11 +2612,17 @@
         auto.at = performance.now() + 500;
       });
       function selfDrive(now, dt, y) {
-        var last = rideTop + (STOPS - 1) * rideStep, end = y >= last - 2, near = riding && y > rideTop - H * 0.25 && y < rideEnd + H * 0.2;
-        if (auto.on && Math.abs(y - auto.y) > 3) letGo(1600); // the page was scrolled some other way
-        else if (!auto.on && Math.abs(y - auto.seen) > 0.6) auto.at = Math.max(auto.at, now + 1600);
+        var last = rideTop + (STOPS - 1) * rideStep, end = y >= last - 2, moved = y - (auto.on ? auto.y : auto.seen);
+        if (Math.abs(moved) > (auto.on ? 3 : 0.6)) { // the visitor scrolled. Going up on purpose means "let me look", so the opening then stays still
+          auto.went += moved; auto.run = moved * auto.run > 0 ? auto.run + moved : moved;
+          if (auto.run > 2) auto.down = true; else if (auto.run < -30) auto.down = false;
+        }
+        var inRide = riding && y > rideTop - H * 0.25 && y < rideEnd + H * 0.2, coming = riding && !inRide && y <= rideTop && auto.down, near = inRide || coming;
+        if (auto.on && Math.abs(moved) > 3) letGo(moved > 0 ? SOON : 1600); // the page was scrolled some other way
+        else if (!auto.on && Math.abs(moved) > 0.6) auto.at = Math.max(auto.at, now + (moved > 0 ? SOON : 1600));
         auto.seen = y;
-        var go = near && !end && !auto.off && !auto.held && now >= auto.at && !finder.open && !pic.open && !inside.open && document.activeElement !== brandIn && !header.classList.contains("menu-open");
+        var go = near && !end && !auto.off && !auto.held && now >= auto.at && !finder.open && !pic.open && !inside.open && document.activeElement !== brandIn && !header.classList.contains("menu-open") &&
+          !(jump && jump.el !== services && now - jump.at < 2500) && !(coming && document.querySelector(":focus-visible"));
         if (go && !auto.on) { auto.on = true; auto.y = y; auto.v = 0; }
         if (!go) auto.on = false;
         if (auto.on) {
@@ -2593,6 +2641,7 @@
           }
         }
         if (near !== auto.near) { auto.near = near; root.classList.toggle("in-ride", near); }
+        if (coming !== auto.coming) { auto.coming = coming; root.classList.toggle("to-ride", coming); }
         return y;
       }
 
@@ -2632,10 +2681,10 @@
       }
 
       // ---------- language switch ----------
-      var langBtn = $("langBtn"), words = null, waLinks = all('a[href*="wa.me"][href*="text="]:not(.plan-btn)').map(function (a) { return [a, decodeURIComponent(a.href.split("text=")[1])]; });
+      var langBtn = $("langBtn"), words = null, waLinks = all('a[href*="wa.me"][href*="text="]:not(.plan-btn):not(#lastBtn)').map(function (a) { return [a, decodeURIComponent(a.href.split("text=")[1])]; });
       function findWords() { // every piece of text and label that has a Hindi version
         words = [];
-        var skip = "script,style,svg,.want small,.web-too,#heroTitle,.ruler,.finder,.lang-btn,.count,.ride-end,.in-plan,.ledger-row dl,.ride-stop,.ride-msg", w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
+        var skip = "script,style,svg,.want small,.web-too,#heroTitle,#lastLine,#lastDate,#sumDate,#lastBtn,.ruler,.finder,.lang-btn,.count,.ride-end,.in-plan,.ledger-row dl,.ride-stop,.ride-msg", w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
         while ((n = w.nextNode())) {
           var raw = n.data, en = raw.replace(/\s+/g, " ").trim();
           if (HI[en] && !n.parentNode.closest(skip)) words.push({ node: n, en: raw, hi: raw.match(/^\s*/)[0] + HI[en] + raw.match(/\s*$/)[0] });

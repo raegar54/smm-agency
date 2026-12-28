@@ -7,6 +7,9 @@ Everything (HTML, CSS, JS) is in **`index.html`**, so there is no build step.
 - Hero with the 3D growth line and city, then a ticker tape of marketplaces and services
 - Services, shown as a 3D ride (account setup, listings, creatives, new product launch, website development, ads, marketing & social media, AI tools, account health)
 - **Website Development, ₹10,000 to ₹20,000:** its own panel in the ride, separate from the plans, with your sample websites. Touching a sample opens it
+- **The ride starts by itself:** about a second after opening, the page rolls from the headline into the ride. Scrolling down makes it go on almost at once; a tap or scrolling up makes it wait. The times are `FIRST`, `SOON` and `AGAIN` in the `<script>`
+- **The ending:** the visitor's own brand name, the real date of their day 30 (worked out from today) and one question, "What should we work on first?". The answer goes into the WhatsApp message
+- **Green texture (`hl` and `mark`):** only on the one button or phrase that matters most on each screen. Don't add it everywhere, or it stops working
 - **Only e-commerce / only a website / both together:** three buttons above the plans. "Both" shows each plan price plus the website price, and every WhatsApp message says what was chosen. Domain name and hosting are not included: the customer pays for those directly, and the page says so. Customers can also tick "Add a website too" inside a plan and at the end of the ride
 - **Touch any panel to look inside:** every service panel and plan card has a green button (and the whole panel can be touched). It opens a window with the details, read from the comparison table
 - 4 plans: **Basic ₹12,499 · Grow ₹17,999 · Plus ₹23,999 · Advanced ₹31,999** (30 days each, no GST added)
