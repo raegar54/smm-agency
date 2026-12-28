@@ -55,8 +55,9 @@ To change the shape of the line, edit `trend()` and the `wob` numbers. To change
 
 ## Visiting cards
 
-In `cards/` (not shown on the website). `print-raghwendra.pdf` and `print-shivam.pdf`: page 1 front, page 2 back. `print-gold-foil-layer.pdf` is only for a printer who does real gold foil.
+One card for both of you, in `cards/` (not shown on the website). `print-card.pdf`: page 1 front, page 2 back. `print-gold-foil-layer.pdf` is only for a printer who does real gold foil.
 
 - Finished size 85.6 × 54 mm (bank card size), 3 mm extra on each side for cutting.
-- The NFC chip should open `https://growvia-digital.growviadigital.workers.dev/`. The QR code opens the same page.
+- The NFC chip should open `https://growvia-digital.growviadigital.workers.dev/card`. The QR code opens the same page.
+- That page is `card.html`. The saved contacts are in `contacts/`, so change a phone number or email in both places.
 - If the agency name or web address changes, update `cards/make-cards.js` and make the files again before printing.

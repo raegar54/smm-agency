@@ -1,7 +1,7 @@
 // Makes the visiting cards. Needs: npm i playwright qrcode @fontsource/gloock @fontsource/plus-jakarta-sans, and Python with pypdf.
 // If the agency name or web address changes, change it here and run: node make-cards.js
 const { chromium } = require('playwright'); const QR=require(require.resolve('qrcode',{paths:[process.env.CARD_TOOLS||__dirname]})); const fs=require('fs');
-const OUT=__dirname+'/'; process.chdir(process.env.CARD_TOOLS||__dirname); const URL_='https://growvia-digital.growviadigital.workers.dev/';
+const OUT=__dirname+'/'; process.chdir(process.env.CARD_TOOLS||__dirname); const URL_='https://growvia-digital.growviadigital.workers.dev/card';
 // All sizes in mm. Finished card 85.6 x 54 (bank card size), 3 mm bleed each side.
 const W=85.6,H=54,B=3;
 const people=[{id:'raghwendra',n:'Raghwendra',t:'+91 72751 98910',m:'raghwendrasingh408@gmail.com'},{id:'shivam',n:'Shivam',t:'+91 73984 45880',m:'yesterdayinsance@gmail.com'}];
@@ -17,13 +17,13 @@ function front(foil){ const c=foil?'#000':'url(#g)'; let bars='';
  return (foil?'':`<rect x="-3" y="-3" width="91.6" height="60" fill="#070707"/>`)+bars+
  `<path d="M${P.map(p=>p.join(' ')).join('L')}" fill="none" stroke="${c}" stroke-width=".95" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${peak[0]}" cy="${peak[1]}" r="1.55" fill="${foil?'#000':'#f3d08c'}"/>`+
  [4.6,7.7,10.8].map(r=>`<path d="${arc(peak[0],peak[1],r,-8,42)}" fill="none" stroke="${foil?'#000':'#ecc073'}" stroke-width=".95" stroke-linecap="round"/>`).join('')+
- logo(6,6,1,foil)+(foil?'':`<g font-weight="700" font-size="3.9" fill="#f5eff1"><text x="62" y="38.6">Tap your</text><text x="62" y="43.2">phone</text></g><text x="62" y="48" font-size="2.4" font-weight="500" fill="#c9bcc0">for our website</text>`);}
-function back(p,qr){ const n=qr.modules.size,s=19.6/n,qx=57.8,qy=8.2;let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(qr.modules.get(r,c)){let e=c;while(e+1<n&&qr.modules.get(r,e+1))e++;d+=`M${(qx+c*s).toFixed(3)} ${(qy+r*s).toFixed(3)}h${((e-c+1)*s).toFixed(3)}v${(s+.01).toFixed(3)}h-${((e-c+1)*s).toFixed(3)}z`;c=e}
+ logo(6,6,1,foil)+(foil?'':`<g font-weight="700" font-size="3.9" fill="#f5eff1"><text x="62" y="38.6">Tap your</text><text x="62" y="43.2">phone</text></g><text x="62" y="48" font-size="2.4" font-weight="500" fill="#c9bcc0">to reach us</text>`);}
+function back(qr){ const n=qr.modules.size,s=19.6/n,qx=57.8,qy=8.2;let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(qr.modules.get(r,c)){let e=c;while(e+1<n&&qr.modules.get(r,e+1))e++;d+=`M${(qx+c*s).toFixed(3)} ${(qy+r*s).toFixed(3)}h${((e-c+1)*s).toFixed(3)}v${(s+.01).toFixed(3)}h-${((e-c+1)*s).toFixed(3)}z`;c=e}
  return `<rect x="-3" y="-3" width="91.6" height="60" fill="#4a0c1c"/>`+
- `<text x="5.7" y="15" font-family="Gloock" font-size="7.75" fill="#fffaf6">${p.n}</text><text x="6" y="20.4" font-size="2.6" font-weight="600" fill="#ecc073">E-commerce &amp; social media growth</text>`+
- `<text x="6" y="42.6" font-size="4" font-weight="700" fill="#fffaf6">${p.t}</text><text x="6" y="48" font-size="2.75" font-weight="500" fill="#f0dfe2">${p.m}</text>`+
- `<rect x="55.6" y="6" width="24" height="24" rx="1.6" fill="#fffaf6"/><path d="${d}" fill="#14050a"/><text x="79.6" y="34.4" text-anchor="end" font-size="2.35" font-weight="600" fill="#f0dfe2">Scan for our website</text>`+
- `<text x="79.6" y="48" text-anchor="end" font-size="2.75" font-weight="700" fill="#fffaf6">Growvia Digital</text>`;}
+ people.map((p,i)=>{const y=i*25.2;return `<text x="5.8" y="${12.4+y}" font-family="Gloock" font-size="7" fill="#fffaf6">${p.n}</text><text x="6" y="${18.2+y}" font-size="3.5" font-weight="700" fill="#ecc073">${p.t}</text><text x="6" y="${22.8+y}" font-size="2.7" font-weight="500" fill="#f0dfe2">${p.m}</text>`}).join('')+
+ `<path d="M6 27.7H49.7" stroke="#8a3a4c" stroke-width=".25"/>`+
+ `<rect x="55.6" y="6" width="24" height="24" rx="1.6" fill="#fffaf6"/><path d="${d}" fill="#14050a"/><text x="79.6" y="34.4" text-anchor="end" font-size="2.35" font-weight="600" fill="#f0dfe2">Scan to reach us</text>`+
+ `<text x="79.6" y="40.4" text-anchor="end" font-size="2.75" font-weight="700" fill="#fffaf6">Growvia Digital</text><text x="79.6" y="44.5" text-anchor="end" font-size="2.35" font-weight="500" fill="#f0dfe2">E-commerce &amp;</text><text x="79.6" y="48" text-anchor="end" font-size="2.35" font-weight="500" fill="#f0dfe2">social media</text>`;}
 const svg=(b,trim)=>`<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" viewBox="${trim?`0 0 ${W} ${H}`:`-3 -3 ${W+6} ${H+6}`}" font-family="'Plus Jakarta Sans'">${defs}${b}</svg>`;
 const f64=(f,n,w)=>`@font-face{font-family:"${n}";font-weight:${w};src:url(data:font/woff2;base64,${fs.readFileSync(`node_modules/@fontsource/${f}-latin-${w}-normal.woff2`).toString('base64')}) format("woff2")}`;
 const head='<style>'+f64('gloock/files/gloock','Gloock',400)+[500,600,700,800].map(w=>f64('plus-jakarta-sans/files/plus-jakarta-sans','Plus Jakarta Sans',w)).join('')+'</style>';
@@ -33,13 +33,13 @@ const head='<style>'+f64('gloock/files/gloock','Gloock',400)+[500,600,700,800].m
   if(!await p.evaluate(()=>document.fonts.check('20px Gloock')&&document.fonts.check('800 20px "Plus Jakarta Sans"')))throw Error('fonts missing');
   const over=await p.evaluate(()=>[...document.querySelectorAll('text')].map(t=>{const r=t.getBBox();return [t.textContent,+r.x.toFixed(1),+(r.x+r.width).toFixed(1)]}).filter(r=>r[1]>=5&&r[2]>80||r[1]<4)); const hit=await p.evaluate(()=>[...document.querySelectorAll('div')].flatMap(d=>{const t=[...d.querySelectorAll('text')],q=d.querySelector('rect[width="24"]'),e=q?[...t,q]:t,b=e.map(x=>x.getBoundingClientRect()),o=[];for(let i=0;i<e.length;i++)for(let j=i+1;j<e.length;j++){const a=b[i],c=b[j],x=Math.min(a.right,c.right)-Math.max(a.left,c.left),y=Math.min(a.bottom,c.bottom)-Math.max(a.top,c.top);if(x>0&&y>6)o.push(e[i].textContent+' x '+(e[j].textContent||'QR'))}return o})); console.log(name,'overlaps',hit); if(over.length)console.log('outside safe area',over);
   await p.pdf({path:OUT+name,preferCSSPageSize:true,printBackground:true});await p.close()};
- await Promise.all([...people.map(p=>pdf(`print-${p.id}.pdf`,[front(),back(p,qr)])),pdf('print-gold-foil-layer.pdf',[front(true)])]);
+ await Promise.all([pdf('print-card.pdf',[front(),back(qr)]),pdf('print-gold-foil-layer.pdf',[front(true)])]);
  // Picture of the finished cards
  const p=await b.newPage({viewport:{width:1600,height:1200},deviceScaleFactor:2});
  await load(p,head+`<style>body{margin:0;width:1600px;height:1200px;overflow:hidden;background:radial-gradient(1100px 800px at 30% 15%,#3a2a2e,#1b1416 60%,#120d0f);position:relative}
  .c{position:absolute;width:800px;height:${800*H/W}px;border-radius:${800*3.18/W}px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.09),0 2px 3px rgba(0,0,0,.6),0 18px 28px rgba(0,0,0,.45),0 50px 90px rgba(0,0,0,.5)}
  .c.s{width:720px;height:${720*H/W}px;border-radius:${720*3.18/W}px}.c svg{display:block;width:100%;height:100%}.c::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.09),rgba(255,255,255,0) 38%)}</style>
- <div class="c" style="left:400px;top:62px;transform:rotate(-3deg)">${svg(front(),1)}</div><div class="c s" style="left:48px;top:655px;transform:rotate(2deg)">${svg(back(people[0],qr),1)}</div><div class="c s" style="left:832px;top:655px;transform:rotate(-2deg)">${svg(back(people[1],qr),1)}</div>`);
+ <div class="c" style="left:120px;top:90px;transform:rotate(-4deg)">${svg(front(),1)}</div><div class="c" style="left:680px;top:600px;transform:rotate(3deg)">${svg(back(qr),1)}</div>`);
  await p.screenshot({path:OUT+'preview.png'}); await b.close();
  // Tell the printer where to cut
  require('child_process').execFileSync('python3',['-c',`import sys
@@ -49,5 +49,5 @@ mm=72/25.4
 for f in sys.argv[1:]:
     w=PdfWriter(clone_from=f)
     for p in w.pages: p.trimbox=R([3*mm,3*mm,88.6*mm,57*mm]); p.bleedbox=p.mediabox
-    w.write(f)`,...people.map(p=>OUT+`print-${p.id}.pdf`),OUT+'print-gold-foil-layer.pdf']);
+    w.write(f)`,OUT+'print-card.pdf',OUT+'print-gold-foil-layer.pdf']);
 })().catch(e=>{console.log('FAILED',e.message);process.exit(1)});
