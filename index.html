@@ -331,7 +331,7 @@
     @media (max-width: 860px) {
       .street { min-height: 0; justify-content: flex-start; gap: 0; padding: 96px 0 44px; } .street::after { display: none; }
       .street .street-text { order: 1; } .street .stage-host { order: 2; position: relative; inset: auto; height: clamp(290px, 88vw, 480px); margin: 0 0 18px; }
-      .street .street-name label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .street .street-name { margin: 0; } #street .street-p { display: none; } .has3d #sells { position: relative; z-index: 2; flex-wrap: nowrap; justify-content: center; margin: 10px 0 -56px; } #sells button { min-height: 44px; padding: 8px 14px; } #sells button[aria-pressed="false"] { background: rgba(14, 7, 9, .82); } #street .stage.is3d .stage-tip { top: 62px; } .no3d { position: static; display: block; width: calc(100% - 32px); margin: 20px 16px 0; transform: none; } #online { padding-bottom: 0; } #online .stage-host { height: clamp(340px, 100vw, 560px); margin: 0; } #street { padding-bottom: 0; } #street .stage-host { height: clamp(330px, 100svh - 330px, 560px); margin: 0; }
+      .street .street-name label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .street .street-name { margin: 0; } #street .street-p { display: none; } .has3d #sells { position: relative; z-index: 2; flex-wrap: nowrap; justify-content: center; margin: 10px 0 -56px; } #sells button { min-height: 44px; padding: 8px 14px; } #sells button[aria-pressed="false"] { background: rgba(14, 7, 9, .82); } #street .stage.is3d .stage-tip { top: 62px; } .no3d { position: static; display: block; width: calc(100% - 32px); margin: 20px 16px 0; transform: none; } #again .no3d { width: 100%; height: 100%; margin: 0; border-radius: 0; object-fit: cover; } #online { padding-bottom: 0; } #online .stage-host { height: clamp(340px, 100vw, 560px); margin: 0; } #street { padding-bottom: 0; } #street .stage-host { height: clamp(330px, 100svh - 330px, 560px); margin: 0; }
       .stage.is3d .stage-tip { right: 0; left: 0; top: 8px; margin: auto; width: max-content; max-width: calc(100% - 24px); padding: 4px 10px; font-size: 13.5px; background: rgba(14, 7, 9, .72); } .street .street-ask { order: 3; }
     }
     .goals { display: flex; flex-wrap: wrap; gap: 8px; max-width: 620px; margin-top: 20px; } .goals p { flex: 1 0 100%; margin: 0; font-weight: 700; color: #fff; }
@@ -1223,7 +1223,7 @@
 
     <!-- ================= THE RIDE'S LAST STOP: THE DELIVERY, AND ONE QUESTION ================= -->
     <section class="street again" id="again">
-      <div class="stage-host"></div>
+      <div class="stage-host"><img class="no3d" src="samples/pics/delivery.webp" width="780" height="690" loading="lazy" alt="" /></div>
       <div class="container street-text">
         <p class="street-lead">Next stop: your customer's door.</p>
         <h2><span class="l1">The next 30 days will pass anyway.</span> <span class="mark" id="lastLine">Let them build your brand.</span></h2>
@@ -3081,7 +3081,7 @@ ball(.0, 1.56, 0, .1, .12, .1, "#8a5a3c"); ball(-.02, 1.66, 0, .175, .18, .165, 
           var an = g.getExtension("EXT_texture_filter_anisotropic"), made = [0, 1].map(function () { var x = g.createTexture(); g.bindTexture(g.TEXTURE_2D, x); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE); if (an) g.texParameterf(g.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 8); return x; }); tex = made[0]; texP = made[1];
           paint(); solid(true); return true;
         }
-        function solid(on) { stage.classList.toggle("is3d", on); root.classList.toggle("has3d", on); }
+        function solid(on) { if (!on && here !== hosts[0]) { here = hosts[0]; here.appendChild(stage); scene = 0; } stage.classList.toggle("is3d", on); root.classList.toggle("has3d", on); }
         function mul(a, b) { var o = new Float32Array(16); for (var i = 0; i < 4; i++) for (var j = 0; j < 4; j++) { var s = 0; for (var k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } return o; }
         function draw(time) {
           var w = stage.clientWidth, h = stage.clientHeight, d = Math.min(window.devicePixelRatio || 1, 2) * res, W2 = Math.round(w * d), H2 = Math.round(h * d); if (!w || !h) return;
@@ -3121,7 +3121,7 @@ ball(.0, 1.56, 0, .1, .12, .1, "#8a5a3c"); ball(-.02, 1.66, 0, .175, .18, .165, 
         function tick(now) {
           requestAnimationFrame(tick); var dt = Math.min((now - last) / 1000, 0.1); last = now; if (document.hidden) return;
           var H = window.innerHeight, seen = null; hosts.forEach(function (q) { var r = q.getBoundingClientRect(); if (r.bottom > -40 && r.top < H + 40 && r.height) seen = q; });
-          if (!seen || ((!g || dead) && seen === hosts[2])) return; if (seen !== here) moveTo(seen); if (!g || dead) return;
+          if (!seen || ((!g || dead) && seen !== hosts[0])) return; if (seen !== here) moveTo(seen); if (!g || dead) return;
           var s = begun ? (now - begun) / 1000 : 0;
           if (begun && !reduceMotion) {
             neon = s < 0.35 ? 0 : s < 1.35 && here === hosts[0] && neon < 1 ? (Math.sin(s * 41) * Math.sin(s * 23) > -0.1 ? 0.75 : 0.08) : 1; if (s > 1) room = towards(room, 1, dt * 1.4);
