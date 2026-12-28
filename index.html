@@ -492,6 +492,29 @@
     @media (max-width: 860px) and (max-height: 740px) { .riding .web ul { display: none; } .riding .web h3 { font-size: 25px; } .riding .web { padding: 16px 16px 14px; } }
     @media (max-width: 860px) and (max-height: 600px) { .riding .web p:not(.in-plan) { font-size: 0; margin: 6px 0 0; } .riding .web .web-price { margin: 0; font-size: 22px; } }
 
+    /* only e-commerce, only a website, or both */
+    .want { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 34px; position: relative; z-index: 1; }
+    .want button { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 76px; padding: 12px 20px; border: 1px solid rgba(94, 230, 160, .5); border-radius: var(--radius); background: var(--weave), #0e0709; color: #fff; font: inherit; font-size: 17px; font-weight: 700; text-align: left; cursor: pointer; transition: background-color .2s, border-color .2s; }
+    .want small { font-size: 14.5px; font-weight: 600; color: #b9e9cd; }
+    .want button:hover { border-color: var(--leaf); }
+    .want button[aria-pressed="true"] { background: var(--leaf); border-color: var(--leaf); color: #06230f; } .want button[aria-pressed="true"] small { color: #0b3a1c; }
+    .want button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+    .web-too { margin-top: 14px; padding: 12px 14px; border: 1px solid rgba(94, 230, 160, .5); border-radius: var(--radius); background: rgba(46, 204, 122, .12); font-size: 14.5px; font-weight: 600; line-height: 1.4; color: #d6fae4; text-align: left; }
+    .web-too b { display: block; margin-top: 4px; font-size: 16px; color: #fff; }
+    .web-too[hidden], .web-only[hidden], .plans[hidden], .plans-note[hidden] { display: none; }
+    .want span, .want small { white-space: nowrap; }
+    .add-web.f-choice.tickable { width: 100%; margin: 0 0 14px; padding: 10px 16px; font-size: 15.5px; border-color: rgba(94, 230, 160, .5); } .add-web.tickable[aria-pressed="true"] { background: rgba(46, 204, 122, .2); border-color: var(--leaf); } .add-web.f-choice.tickable[aria-pressed="true"] svg { background: var(--leaf); border-color: var(--leaf); }
+    .ride-end .add-web.f-choice.tickable { margin: 14px 0 0; min-height: 48px; padding: 8px 14px; } .ride-end .web-too { margin-top: 8px; padding: 8px 14px; }
+    @media (max-width: 860px) and (max-height: 740px) { /* short phones: keep the last panel large enough to touch */
+      .riding .ride-end { padding: 18px 18px 16px; } .riding .ride-end.ledger-row > p:not(.web-too), .ride-end .f-foot .btn-outline { display: none; } .ride-end .f-plan { font-size: 32px !important; }
+      .ride-end .f-foot { margin-top: 10px; } .ride-end .web-too { font-size: 0; } .ride-end .web-too b { margin: 0; font-size: 15px; }
+    }
+    .web-only { max-width: 760px; margin: 0 auto; padding: 32px 34px 30px; border: 1px solid rgba(94, 230, 160, .5); border-radius: var(--radius); background: var(--weave), rgba(12, 8, 9, .93); }
+    .web-only h3 { font-family: var(--display); font-weight: 400; font-size: clamp(27px, 3vw, 36px); line-height: 1.12; } .web-only .web-price { margin: 6px 0 10px; font-size: clamp(28px, 3.4vw, 40px); } .web-only > p { color: #d9cfd2; }
+    .web-only .web-pics { margin: 20px 0 4px; grid-template-columns: repeat(4, 1fr); }
+    .web-only .f-foot > * { flex: 1 1 220px; min-height: 52px; }
+    @media (max-width: 760px) { .want { grid-template-columns: 1fr; gap: 8px; } .want button { flex-direction: row; justify-content: space-between; align-items: center; gap: 12px; min-height: 58px; padding: 10px 16px; font-size: 16px; } .want small { text-align: right; } .web-only { padding: 24px 20px 20px; } }
+
     /* the window that opens */
     .finder.inside { width: min(680px, 100% - 28px); border-color: rgba(94, 230, 160, .5); background: var(--weave), #100709; }
     .finder.inside h2 { margin: 0 48px 10px 0; }
@@ -889,7 +912,7 @@
           <article class="ledger-row reveal"><h3>Catalogue &amp; Listings</h3><p>Product listings written and structured so buyers can find them easily.</p><ul><li>Bulk product listing</li><li>Keyword research &amp; listing SEO</li><li>Titles, bullets &amp; descriptions</li></ul></article>
           <article class="ledger-row reveal"><h3>Product Creatives</h3><p>Clean, marketplace-ready visuals that make shoppers stop and click.</p><ul><li>Product image editing</li><li>Infographics &amp; banners</li><li>AI product videos</li></ul></article>
           <article class="ledger-row reveal"><h3>New Product Launch</h3><p>Launching something new? We help you design the product, its packaging and its labels.</p><ul><li>Product design</li><li>Packaging &amp; box design</li><li>Labels &amp; tags</li></ul></article>
-          <article class="ledger-row web reveal"><h3>Website Development</h3><p><strong class="web-price">₹10,000 to ₹20,000</strong>Your own website, designed for your shop or brand. The price depends on pages and features.</p><ul><li>Online shops &amp; business websites</li><li>Works on phones &amp; computers</li></ul><div class="web-pics" id="webPics"></div></article>
+          <article class="ledger-row web reveal"><h3>Website Development</h3><p><strong class="web-price">₹10,000 to ₹20,000</strong>Your own website, designed for your shop or brand. The price depends on pages and features.</p><ul><li>Online shops &amp; business websites</li><li>Works on phones &amp; computers</li></ul><div class="web-pics"></div></article>
           <article class="ledger-row reveal"><h3>Ads &amp; Visibility</h3><p>Sponsored campaigns and organic visibility work that bring more buyers to your listings.</p><ul><li>Sponsored ads management</li><li>Competitor &amp; pricing analysis</li><li>Sale-event planning</li></ul></article>
           <article class="ledger-row reveal"><h3>Marketing &amp; Social Media</h3><p>A clear plan to get your brand noticed, then the campaigns and posts to carry it out.</p><ul><li>30-day marketing plan</li><li>Festival &amp; offer campaigns</li><li>Instagram &amp; Facebook posts</li></ul></article>
           <article class="ledger-row reveal"><h3>Help with AI Tools</h3><p>We pick AI tools that save you time, set them up and show you how to use them.</p><ul><li>Tools for photos, descriptions &amp; replies</li><li>Setup for your shop</li><li>Training for you and your team</li></ul></article>
@@ -923,6 +946,19 @@
           <div class="finder-cta"><button class="btn btn-gold" type="button" data-finder>Find my plan <svg aria-hidden="true"><use href="#i-arrow"/></svg></button><span>3 quick questions</span></div>
         </div>
 
+        <div class="want" id="want" role="group" aria-label="What do you need?">
+          <button type="button" data-want="shop" aria-pressed="true"><span>Only e-commerce</span><small></small></button>
+          <button type="button" data-want="web" aria-pressed="false"><span>Only a website</span><small></small></button>
+          <button type="button" data-want="both" aria-pressed="false"><span>Both together</span><small></small></button>
+        </div>
+        <article class="web-only" id="webOnly" hidden>
+          <h3>Website Development</h3>
+          <strong class="web-price">₹10,000 to ₹20,000</strong>
+          <p>Your own website, designed for your shop or brand. The price depends on pages and features.</p>
+          <div class="web-pics"></div>
+          <div class="f-foot"><a class="btn btn-wa" href="https://wa.me/917275198910?text=Hi%2C%20I%20only%20want%20a%20website.%20Please%20share%20more%20details." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> Get a website</a><button class="see" type="button" id="webSee"><svg aria-hidden="true"><use href="#i-tap"/></svg><span>See the sample websites</span></button></div>
+        </article>
+
         <div class="plans" id="planGrid">
           <svg class="plan-line" id="planLine" aria-hidden="true"><defs><linearGradient id="planStroke" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1180" y2="0"><stop offset="0" stop-color="#c2243f"/><stop offset=".6" stop-color="#ff8a9b"/><stop offset="1" stop-color="#ecc073"/></linearGradient></defs><path pathLength="1"/></svg>
           <!-- BASIC -->
@@ -930,6 +966,7 @@
             <div class="plan-name"><h3>Basic</h3></div>
             <p class="plan-tag">For new sellers getting started on one marketplace.</p>
             <div class="price"><strong>₹12,499</strong><span>/ 30 days</span></div>
+            <p class="web-too" hidden></p>
             <ul>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>1 marketplace</b> of your choice</span></li>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span>Seller account setup &amp; onboarding</li>
@@ -951,6 +988,7 @@
             <div class="plan-name"><h3>Grow</h3></div>
             <p class="plan-tag">For sellers ready to expand to a second marketplace.</p>
             <div class="price"><strong>₹17,999</strong><span>/ 30 days</span></div>
+            <p class="web-too" hidden></p>
             <ul>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>2 marketplaces</b></span></li>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>70</b> product listings with SEO</span></li>
@@ -972,6 +1010,7 @@
             <div class="plan-name"><h3>Plus</h3><span class="ribbon">Most popular</span></div>
             <p class="plan-tag">For growing brands selling across major marketplaces.</p>
             <div class="price"><strong>₹23,999</strong><span>/ 30 days</span></div>
+            <p class="web-too" hidden></p>
             <ul>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>3 marketplaces</b></span></li>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>110</b> product listings with SEO</span></li>
@@ -993,6 +1032,7 @@
             <div class="plan-name"><h3>Advanced</h3></div>
             <p class="plan-tag">For established brands that want full-scale growth.</p>
             <div class="price"><strong>₹31,999</strong><span>/ 30 days</span></div>
+            <p class="web-too" hidden></p>
             <ul>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>Up to 5 marketplaces</b></span></li>
               <li><span class="tick"><svg><use href="#i-check"/></svg></span><span><b>160</b> product listings with SEO</span></li>
@@ -1010,7 +1050,7 @@
           </article>
         </div>
 
-        <p class="plans-note reveal">Ad spend and paid AI tools are not included in plan prices. You pay for those directly. Not sure which plan fits? <a href="#contact">Talk to us</a>.</p>
+        <p class="plans-note reveal" id="plansNote">Ad spend and paid AI tools are not included in plan prices. You pay for those directly. Not sure which plan fits? <a href="#contact">Talk to us</a>.</p>
       </div>
     </section>
 
@@ -1174,6 +1214,10 @@
             <p>We work with Amazon, Flipkart (including Shopsy), Meesho, Myntra, JioMart and other major Indian marketplaces. You choose the marketplaces; the number depends on your plan.</p>
           </details>
           <details class="faq-item reveal">
+            <summary>Can I take only a website, or only e-commerce?<span class="plus"><svg><use href="#i-plus"/></svg></span></summary>
+            <p>Yes. Take only an e-commerce plan, only a website, or both together. For both, you pay the price of your plan plus the price of the website.</p>
+          </details>
+          <details class="faq-item reveal">
             <summary>Is the store check really free?<span class="plus"><svg><use href="#i-plus"/></svg></span></summary>
             <p>Yes. Send your store or product link on WhatsApp and we reply with three things to improve. You don't have to buy a plan.</p>
           </details>
@@ -1261,11 +1305,21 @@
                 <label for="fPlan">Interested plan</label>
                 <select id="fPlan" name="plan">
                   <option value="Not sure yet">Not sure yet</option>
+                  <optgroup label="Only e-commerce">
                   <option value="Basic (₹12,499)">Basic (₹12,499)</option>
                   <option value="Grow (₹17,999)">Grow (₹17,999)</option>
                   <option value="Plus (₹23,999)">Plus (₹23,999)</option>
                   <option value="Advanced (₹31,999)">Advanced (₹31,999)</option>
+                  </optgroup>
+                  <optgroup label="Only a website">
                   <option value="Website (₹10,000 to ₹20,000)">Website (₹10,000 to ₹20,000)</option>
+                  </optgroup>
+                  <optgroup label="Both together">
+                  <option value="Basic + website (₹22,499 to ₹32,499)">Basic + website (₹22,499 to ₹32,499)</option>
+                  <option value="Grow + website (₹27,999 to ₹37,999)">Grow + website (₹27,999 to ₹37,999)</option>
+                  <option value="Plus + website (₹33,999 to ₹43,999)">Plus + website (₹33,999 to ₹43,999)</option>
+                  <option value="Advanced + website (₹41,999 to ₹51,999)">Advanced + website (₹41,999 to ₹51,999)</option>
+                  </optgroup>
                 </select>
               </div>
               <div class="field full"><label for="fMsg">Tell us about your business</label><textarea id="fMsg" name="message" placeholder="What do you sell? Which marketplaces are you on (or want to start on)?"></textarea></div>
@@ -1439,11 +1493,17 @@
         // the ride
         "Ride through this plan": "इस प्लान की राइड लें", "See everything inside": "अंदर का सब कुछ देखें", "Show what is inside": "देखें कि अंदर क्या है", "Inside {p}": "{p} में आपको मिलेगा", "Stop": "रोकें", "Go": "चलाएँ", "Ride again": "फिर से चलाएँ",
         "The ride moves by itself. Touch anywhere to stop.": "राइड अपने आप चलती है। रोकने के लिए कहीं भी छुएँ।", "The ride moves by itself. Click anywhere to stop.": "राइड अपने आप चलती है। रोकने के लिए कहीं भी क्लिक करें।", "Stopped. It starts again by itself.": "रुक गई। थोड़ी देर में अपने आप चलेगी।", "Stopped. Press Go to continue.": "राइड रुकी है। आगे बढ़ने के लिए “चलाएँ” दबाएँ।",
+        "What do you need?": "आपको क्या चाहिए?", "Only e-commerce": "सिर्फ़ ई-कॉमर्स", "Only a website": "सिर्फ़ वेबसाइट", "Both together": "दोनों साथ में", "from {a}": "{a} से शुरू",
+        "+ Website {a} to {b}": "+ वेबसाइट {a} से {b}", "Together, first 30 days: {a} to {b}": "दोनों मिलाकर, पहले 30 दिन: {a} से {b}", "Add a website too": "साथ में वेबसाइट भी जोड़ें", "Added to your plan": "आपके प्लान के साथ", "Get a website": "वेबसाइट बनवाएँ", "Website + e-commerce": "वेबसाइट + ई-कॉमर्स",
+        "Hi, I want the {p} plan and a website too. Please share more details.": "नमस्ते, मुझे {p} प्लान और साथ में वेबसाइट भी चाहिए। कृपया पूरी जानकारी भेजें।", "Hi, I only want a website. Please share more details.": "नमस्ते, मुझे सिर्फ़ वेबसाइट चाहिए। कृपया पूरी जानकारी भेजें।",
+        "Can I take only a website, or only e-commerce?": "क्या मैं सिर्फ़ वेबसाइट या सिर्फ़ ई-कॉमर्स ले सकता/सकती हूँ?", "Yes. Take only an e-commerce plan, only a website, or both together. For both, you pay the price of your plan plus the price of the website.": "हाँ। आप सिर्फ़ ई-कॉमर्स प्लान, सिर्फ़ वेबसाइट, या दोनों साथ में ले सकते हैं। दोनों लेने पर प्लान की कीमत और वेबसाइट की कीमत जुड़ती है।",
+        "Basic + website (₹22,499 to ₹32,499)": "Basic + वेबसाइट (₹22,499 से ₹32,499)", "Grow + website (₹27,999 to ₹37,999)": "Grow + वेबसाइट (₹27,999 से ₹37,999)", "Plus + website (₹33,999 to ₹43,999)": "Plus + वेबसाइट (₹33,999 से ₹43,999)", "Advanced + website (₹41,999 to ₹51,999)": "Advanced + वेबसाइट (₹41,999 से ₹51,999)", 
         "Website Development": "वेबसाइट डेवलपमेंट", "₹10,000 to ₹20,000": "₹10,000 से ₹20,000", "Your own website, designed for your shop or brand. The price depends on pages and features.": "आपकी अपनी वेबसाइट, आपकी दुकान या ब्रांड के हिसाब से। कीमत पेज और फ़ीचर पर निर्भर है।",
         "Online shops & business websites": "ऑनलाइन शॉप और बिज़नेस वेबसाइट", "Works on phones & computers": "फ़ोन और कंप्यूटर, दोनों पर चलती है", "Separate from the plans": "प्लान से अलग",
         "See what's inside": "अंदर क्या है, देखें", "See the sample websites": "सैंपल वेबसाइट देखें", "Touch a website to open it": "वेबसाइट खोलने के लिए उसे छुएँ", "What you get in each plan": "हर प्लान में क्या मिलता है", "Ask on WhatsApp": "WhatsApp पर पूछें",
         "Live": "लाइव", "Sample design": "सैंपल डिज़ाइन", "Online clothing shop": "कपड़ों की ऑनलाइन शॉप", "Streetwear shop": "स्ट्रीटवियर शॉप", "This website": "यही वेबसाइट", "Coffee house": "कॉफ़ी हाउस", "Chikankari fashion shop": "चिकनकारी फ़ैशन शॉप", "Wholesale kurti catalogue": "कुर्ती का होलसेल कैटलॉग", "App website": "ऐप की वेबसाइट", "Open {p}": "{p} खोलें",
         "Hi, I want to know more about {p}.": "नमस्ते, मुझे {p} के बारे में जानना है।", "Website (₹10,000 to ₹20,000)": "वेबसाइट (₹10,000 से ₹20,000)",
+        "{p} + website ({a} to {b})": "{p} + वेबसाइट ({a} से {b})",
         "Look inside a plan": "किसी प्लान के अंदर देखें", "Pick one and ride past everything you get in it.": "एक चुनें और देखें कि उसमें क्या-क्या मिलता है।", "Ad spend and paid AI tools are separate. You pay for those directly.": "विज्ञापन का बजट और पेड AI टूल अलग हैं। उनका भुगतान आप सीधे करते हैं।", "Choose {p}": "{p} चुनें", "See all plans": "सभी प्लान देखें",
 
         // plan finder
@@ -1593,10 +1653,11 @@
           });
           var go = make("button", "btn btn-primary", t("Show my plan")); go.type = "button"; go.append(icon("arrow")); go.addEventListener("click", function () { showFinder(3); }); foot.append(go); foot.classList.add("stay"); list.classList.add("extras");
         } else {
-          var lv = levelOf(), plan = FP[lv], full = plan.name + " (" + plan.price + ")", facts = make("dl", "f-facts");
+          var lv = levelOf(), plan = FP[lv], full = planLabel(plan), facts = make("dl", "f-facts");
           var extras = fPick.extras.slice().sort();
           fBody.insertBefore(make("p", "f-count", t("Our suggestion for you")), head);
           head.className = "f-plan"; head.append(plan.name, " "); var pr = make("span", "", plan.price + " "); pr.append(make("small", "", t("/ 30 days"))); head.append(pr);
+          if (want === "both") { var plusWeb = fillWebToo(make("p", "web-too"), plan); plusWeb.style.margin = "0 0 16px"; head.after(plusWeb); }
           [F_MARKETS, F_PRODUCTS].concat(extras.map(function (x) { return F_EXTRAS[x]; })).forEach(function (r) {
             facts.append(factLine(r, lv));
           });
@@ -1609,7 +1670,7 @@
           wa.href = waLink([t("Hi, I used the plan finder on your website."), "", t("Suggested plan") + ": " + full, t("Marketplaces") + ": " + rangeName(F_MARKETS.max, fPick.markets), t("Products to list") + ": " + productName(fPick.products)]
             .concat(extras.length ? [t("Also need") + ": " + extras.map(function (x) { return t(F_EXTRAS[x].label); }).join(", ")] : [], ["", t("Please share more details.")]).join("\n"));
           var see = make("button", "btn btn-outline", t("See this plan")); see.type = "button"; see.addEventListener("click", function () { finder.close("card"); });
-          foot.append(wa, see); form.plan.selectedIndex = lv + 1; // the enquiry form remembers it too
+          foot.append(wa, see); form.plan.selectedIndex = lv + (want === "both" ? FP.length + 2 : 1); // the enquiry form remembers it too
         }
         fBody.append(list, foot);
         if (step) {
@@ -1626,6 +1687,7 @@
       finder.addEventListener("click", function (e) { if (e.target === finder) finder.close(); });
       finder.addEventListener("close", function () {
         if (finder.returnValue !== "card") return;
+        if (want === "web") setWant("shop"); // the plan cards are hidden while "only a website" is chosen
         var card = FP[levelOf()].card; all(".plan.picked").forEach(function (c) { c.classList.remove("picked"); }); card.classList.add("picked");
         card.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: card.offsetHeight > innerHeight - 200 ? "start" : "center" });
         card.querySelector(".plan-btn").focus({ preventScroll: true });
@@ -1650,7 +1712,33 @@
         var a = make("a", cls), im = make("img"); a.href = s.url; a.target = "_blank"; a.rel = "noopener";
         im.width = 640; im.height = 400; im.loading = "lazy"; im.decoding = "async"; im.alt = ""; im.src = "samples/pics/" + s.pic + ".webp"; a.append(im); return a;
       }
-      SITES.forEach(function (s) { var a = siteLink(s, ""); a.title = s.name; a.setAttribute("aria-label", s.name); $("webPics").append(a); });
+      SITES.forEach(function (s) { var a = siteLink(s, ""); a.title = s.name; a.setAttribute("aria-label", s.name); all(".web-pics").forEach(function (box, k) { box.append(k ? a.cloneNode(true) : a); }); });
+
+      // ---------- only e-commerce, only a website, or both ----------
+      // "both" is always the plan price + the website price. Change the website price here and in the texts that show it.
+      var WEB_PRICE = [10000, 20000], want = "shop";
+      function rupees(n) { return "₹" + n.toLocaleString("en-IN"); }
+      function bothPrice(p) { var n = +p.price.replace(/\D/g, ""); return { a: rupees(n + WEB_PRICE[0]), b: rupees(n + WEB_PRICE[1]) }; }
+      function planLabel(p) { var q = bothPrice(p); return want === "both" ? t("{p} + website ({a} to {b})", { p: p.name, a: q.a, b: q.b }) : p.name + " (" + p.price + ")"; }
+      function fillWebToo(e, p) { e.hidden = want !== "both"; e.textContent = t("+ Website {a} to {b}", { a: rupees(WEB_PRICE[0]), b: rupees(WEB_PRICE[1]) }); e.append(make("b", "", t("Together, first 30 days: {a} to {b}", bothPrice(p)))); return e; }
+      function addWebTick(after) { // a tick box: add a website to this plan
+        var b = choice(t("Add a website too"), want === "both", function () { setWant(want === "both" ? "shop" : "both"); after(); }); b.classList.add("tickable", "add-web"); b.prepend(icon("check")); return b;
+      }
+      function showWant() { // prices, buttons and WhatsApp messages follow the choice
+        var both = want === "both", web = want === "web";
+        all("#want button").forEach(function (b) {
+          var w = b.dataset.want; b.setAttribute("aria-pressed", String(w === want));
+          b.lastChild.textContent = w === "web" ? t("₹10,000 to ₹20,000") : w === "shop" ? t("{a} to {b}", { a: FP[0].price, b: FP[FP.length - 1].price }) : t("from {a}", bothPrice(FP[0]));
+        });
+        $("planGrid").hidden = $("plansNote").hidden = web; $("webOnly").hidden = !web;
+        FP.forEach(function (p) {
+          fillWebToo(p.card.querySelector(".web-too"), p);
+          p.card.querySelector(".plan-btn").href = waLink(both ? t("Hi, I want the {p} plan and a website too. Please share more details.", { p: p.name + " (" + p.price + ")" }) + "\n" + planLabel(p) : t("Hi, I'm interested in the {p} plan. Please share more details.", { p: p.name + " (" + p.price + ")" }));
+        });
+      }
+      function setWant(w) { want = w; showWant(); fillBoards(); brandReady(); measureAll(); }
+      all("#want button").forEach(function (b) { b.addEventListener("click", function () { setWant(b.dataset.want); }); });
+      function toPlans() { window.scrollTo({ top: pageTop($("want")) - 110, behavior: reduceMotion ? "auto" : "smooth" }); }
 
       // ---------- touch any panel to see what is inside it ----------
       var inside = $("inside"), inBody = $("insideBody");
@@ -1687,11 +1775,16 @@
           FP.forEach(function (p, k) { var c = choice(p.name, false, function () { show(k); }); c.append(make("small", "", p.price)); tabs.append(c); });
           show(Math.max(ridePlan, 0)); parts.push(make("h3", "", t("What you get in each plan")), tabs, list);
         }
-        openInside(parts, waLink(t("Hi, I want to know more about {p}.", { p: name })));
+        var foot = openInside(parts, waLink(i === WEB ? t("Hi, I only want a website. Please share more details.") : t("Hi, I want to know more about {p}.", { p: name })));
+        if (i === WEB) {
+          foot.firstChild.lastChild.data = t("Only a website");
+          var two = make("button", "btn btn-outline", t("Website + e-commerce")); two.type = "button"; two.addEventListener("click", function () { inside.close(); setWant("both"); toPlans(); }); foot.append(two);
+        }
       }
       function openPlan(i) {
         var p = FP[i], h = make("h2", "f-plan", p.name + " "), pr = make("span", "", p.price + " "); pr.append(make("small", "", t("/ 30 days"))); h.append(pr);
-        var foot = openInside([h, make("p", "in-text", p.card.querySelector(".plan-tag").textContent), factList([].concat.apply([], INSIDE), i)], p.card.querySelector(".plan-btn").href);
+        var tick = addWebTick(function () { fillWebToo(sum, p); tick.setAttribute("aria-pressed", String(want === "both")); foot.firstChild.href = p.card.querySelector(".plan-btn").href; }), sum = fillWebToo(make("p", "web-too"), p); sum.style.margin = "0 0 14px";
+        var foot = openInside([h, make("p", "in-text", p.card.querySelector(".plan-tag").textContent), tick, sum, factList([].concat.apply([], INSIDE), i)], p.card.querySelector(".plan-btn").href);
         foot.firstChild.lastChild.data = t("Choose {p}", { p: p.name });
         if (riding) { var go = make("button", "btn btn-outline", t("Ride through this plan")); go.type = "button"; go.addEventListener("click", function () { inside.close(); choosePlan(i, true); }); foot.append(go); }
       }
@@ -1708,6 +1801,7 @@
       }
       boards.forEach(function (b, i) { b.append(seeButton(i === WEB ? "See the sample websites" : "See what's inside")); touchable(b, function () { openService(i); }); });
       FP.forEach(function (p, i) { touchable(p.card, function () { openPlan(i); }); });
+      $("webSee").addEventListener("click", function () { openService(WEB); });
       $("insideClose").addEventListener("click", function () { inside.close(); });
       inside.addEventListener("click", function (e) { if (e.target === inside) inside.close(); });
       inside.addEventListener("close", function () { letGo(1500); });
@@ -1715,7 +1809,7 @@
       function fillBoards() {
         boards.forEach(function (b, i) {
           all(".in-plan, dl", b).forEach(function (e) { e.remove(); });
-          if (i === WEB) { if (ridePlan >= 0) b.prepend(make("p", "in-plan", t("Separate from the plans"))); return; }
+          if (i === WEB) { if (ridePlan >= 0) b.prepend(make("p", "in-plan", t(want === "both" ? "Added to your plan" : "Separate from the plans"))); return; }
           b.classList.toggle("has-plan", ridePlan >= 0);
           if (ridePlan < 0) return;
           b.prepend(make("p", "in-plan", t("Inside {p}", { p: FP[ridePlan].name }))); b.lastChild.before(factList(INSIDE[i], ridePlan));
@@ -1731,7 +1825,7 @@
           var go = make("a", "btn btn-wa", t("Choose {p}", { p: p.name })), rest = make("a", "btn btn-outline", t("See all plans"));
           go.prepend(icon("wa")); go.target = "_blank"; go.rel = "noopener"; go.href = p.card.querySelector(".plan-btn").href; rest.href = "#plans"; foot.append(go, rest);
           var see = seeButton(t("See everything inside")); see.addEventListener("click", function () { openPlan(ridePlan); });
-          endBoard.append(h, make("p", "", t("Ad spend and paid AI tools are separate. You pay for those directly.")), foot, see);
+          endBoard.append(h, make("p", "", t("Ad spend and paid AI tools are separate. You pay for those directly.")), addWebTick(function () { endBoard.querySelector(".add-web").focus({ preventScroll: true }); }), fillWebToo(make("p", "web-too"), p), foot, see);
         }
         all("#rideTabs button").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.ride === ridePlan)); });
       }
@@ -1935,7 +2029,7 @@
       // ---------- the visitor's own name, in gold letters where the track ends ----------
       var brand = "", nameText = "", nameTex = null, nameArt = null, nameAt = null, nameFloor = 400, lit = 0.3, burst = -1e9, atTop = false;
       function paintName(text, boxW, boxH) { // any language: drawn once as a picture, then stood up in 3D
-        if (!gl || lost || !text) return;
+        if (!gl || lost || !text || boxW <= 0 || boxH <= 0) return;
         var w = text.split(" "), face = 'px Gloock, "Rozha One", Georgia, serif', tries = [[text]], sheet = document.createElement("canvas"), q = sheet.getContext("2d"), pad = 110, lines, most, best = 0;
         for (var i = 1; i < w.length; i++) tries.push([w.slice(0, i).join(" "), w.slice(i).join(" ")]);
         q.font = 300 + face;
@@ -2393,7 +2487,7 @@
       function placeSignsAgain() { if (riding) { var keep = C; placeSigns(); C = keep; if (C) setCamera(); } }
       function brandReady() { // everything on the page that uses the name
         $("sumAsk").hidden = !!brand; $("sumDone").hidden = !brand; brandIn.value = brand; $("picBtn").hidden = !gl;
-        $("sumGo").href = waLink(t("Hi, my brand is {b}. I want to start my day 1 with you.", { b: brand }) + (ridePlan >= 0 ? "\n" + t("Plan") + ": " + FP[ridePlan].name + " (" + FP[ridePlan].price + ")" : ""));
+        $("sumGo").href = waLink(t("Hi, my brand is {b}. I want to start my day 1 with you.", { b: brand }) + (ridePlan >= 0 ? "\n" + t("Plan") + ": " + planLabel(FP[ridePlan]) : ""));
         $("fBrand").defaultValue = brand;
         $("lastBtn").firstChild.data = (brand ? t("Start day 1 for {b}", { b: brand }) : t("Start your day 1")) + " ";
         showName(brand);
@@ -2531,13 +2625,13 @@
       var langBtn = $("langBtn"), words = null, waLinks = all('a[href*="wa.me"][href*="text="]:not(.plan-btn)').map(function (a) { return [a, decodeURIComponent(a.href.split("text=")[1])]; });
       function findWords() { // every piece of text and label that has a Hindi version
         words = [];
-        var skip = "script,style,svg,#heroTitle,.ruler,.finder,.lang-btn,.count,.ride-end,.in-plan,.ledger-row dl,.ride-stop,.ride-msg", w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
+        var skip = "script,style,svg,.want small,.web-too,#heroTitle,.ruler,.finder,.lang-btn,.count,.ride-end,.in-plan,.ledger-row dl,.ride-stop,.ride-msg", w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
         while ((n = w.nextNode())) {
           var raw = n.data, en = raw.replace(/\s+/g, " ").trim();
           if (HI[en] && !n.parentNode.closest(skip)) words.push({ node: n, en: raw, hi: raw.match(/^\s*/)[0] + HI[en] + raw.match(/\s*$/)[0] });
         }
-        all("[placeholder],[aria-label],[title]").forEach(function (el) {
-          ["placeholder", "aria-label", "title"].forEach(function (a) { var v = el.getAttribute(a); if (HI[v]) words.push({ el: el, attr: a, en: v, hi: HI[v] }); });
+        all("[placeholder],[aria-label],[title],optgroup").forEach(function (el) {
+          ["placeholder", "aria-label", "title", "label"].forEach(function (a) { var v = el.getAttribute(a); if (HI[v]) words.push({ el: el, attr: a, en: v, hi: HI[v] }); });
         });
       }
       var hiFonts = null;
@@ -2554,7 +2648,7 @@
         LANG = next; root.lang = next;
         words.forEach(function (w) { if (w.node) w.node.data = w[next]; else w.el.setAttribute(w.attr, w[next]); });
         splitTitle();
-        all(".plan-btn").forEach(function (b) { b.href = waLink(t("Hi, I'm interested in the {p} plan. Please share more details.", { p: b.dataset.plan + " (" + b.dataset.price + ")" })); });
+        showWant();
         fillBoards();
         waLinks.forEach(function (l) { l[0].href = waLink(t(l[1])); });
         langBtn.textContent = next === "hi" ? "English" : "हिन्दी"; langBtn.lang = next === "hi" ? "en" : "hi";

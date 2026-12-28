@@ -7,6 +7,7 @@ Everything (HTML, CSS, JS) is in **`index.html`**, so there is no build step.
 - Hero with the 3D growth line and city, then a ticker tape of marketplaces and services
 - Services, shown as a 3D ride (account setup, listings, creatives, new product launch, website development, ads, marketing & social media, AI tools, account health)
 - **Website Development, ₹10,000 to ₹20,000:** its own panel in the ride, separate from the plans, with your sample websites. Touching a sample opens it
+- **Only e-commerce / only a website / both together:** three buttons above the plans. "Both" shows each plan price plus the website price, and every WhatsApp message says what was chosen. Customers can also tick "Add a website too" inside a plan and at the end of the ride
 - **Touch any panel to look inside:** every service panel and plan card has a green button (and the whole panel can be touched). It opens a window with the details, read from the comparison table
 - 4 plans: **Basic ₹12,499 · Grow ₹17,999 · Plus ₹23,999 · Advanced ₹31,999** (30 days each, no GST added)
 - **Free store check:** a seller pastes their store link and WhatsApp opens with it filled in. You reply with three things to improve. To stop the offer, delete the `id="check"` section and the links to `#check` (first screen, end of the ride, footer) and its question in the FAQ
@@ -41,7 +42,7 @@ To change the shape of the line, edit `trend()` and the `wob` numbers. To change
 | Prices / plan features | Section `id="plans"` (cards) and `id="compare"` (table). In the table, `Y` = ✓ and `N` = ✗ |
 | Plan finder | It reads its limits from the comparison table (rows with `data-k`), so editing the table updates it. Prices come from `data-price` on the plan buttons |
 | What each plan's ride shows | It reads the comparison table, so edit the table. `data-board` on a table row (0 to 8, but 4 is Website Development and has no rows, in the order of the services) says which billboard it appears on |
-| Website price | Search for `₹10,000 to ₹20,000`: the panel, the form option (`Website (₹10,000 to ₹20,000)`) and the same texts in the `HI` list |
+| Website price | `WEB_PRICE` in the `<script>` (used for every "both together" price), then search for `₹10,000 to ₹20,000` and `+ website (` : the panels, the form options and the same texts in the `HI` list |
 | Sample websites | The `SITES` list in the `<script>`: name, type, picture and link. Pictures are in `samples/pics/` (640 × 400). Made-up brands live in their own folders in `samples/` and say "Sample website by Growvia Digital" at the top. M.com and DRYFT are real shops, so they are only linked |
 | Green highlights | `--leaf` (buttons and edges) and `--weave` (the fine green texture) in the `<style>` block |
 | Speed of the ride | `selfDrive()` in the `<script>`: `read` is the seconds spent at each billboard, `0.44` is the speed between them, and `AGAIN` is the wait before it restarts (in thousandths of a second) |
