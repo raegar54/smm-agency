@@ -298,13 +298,39 @@
     .climb-pin { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; z-index: 1; padding-top: 128px; }
     .climb h2 { font-size: clamp(35px, min(6.4vw, 11.5vh), 92px); line-height: 1.02; margin-bottom: 22px; }
     .climb p { color: rgba(255, 255, 255, .8); font-size: 18px; max-width: 46ch; }
-    .climb h2 { max-width: 15em; font-size: clamp(34px, min(5vw, 9vh), 72px); line-height: 1.08; margin-bottom: 18px; } .climb h2 span { display: block; } .climb h2 .mark { display: inline; }
-    .climb .climb-lead { margin-bottom: 10px; font-size: 17px; font-weight: 600; color: var(--gold-light); }
-    .goals { display: flex; flex-wrap: wrap; gap: 8px; max-width: 620px; margin-top: 20px; } .climb .goals p { flex: 1 0 100%; margin: 0; font-weight: 700; color: #fff; }
+    .climb h2 span { display: block; }
+    /* the last picture: a closed street at night, one shop open */
+    .street { position: relative; z-index: 1; overflow: hidden; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 20px; padding: 104px 0 48px; background: #0a0507; }
+    .night { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .street::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 5, 7, .93) 0%, rgba(10, 5, 7, .82) 34%, rgba(10, 5, 7, 0) 50%); pointer-events: none; }
+    .street .container { position: relative; z-index: 1; } .street .container > * { max-width: 540px; } .street .street-ask :is(.goals, .last-row) { max-width: 600px; }
+    .street-lead { font-size: 18px; font-weight: 600; color: var(--gold-light); }
+    .street h2 { margin: 8px 0 14px; font-family: var(--display); font-weight: 400; font-size: clamp(33px, min(4.1vw, 8vh), 60px); line-height: 1.12; letter-spacing: -.012em; word-spacing: .08em; text-wrap: balance; } .street h2 > span { display: block; }
+    .street-p { font-size: 17.5px; color: #e6dadd; } .street-p strong { color: #fff; }
+    .street-ask label { display: block; margin-bottom: 8px; font-weight: 700; }
+    .street-ask input { display: block; width: 100%; height: 52px; padding: 0 16px; border: 1px solid rgba(236, 192, 115, .6); border-radius: var(--radius); background: #14090d; color: #fff; font: inherit; font-size: 18px; font-weight: 600; } .street-ask input:focus { outline: 2px solid var(--gold-light); outline-offset: 1px; } .street-ask input::placeholder { color: #a8969b; }
+    .night .n-name { font-family: var(--display); } .night :is(#signOpen, .n-msg) { font-family: "Plus Jakarta Sans", sans-serif; }
+    .n-shutter { transform: translateY(-270px); }
+    /* .wait = shutter still down. The page takes it away when the street comes into view */
+    .street.play .n-shutter { transition: transform 2s cubic-bezier(.5, .05, .25, 1) 1.5s; } .street.wait .n-shutter { transform: none; transition: none; }
+    .street.play .n-light { transition: opacity 1.8s ease 1.7s; } .street.wait .n-light { opacity: 0; transition: none; }
+    .street.play :is(.n-name, .n-bulbs) { animation: signOn 1s linear .5s backwards; } .street.wait :is(.n-name, .n-bulbs) { opacity: .13; animation: none; }
+    .street.play .n-frame { transition: opacity .5s ease 1.2s; } .street.wait .n-frame { opacity: .25; transition: none; }
+    .street.play .n-open { transition: opacity .3s ease 3.3s; } .street.wait .n-open { opacity: 0; transition: none; }
+    .street.play .n-msg { transition: opacity .35s ease 4.3s, transform .45s cubic-bezier(.3, 1.5, .5, 1) 4.3s; } .street.wait .n-msg { opacity: 0; transform: translateY(16px); transition: none; }
+    @media (min-width: 861px) and (max-width: 1240px) { .n-msg { display: none; } }
+    .street.play .n-box { transition: opacity .35s ease, transform .45s cubic-bezier(.3, 1.5, .5, 1); transition-delay: calc(3.4s + var(--n) * .22s); } .street.wait .n-box { opacity: 0; transform: translateY(-26px); transition: none; }
+    .street.play .l2 { transition: opacity .7s ease 2.3s, transform .7s ease 2.3s; } .street.wait .l2 { opacity: 0; transform: translateY(12px); transition: none; }
+    @keyframes signOn { 0%, 14%, 24%, 44% { opacity: .13; } 8%, 18%, 30%, 38% { opacity: .9; } 60%, 100% { opacity: 1; } }
+    @media (max-width: 860px) {
+      .street { min-height: 0; justify-content: flex-start; gap: 0; padding: 96px 0 44px; } .street::after { display: none; }
+      .street .street-text { order: 1; } .night { order: 2; position: relative; inset: auto; height: clamp(262px, 84vw, 460px); margin: 6px 0 20px; } .street .street-ask { order: 3; }
+    }
+    .goals { display: flex; flex-wrap: wrap; gap: 8px; max-width: 620px; margin-top: 20px; } .goals p { flex: 1 0 100%; margin: 0; font-weight: 700; color: #fff; }
     .goals button { min-height: 46px; padding: 8px 16px; border: 1px solid rgba(94, 230, 160, .55); border-radius: var(--radius); background: #0e0709; color: #fff; font: inherit; font-size: 15.5px; font-weight: 600; cursor: pointer; }
     .goals button:hover { border-color: var(--leaf); } .goals button[aria-pressed="true"] { background: var(--leaf); border-color: var(--leaf); color: #06230f; } .goals button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
     .last-row { max-width: 620px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-top: 20px; } .last-free { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: #fff; text-decoration: underline; text-underline-offset: 5px; }
-    @media (max-width: 860px) { .climb .last-free { padding: 0 12px; margin-left: -12px; border-radius: 6px; background: rgba(10, 6, 7, .8); } }
+    @media (max-width: 860px) { .last-row .btn { width: 100%; } }
     .climb small { position: absolute; left: 0; right: 0; bottom: 26px; font-size: 13px; color: #8f8387; }
 
     /* ---------- Contact ---------- */
@@ -381,9 +407,6 @@
     body { overflow-x: clip; }
     .section > .container { position: relative; z-index: 1; }
     @media (max-height: 600px) { .riding .summit #sumDate { display: none; } }
-    @media (max-width: 860px) and (max-height: 740px) { /* short phones: the ending is taller than the screen, so it simply scrolls */
-      .climb.climb { height: auto; } .climb .climb-pin { position: relative; height: auto; min-height: 100svh; padding-bottom: 96px; background: rgba(10, 6, 7, .66); }
-    }
     .climb-chart { position: fixed; inset: 0; width: 100%; height: 100%; height: 100lvh; z-index: 0; pointer-events: none; }
 
     /* 30-day ruler under the header: one tick per day */
@@ -461,7 +484,7 @@
     html:not(.riding) .if-ride, .riding .if-list { display: none; }
     .riding.to-ride .ride-bar { position: fixed; } /* the page is rolling towards the ride: Stop is already there */
     @media (max-width: 860px) {
-      .in-ride .wa-float { opacity: 0; visibility: hidden; }
+      :is(.in-ride, .in-street) .wa-float { opacity: 0; visibility: hidden; }
       .riding .ride-bar { display: grid; grid-template-columns: auto 1fr; width: min(480px, 100% - 20px); bottom: 12px; }
       .riding .ride-tabs { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: 0; }
       .riding .ride-tabs button { flex: 1 1 auto; padding: 0 6px; font-size: 14.5px; }
@@ -626,7 +649,7 @@
     html:lang(hi) { --display: "Gloock", "Rozha One", serif; }
     html:lang(hi) body { font-family: "Plus Jakarta Sans", "Mukta", sans-serif; }
     html:lang(hi) * { letter-spacing: 0 !important; }
-    html:lang(hi) :is(.hero h1, .section-head h2, .climb h2, .contact-info h2, .finder h2) { line-height: 1.24; word-spacing: 0; }
+    html:lang(hi) :is(.hero h1, .section-head h2, .climb h2, .street h2, .contact-info h2, .finder h2) { line-height: 1.24; word-spacing: 0; }
     html:lang(hi) .hero h1 { font-size: clamp(37px, min(5vw, 9vh), 72px); }
     html:lang(hi) .section-head h2 { font-size: clamp(33px, 4.4vw, 56px); }
     html:lang(hi) :is(.ledger-row h3, .plan-name h3, .contact-form h3, .summit h3, .ride-words h3) { line-height: 1.3; }
@@ -942,7 +965,7 @@
             <div id="sumAsk">
               <h3>This spot is saved for your brand.</h3>
               <label for="brandIn">Type your shop or brand name</label>
-              <div class="sum-row"><input id="brandIn" type="text" maxlength="22" autocomplete="organization" enterkeyhint="done" spellcheck="false" /><button class="btn hl" id="lightBtn" type="button">Light it up</button></div>
+              <div class="sum-row"><input id="brandIn" type="text" maxlength="28" autocomplete="organization" enterkeyhint="done" spellcheck="false" /><button class="btn hl" id="lightBtn" type="button">Light it up</button></div>
             </div>
             <div id="sumDone" hidden>
               <h3 id="sumTitle" tabindex="-1">It belongs up there.</h3>
@@ -1280,15 +1303,237 @@
     <section class="climb" id="climb">
       <div class="climb-pin">
         <div class="container">
-          <p class="climb-lead reveal"><span>You scrolled down.</span> <span>The line went up.</span></p>
-          <h2 class="reveal"><span>The next 30 days will pass anyway.</span> <span class="mark" id="lastLine">Let them build your brand.</span></h2>
+          <h2 class="reveal"><span>You scrolled down.</span> <span>The line went up.</span></h2>
           <p class="reveal" id="lastDate"></p>
-          <div class="goals reveal" id="goals" role="group" aria-labelledby="goalsAsk"><p id="goalsAsk">What should we work on first?</p>
-            <button type="button" aria-pressed="false">More orders</button><button type="button" aria-pressed="false">Better photos</button><button type="button" aria-pressed="false">A new product</button><button type="button" aria-pressed="false">My own website</button>
-          </div>
-          <div class="last-row reveal"><a href="#contact" class="btn hl" id="lastBtn" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> <span>Start your day 1</span></a><a class="last-free" href="#check">Not sure yet? Get 3 free tips first</a></div>
         </div>
         <small><span class="container" style="display:block">The line is an illustration, not a sales forecast.</span></small>
+      </div>
+    </section>
+
+    <!-- ================= LAST PICTURE: ONE SHOP STILL OPEN ================= -->
+    <section class="street" id="street">
+      <svg class="night" id="night" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="nSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070406"/><stop offset=".7" stop-color="#1a070e"/><stop offset="1" stop-color="#2a0a15"/></linearGradient>
+<linearGradient id="nRoad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#170d11"/><stop offset="1" stop-color="#070506"/></linearGradient>
+<radialGradient id="nRoom" cx=".5" cy=".3" r=".85"><stop offset="0" stop-color="#ffe9b4"/><stop offset=".45" stop-color="#f3b653"/><stop offset="1" stop-color="#9a4a17"/></radialGradient>
+<linearGradient id="nSpill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf78" stop-opacity=".8"/><stop offset="1" stop-color="#ffb84a" stop-opacity="0"/></linearGradient>
+<radialGradient id="nGlow"><stop offset="0" stop-color="#ffc46a" stop-opacity=".55"/><stop offset=".45" stop-color="#e0802f" stop-opacity=".2"/><stop offset="1" stop-color="#e0802f" stop-opacity="0"/></radialGradient>
+<linearGradient id="nGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0c4"/><stop offset=".55" stop-color="#ecc073"/><stop offset="1" stop-color="#c98a35"/></linearGradient>
+<pattern id="nSlat" width="20" height="15" patternUnits="userSpaceOnUse"><rect width="20" height="15" fill="#33262b"/><rect width="20" height="3" fill="#47363c"/><rect y="12" width="20" height="3" fill="#1c1317"/></pattern>
+<pattern id="nSlatOwn" width="20" height="15" patternUnits="userSpaceOnUse"><rect width="20" height="15" fill="#6d5257"/><rect width="20" height="3" fill="#92737a"/><rect y="12" width="20" height="3" fill="#3d2a2f"/></pattern>
+<pattern id="nLeaf" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#4fdc94"/><rect width="1.4" height="7" fill="#9af7c7"/></pattern>
+<clipPath id="nDoor"><rect x="990" y="424" width="300" height="288"/></clipPath>
+<g id="nShop"><rect width="300" height="400" fill="#1b1014"/><rect x="6" y="8" width="288" height="62" rx="3" fill="#271a1f"/><rect x="6" y="8" width="288" height="62" rx="3" fill="none" stroke="#3a282f" stroke-width="2"/><path d="M60 39h180" stroke="#3b2a30" stroke-width="9" stroke-linecap="round"/><rect x="18" y="84" width="264" height="306" fill="url(#nSlat)"/><rect x="18" y="84" width="264" height="26" fill="#120a0d" opacity=".65"/><rect x="18" y="378" width="264" height="12" fill="#4a383e"/><rect x="143" y="368" width="14" height="13" rx="2" fill="#7b6349"/><path d="M146 369v-4a4 4 0 0 1 8 0v4" fill="none" stroke="#7b6349" stroke-width="2.4"/><rect y="390" width="300" height="10" fill="#241519"/></g>
+</defs>
+<rect x="0" y="0" width="1600" height="900" fill="url(#nSky)"/>
+<circle cx="663" cy="46" r="1.2" fill="#fff" opacity="0.6"/>
+<circle cx="98" cy="26" r="1.6" fill="#fff" opacity="0.25"/>
+<circle cx="748" cy="157" r="1" fill="#fff" opacity="0.6"/>
+<circle cx="439" cy="17" r="1" fill="#fff" opacity="0.4"/>
+<circle cx="856" cy="25" r="1" fill="#fff" opacity="0.25"/>
+<circle cx="1128" cy="116" r="1" fill="#fff" opacity="0.6"/>
+<circle cx="253" cy="65" r="1.6" fill="#fff" opacity="0.6"/>
+<circle cx="1193" cy="23" r="1.6" fill="#fff" opacity="0.6"/>
+<circle cx="812" cy="20" r="1" fill="#fff" opacity="0.25"/>
+<circle cx="1140" cy="42" r="1.2" fill="#fff" opacity="0.4"/>
+<circle cx="295" cy="146" r="1" fill="#fff" opacity="0.6"/>
+<circle cx="631" cy="151" r="1.6" fill="#fff" opacity="0.25"/>
+<circle cx="211" cy="156" r="1.6" fill="#fff" opacity="0.6"/>
+<circle cx="384" cy="103" r="1" fill="#fff" opacity="0.6"/>
+<circle cx="1458" cy="24" r="1.6" fill="#fff" opacity="0.25"/>
+<circle cx="1267" cy="60" r="1.2" fill="#fff" opacity="0.6"/>
+<circle cx="1088" cy="117" r="1.2" fill="#fff" opacity="0.4"/>
+<circle cx="1199" cy="124" r="1.2" fill="#fff" opacity="0.4"/>
+<circle cx="508" cy="54" r="1.6" fill="#fff" opacity="0.25"/>
+<circle cx="167" cy="155" r="1.2" fill="#fff" opacity="0.6"/>
+<circle cx="1013" cy="95" r="1.6" fill="#fff" opacity="0.4"/>
+<circle cx="589" cy="163" r="1" fill="#fff" opacity="0.25"/>
+<circle cx="1048" cy="115" r="1" fill="#fff" opacity="0.4"/>
+<circle cx="311" cy="133" r="1.2" fill="#fff" opacity="0.25"/>
+<circle cx="1368" cy="27" r="1.6" fill="#fff" opacity="0.6"/>
+<circle cx="642" cy="95" r="1.6" fill="#fff" opacity="0.4"/>
+<circle cx="1217" cy="135" r="1.6" fill="#fff" opacity="0.4"/>
+<circle cx="140" cy="31" r="1.2" fill="#fff" opacity="0.4"/>
+<circle cx="1427" cy="178" r="1" fill="#fff" opacity="0.25"/>
+<circle cx="1497" cy="187" r="1.2" fill="#fff" opacity="0.6"/>
+<circle cx="1183" cy="182" r="1.2" fill="#fff" opacity="0.4"/>
+<circle cx="1467" cy="106" r="1.6" fill="#fff" opacity="0.4"/>
+<circle cx="46" cy="126" r="1.2" fill="#fff" opacity="0.25"/>
+<circle cx="1251" cy="37" r="1.2" fill="#fff" opacity="0.25"/>
+<circle cx="446" cy="204" r="1.2" fill="#fff" opacity="0.25"/>
+<circle cx="1512" cy="71" r="1.2" fill="#fff" opacity="0.4"/>
+<circle cx="1016" cy="28" r="1" fill="#fff" opacity="0.4"/>
+<circle cx="822" cy="148" r="1.2" fill="#fff" opacity="0.25"/>
+<circle cx="881" cy="148" r="1.2" fill="#fff" opacity="0.6"/>
+<circle cx="850" cy="99" r="1.6" fill="#fff" opacity="0.4"/>
+<circle cx="472" cy="46" r="1" fill="#fff" opacity="0.25"/>
+<circle cx="309" cy="67" r="1.6" fill="#fff" opacity="0.25"/>
+<circle cx="24" cy="132" r="1.6" fill="#fff" opacity="0.25"/>
+<circle cx="538" cy="80" r="1" fill="#fff" opacity="0.25"/>
+<circle cx="858" cy="144" r="1.2" fill="#fff" opacity="0.6"/>
+<circle cx="1159" cy="89" r="1" fill="#fff" opacity="0.6"/>
+<rect x="-10" y="196" width="315" height="560" fill="#120a0d"/>
+<rect x="-14" y="188" width="323" height="10" fill="#22151a"/>
+<rect x="14" y="230" width="40" height="44" fill="#1e1216"/>
+<rect x="33" y="230" width="2" height="44" fill="#120a0d"/>
+<rect x="109" y="230" width="40" height="44" fill="#1e1216"/>
+<rect x="128" y="230" width="2" height="44" fill="#120a0d"/>
+<rect x="204" y="230" width="40" height="44" fill="#1e1216"/>
+<rect x="223" y="230" width="2" height="44" fill="#120a0d"/>
+<rect x="305" y="120" width="320" height="560" fill="#120a0d"/>
+<rect x="301" y="112" width="328" height="10" fill="#22151a"/>
+<rect x="329" y="154" width="40" height="44" fill="#1e1216"/>
+<rect x="348" y="154" width="2" height="44" fill="#120a0d"/>
+<rect x="329" y="226" width="40" height="44" fill="#1e1216"/>
+<rect x="348" y="226" width="2" height="44" fill="#120a0d"/>
+<rect x="329" y="298" width="40" height="44" fill="#1e1216"/>
+<rect x="348" y="298" width="2" height="44" fill="#120a0d"/>
+<rect x="426" y="154" width="40" height="44" fill="#1e1216"/>
+<rect x="445" y="154" width="2" height="44" fill="#120a0d"/>
+<rect x="426" y="226" width="40" height="44" fill="#1e1216"/>
+<rect x="445" y="226" width="2" height="44" fill="#120a0d"/>
+<rect x="426" y="298" width="40" height="44" fill="#1e1216"/>
+<rect x="445" y="298" width="2" height="44" fill="#120a0d"/>
+<rect x="522" y="154" width="40" height="44" fill="#1e1216"/>
+<rect x="541" y="154" width="2" height="44" fill="#120a0d"/>
+<rect x="522" y="226" width="40" height="44" fill="#1e1216"/>
+<rect x="541" y="226" width="2" height="44" fill="#120a0d"/>
+<rect x="522" y="298" width="40" height="44" fill="#1e1216"/>
+<rect x="541" y="298" width="2" height="44" fill="#120a0d"/>
+<rect x="625" y="226" width="325" height="560" fill="#120a0d"/>
+<rect x="621" y="218" width="333" height="10" fill="#22151a"/>
+<rect x="649" y="260" width="40" height="44" fill="#1e1216"/>
+<rect x="668" y="260" width="2" height="44" fill="#120a0d"/>
+<rect x="747" y="260" width="40" height="44" fill="#1e1216"/>
+<rect x="766" y="260" width="2" height="44" fill="#120a0d"/>
+<rect x="846" y="260" width="40" height="44" fill="#1e1216"/>
+<rect x="865" y="260" width="2" height="44" fill="#120a0d"/>
+<rect x="950" y="168" width="385" height="560" fill="#120a0d"/>
+<rect x="946" y="160" width="393" height="10" fill="#22151a"/>
+<rect x="974" y="202" width="40" height="44" fill="#1e1216"/>
+<rect x="993" y="202" width="2" height="44" fill="#120a0d"/>
+<rect x="974" y="274" width="40" height="44" fill="#1e1216"/>
+<rect x="993" y="274" width="2" height="44" fill="#120a0d"/>
+<rect x="1063" y="202" width="40" height="44" fill="#1e1216"/>
+<rect x="1082" y="202" width="2" height="44" fill="#120a0d"/>
+<rect x="1063" y="274" width="40" height="44" fill="#1e1216"/>
+<rect x="1082" y="274" width="2" height="44" fill="#120a0d"/>
+<rect x="1152" y="202" width="40" height="44" fill="#1e1216"/>
+<rect x="1171" y="202" width="2" height="44" fill="#120a0d"/>
+<rect x="1152" y="274" width="40" height="44" fill="#1e1216"/>
+<rect x="1171" y="274" width="2" height="44" fill="#120a0d"/>
+<rect x="1240" y="202" width="40" height="44" fill="#1e1216"/>
+<rect x="1259" y="202" width="2" height="44" fill="#120a0d"/>
+<rect x="1240" y="274" width="40" height="44" fill="#1e1216"/>
+<rect x="1259" y="274" width="2" height="44" fill="#120a0d"/>
+<rect x="1335" y="110" width="300" height="560" fill="#120a0d"/>
+<rect x="1331" y="102" width="308" height="10" fill="#22151a"/>
+<rect x="1359" y="144" width="40" height="44" fill="#1e1216"/>
+<rect x="1378" y="144" width="2" height="44" fill="#120a0d"/>
+<rect x="1359" y="216" width="40" height="44" fill="#1e1216"/>
+<rect x="1378" y="216" width="2" height="44" fill="#120a0d"/>
+<rect x="1359" y="288" width="40" height="44" fill="#1e1216"/>
+<rect x="1378" y="288" width="2" height="44" fill="#120a0d"/>
+<rect x="1449" y="144" width="40" height="44" fill="#1e1216"/>
+<rect x="1468" y="144" width="2" height="44" fill="#120a0d"/>
+<rect x="1449" y="216" width="40" height="44" fill="#1e1216"/>
+<rect x="1468" y="216" width="2" height="44" fill="#120a0d"/>
+<rect x="1449" y="288" width="40" height="44" fill="#1e1216"/>
+<rect x="1468" y="288" width="2" height="44" fill="#120a0d"/>
+<rect x="1539" y="144" width="40" height="44" fill="#1e1216"/>
+<rect x="1558" y="144" width="2" height="44" fill="#120a0d"/>
+<rect x="1539" y="216" width="40" height="44" fill="#1e1216"/>
+<rect x="1558" y="216" width="2" height="44" fill="#120a0d"/>
+<rect x="1539" y="288" width="40" height="44" fill="#1e1216"/>
+<rect x="1558" y="288" width="2" height="44" fill="#120a0d"/>
+<path d="M-10 90C300 190 700 180 1010 96S1420 70 1610 130" fill="none" stroke="#2c1c22" stroke-width="2.5"/>
+<path d="M-10 130C340 250 660 210 1010 104S1450 110 1610 176" fill="none" stroke="#2c1c22" stroke-width="2.5"/>
+<path d="M-10 60C260 150 640 150 1010 90S1380 50 1610 84" fill="none" stroke="#2c1c22" stroke-width="2.5"/>
+<use href="#nShop" x="2" y="320"/>
+<use href="#nShop" x="322" y="320"/>
+<use href="#nShop" x="642" y="320"/>
+<use href="#nShop" x="1346" y="320"/>
+<rect x="0" y="720" width="1600" height="180" fill="url(#nRoad)"/>
+<path d="M0 722h1600" stroke="#3a262d" stroke-width="4"/>
+<path d="M40 834h150M330 834h150M620 834h150M910 834h150M1200 834h150M1490 834h110" stroke="#2f2025" stroke-width="8"/>
+<g fill="#0d0709" stroke="#4a343b" stroke-width="2"><path d="M742 726c-6-26 20-40 48-38 32 2 50 14 50 38z"/><path d="M752 726c-16 2-28-4-26-14 2-9 12-13 22-11l4-9 9 9c9 4 11 20 2 25z"/><path d="M838 722c12 2 16-10 6-18" fill="none" stroke-width="5" stroke-linecap="round"/></g>
+<ellipse class="n-light" cx="1140" cy="560" rx="560" ry="420" fill="url(#nGlow)"/>
+<rect x="960" y="320" width="360" height="402" fill="#5c0f22"/>
+<rect x="960" y="320" width="30" height="402" fill="#74152c"/>
+<rect x="1290" y="320" width="30" height="402" fill="#74152c"/>
+<rect x="990" y="424" width="300" height="288" fill="#0b0608"/>
+<g clip-path="url(#nDoor)"><g class="n-room">
+<rect x="990" y="424" width="300" height="288" fill="url(#nRoom)"/>
+<path d="M1004 462h272" stroke="#6b3412" stroke-width="5"/>
+<path d="M1034 462v8M1024 474l10-5 10 5 13 15-9 8-4-4v48h-20v-48l-4 4-9-8z" fill="#800020" stroke="#800020" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1084 462v8M1074 474l10-5 10 5 13 15-9 8-4-4v48h-20v-48l-4 4-9-8z" fill="#1f8f57" stroke="#1f8f57" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1196 462v8M1186 474l10-5 10 5 13 15-9 8-4-4v48h-20v-48l-4 4-9-8z" fill="#c2243f" stroke="#c2243f" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1246 462v8M1236 474l10-5 10 5 13 15-9 8-4-4v48h-20v-48l-4 4-9-8z" fill="#7a4a12" stroke="#7a4a12" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1140 424v26" stroke="#6b3412" stroke-width="4"/><path d="M1118 470c0-14 10-22 22-22s22 8 22 22z" fill="#800020"/><ellipse cx="1140" cy="472" rx="17" ry="7" fill="#fffbe8"/>
+<rect x="1002" y="574" width="276" height="7" fill="#6b3412"/>
+<rect x="1010" y="542" width="30" height="32" fill="#5c0f22" rx="2"/>
+<rect x="1052" y="554" width="30" height="20" fill="#c2243f" rx="2"/>
+<rect x="1094" y="548" width="30" height="26" fill="#c2243f" rx="2"/>
+<rect x="1130" y="554" width="24" height="20" fill="#c2243f" rx="2"/>
+<rect x="1166" y="554" width="24" height="20" fill="#fff1d2" rx="2"/>
+<rect x="1194" y="548" width="18" height="26" fill="#fff1d2" rx="2"/>
+<rect x="1216" y="542" width="24" height="32" fill="#800020" rx="2"/>
+<rect x="1244" y="542" width="18" height="32" fill="#fff1d2" rx="2"/>
+<rect x="1002" y="626" width="276" height="7" fill="#6b3412"/>
+<rect x="1010" y="600" width="18" height="26" fill="#c98a35" rx="2"/>
+<rect x="1032" y="606" width="18" height="20" fill="#c98a35" rx="2"/>
+<rect x="1056" y="594" width="18" height="32" fill="#1f8f57" rx="2"/>
+<rect x="1080" y="600" width="30" height="26" fill="#c2243f" rx="2"/>
+<rect x="1114" y="600" width="18" height="26" fill="#c2243f" rx="2"/>
+<rect x="1138" y="600" width="24" height="26" fill="#800020" rx="2"/>
+<rect x="1166" y="594" width="18" height="32" fill="#1f8f57" rx="2"/>
+<rect x="1196" y="600" width="24" height="26" fill="#5c0f22" rx="2"/>
+<rect x="1224" y="606" width="30" height="20" fill="#fff1d2" rx="2"/>
+<rect x="1040" y="660" width="200" height="52" fill="#5a2a10"/>
+<rect x="1030" y="654" width="220" height="9" fill="#7d4119"/>
+</g><g class="n-shutter">
+<rect x="990" y="424" width="300" height="288" fill="url(#nSlatOwn)"/>
+<rect x="990" y="700" width="300" height="12" fill="#a5858c"/>
+<rect x="1126" y="690" width="28" height="8" fill="#d8b98a" rx="3"/>
+</g></g>
+<rect x="990" y="424" width="300" height="9" fill="#2b0610"/>
+<path class="n-light" d="M990 722h300l250 178H740z" fill="url(#nSpill)"/>
+<rect x="976" y="712" width="328" height="12" fill="#8a1f38"/>
+<g class="n-box" style="--n:0">
+<rect x="1298" y="676" width="58" height="46" fill="#c98f4e"/>
+<rect x="1323.0" y="676" width="8" height="46" fill="#e8bd80"/>
+<rect x="1303" y="707" width="15" height="9" fill="url(#nLeaf)"/>
+</g>
+<g class="n-box" style="--n:1">
+<rect x="1308" y="640" width="42" height="36" fill="#c98f4e"/>
+<rect x="1325.0" y="640" width="8" height="36" fill="#e8bd80"/>
+<rect x="1313" y="661" width="15" height="9" fill="url(#nLeaf)"/>
+</g>
+<g class="n-box" style="--n:2">
+<rect x="930" y="684" width="50" height="38" fill="#c98f4e"/>
+<rect x="951.0" y="684" width="8" height="38" fill="#e8bd80"/>
+<rect x="935" y="707" width="15" height="9" fill="url(#nLeaf)"/>
+</g>
+<rect x="950" y="318" width="380" height="84" fill="#1d070d" rx="6"/>
+<rect class="n-frame" x="955" y="323" width="370" height="74" rx="4" fill="none" stroke="#ecc073" stroke-width="3"/>
+<g class="n-bulbs" fill="#ffe7ac"><circle cx="970" cy="323" r="4"/><circle cx="1004" cy="323" r="4"/><circle cx="1038" cy="323" r="4"/><circle cx="1072" cy="323" r="4"/><circle cx="1106" cy="323" r="4"/><circle cx="1140" cy="323" r="4"/><circle cx="1174" cy="323" r="4"/><circle cx="1208" cy="323" r="4"/><circle cx="1242" cy="323" r="4"/><circle cx="1276" cy="323" r="4"/><circle cx="1310" cy="323" r="4"/><circle cx="970" cy="397" r="4"/><circle cx="1004" cy="397" r="4"/><circle cx="1038" cy="397" r="4"/><circle cx="1072" cy="397" r="4"/><circle cx="1106" cy="397" r="4"/><circle cx="1140" cy="397" r="4"/><circle cx="1174" cy="397" r="4"/><circle cx="1208" cy="397" r="4"/><circle cx="1242" cy="397" r="4"/><circle cx="1276" cy="397" r="4"/><circle cx="1310" cy="397" r="4"/></g>
+<text class="n-name" id="signName" x="1140" y="376" text-anchor="middle" fill="url(#nGold)" font-size="46">Your Shop</text>
+<g class="n-msg"><path d="M768 458h162a12 12 0 0 1 12 12v32l20 14-20 8v26a12 12 0 0 1-12 12H768a12 12 0 0 1-12-12v-80a12 12 0 0 1 12-12z" fill="#fff"/><g fill="#1a0d11" font-size="27" font-weight="700"><text id="msgA" x="774" y="492">Is this</text><text id="msgB" x="774" y="522">available?</text></g><text x="774" y="549" fill="#6b5a60" font-size="19" font-weight="600">11:07 PM</text></g>
+<g class="n-open"><path d="M1262 402v16M1318 402v16" stroke="#ecc073" stroke-width="2"/><rect x="1246" y="416" width="88" height="36" rx="5" fill="url(#nLeaf)"/><text id="signOpen" x="1290" y="441" text-anchor="middle" font-size="20" font-weight="800" fill="#06230f">OPEN</text></g>
+</svg>
+      <div class="container street-text">
+        <p class="street-lead">It's 11 at night.</p>
+        <h2><span class="l1">The whole street is closed.</span> <span class="l2"><span class="mark">Yours is still open.</span></span></h2>
+        <p class="street-p">Online, people can find you and order at any hour. The next 30 days will pass anyway. <strong id="lastLine">Let them build your brand.</strong></p>
+      </div>
+      <div class="container street-ask">
+        <label for="signIn">Put your shop name on the sign</label>
+        <input id="signIn" type="text" maxlength="28" autocomplete="organization" enterkeyhint="done" spellcheck="false" placeholder="Your shop name" />
+        <div class="goals" id="goals" role="group" aria-labelledby="goalsAsk"><p id="goalsAsk">What should we work on first?</p>
+          <button type="button" aria-pressed="false">More orders</button><button type="button" aria-pressed="false">Better photos</button><button type="button" aria-pressed="false">A new product</button><button type="button" aria-pressed="false">My own website</button>
+        </div>
+        <div class="last-row"><a href="#contact" class="btn hl" id="lastBtn" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> <span>Start your day 1</span></a><a class="last-free" href="#check">Not sure yet? Get 3 free tips first</a></div>
       </div>
     </section>
 
@@ -1498,6 +1743,8 @@
         "Start today and your day 30 is {d}. The climb is our job.": "आज शुरू करें तो आपका 30वाँ दिन {d} है। मेहनत हमारी।", "Start today and your day 30 is {d}. You look after your products and orders. We keep working on the line.": "आज शुरू करें तो आपका 30वाँ दिन {d} है। आप अपने प्रोडक्ट और ऑर्डर संभालें, लाइन पर काम हम करते रहेंगे।",
         "What should we work on first?": "सबसे पहले किस पर काम करें?", "More orders": "ज़्यादा ऑर्डर", "Better photos": "बेहतर फ़ोटो", "A new product": "नया प्रोडक्ट", "My own website": "मेरी अपनी वेबसाइट", "Work on first": "सबसे पहले काम",
         "Not sure yet? Get 3 free tips first": "अभी तय नहीं? पहले 3 मुफ़्त सुझाव लें", "Hi, I want to start my day 1 with you.": "नमस्ते, मैं आपके साथ अपना पहला दिन शुरू करना चाहता/चाहती हूँ।",
+        "It's 11 at night.": "रात के 11 बजे हैं।", "The whole street is closed.": "पूरा बाज़ार बंद है।", "Yours is still open.": "आपकी दुकान अब भी खुली है।", "Online, people can find you and order at any hour. The next 30 days will pass anyway.": "ऑनलाइन लोग आपको किसी भी समय ढूँढ सकते हैं और ऑर्डर कर सकते हैं। अगले 30 दिन तो वैसे भी बीत जाएँगे।",
+        "Put your shop name on the sign": "बोर्ड पर अपनी दुकान का नाम लिखें", "Your shop name": "आपकी दुकान का नाम", "Your Shop": "आपकी दुकान", "OPEN": "खुला है", "Is this": "क्या यह", "available?": "मिलेगा?",
         "You scrolled down.": "आप नीचे आए।", "The line went up.": "लाइन ऊपर गई।", "That was 30 days, the length of one plan. You look after your products and orders. We keep working on the line.": "ये 30 दिन थे, यानी एक प्लान की अवधि। आप अपने प्रोडक्ट और ऑर्डर संभालें, लाइन पर काम हम करते रहेंगे।", "Start your day 1": "अपना पहला दिन शुरू करें", "The line is an illustration, not a sales forecast.": "यह लाइन सिर्फ़ एक चित्र है, सेल का अनुमान नहीं।",
 
         "Let's grow your business together": "आइए, मिलकर आपका बिज़नेस बढ़ाएँ", "Call, WhatsApp or email us to discuss your store and find the right plan.": "अपने स्टोर के बारे में बात करने और सही प्लान चुनने के लिए कॉल, WhatsApp या ईमेल करें।", "Call": "कॉल", "Call Raghwendra": "Raghwendra को कॉल करें", "Call Shivam": "Shivam को कॉल करें", "WhatsApp Raghwendra": "Raghwendra को WhatsApp करें", "WhatsApp Shivam": "Shivam को WhatsApp करें",
@@ -2008,8 +2255,8 @@
         var lead = hero.querySelector(".hero-lead"), start = clamp((grid.offsetLeft + lead.offsetWidth) / W - 0.04, 0.49, 0.6);
         heroCam = fitShot(0.5, 0.24, wide ? start : 0.06, wide ? 0.86 : low, wide ? 0.925 : 0.88, wide ? 0.21 : high);
         var box = climb.querySelector(".container"), last = box.lastElementChild;
-        copyBox = { r: box.offsetLeft + Math.min(box.offsetWidth, Math.max($("goals").offsetWidth, $("lastDate").offsetWidth)), b: last.offsetTop + last.offsetHeight };
-        finalCam = fitShot(0.34, 0.24, wide ? 0.09 : 0.06, wide ? 0.84 : 0.85, wide ? 0.92 : 0.88, wide ? 0.22 : clamp((copyBox.b + 70) / H, 0.5, 0.78));
+        copyBox = { r: box.offsetLeft + Math.max(box.querySelector("h2").offsetWidth, last.offsetWidth), b: last.offsetTop + last.offsetHeight };
+        finalCam = fitShot(0.34, 0.24, wide ? 0.09 : 0.06, wide ? 0.84 : 0.85, wide ? 0.92 : 0.88, wide ? 0.22 : clamp((copyBox.b + 70) / H, 0.5, 0.72));
 
         // camera list: from .. to = stretch of page where the shot holds; between two shots the camera flies
         var sx = wide ? 0.55 : 0.45, u = wide ? 15 : 8.5, dim = wide ? 0.62 : 0.5;
@@ -2512,7 +2759,7 @@
       // ---------- the end of the ride: the visitor's name ----------
       var brandIn = $("brandIn"), pic = $("pic");
       function spark(now) { burst = now; if (sound) [12, 18, 24, 30].forEach(function (d, i) { setTimeout(function () { if (sound) sound.note(d); }, i * 110); }); }
-      function cleanName(v) { return String(v || "").replace(/[\u0000-\u001f\u007f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 22); }
+      function cleanName(v) { return String(v || "").replace(/[\u0000-\u001f\u007f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 28); }
       function showName(text) { // while typing, and after
         text = text || t("Your Brand"); $("nameLit").textContent = text;
         nameText = text; placeSignsAgain();
@@ -2526,7 +2773,29 @@
         lastWords();
         showName(brand);
       }
-      var goal = "";
+      var goal = "", signIn = $("signIn"), sign = $("signName"), street = $("street");
+      function paintSign() { // the visitor's name on the shop, always inside the board
+        sign.textContent = brand || t("Your Shop"); $("signOpen").textContent = t("OPEN"); $("msgA").textContent = t("Is this"); $("msgB").textContent = t("available?"); sign.setAttribute("font-size", 50);
+        if (/[\u0900-\u097f]/.test(sign.textContent)) hindiLetters(function () {});
+        var w = 0; try { w = sign.getComputedTextLength(); } catch (e) {}
+        if (w > 330) sign.setAttribute("font-size", (50 * 330 / w).toFixed(1));
+        if (document.activeElement !== signIn) signIn.value = brand;
+      }
+      signIn.addEventListener("input", function () { brand = cleanName(signIn.value); try { localStorage.setItem("brand", brand); } catch (e) {} lastWords(); });
+      signIn.addEventListener("change", brandReady);
+      signIn.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); signIn.blur(); } });
+      function openShop() { street.classList.add("play"); street.classList.remove("wait"); if (sound) [12, 18, 24, 30].forEach(function (d, i) { setTimeout(function () { if (sound) sound.note(d); }, 1500 + i * 420); }); }
+      function frameStreet() { // phones look straight at the shop; wider screens keep it right of the words
+        var w = Math.min(1600, 900 * street.offsetWidth / Math.max(street.offsetHeight, 1));
+        $("night").setAttribute("viewBox", window.innerWidth > 860 ? Math.max(0, Math.round(1380 - w)) + " 0 " + Math.round(w) + " 900" : "740 206 800 656");
+      }
+      frameStreet(); ["resize", "load"].forEach(function (n) { window.addEventListener(n, frameStreet); });
+      if (hasIO) new IntersectionObserver(function (e) { root.classList.toggle("in-street", e[0].isIntersecting); }, { rootMargin: "-40% 0px -30% 0px" }).observe(street); // it has its own WhatsApp button
+      if (hasIO && !reduceMotion) {
+        street.classList.add("wait");
+        var sio = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { sio.disconnect(); openShop(); } }, { rootMargin: "0px 0px -36% 0px" });
+        sio.observe($("night"));
+      }
       function dayThirty() { // a real date: start today and today is day 1
         var d = new Date(); d.setDate(d.getDate() + 29); return d.toLocaleDateString(LANG === "hi" ? "hi-IN-u-nu-latn" : "en-IN", { day: "numeric", month: "long" });
       }
@@ -2536,6 +2805,7 @@
         $("lastLine").textContent = brand ? t("Let them build {b}.", { b: brand }) : t("Let them build your brand.");
         $("lastDate").textContent = t("Start today and your day 30 is {d}. You look after your products and orders. We keep working on the line.", d);
         $("lastBtn").lastChild.textContent = brand ? t("Start day 1 for {b}", { b: brand }) : t("Start your day 1");
+        paintSign();
         $("lastBtn").href = waLink((brand ? t("Hi, my brand is {b}. I want to start my day 1 with you.", { b: brand }) : t("Hi, I want to start my day 1 with you.")) + (goal ? "\n" + t("Work on first") + ": " + t(goal) : ""));
         all("#goals button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.goal === goal)); });
       }
