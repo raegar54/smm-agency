@@ -429,7 +429,7 @@
     #heroTitle.words-in .word > span { transform: none; opacity: 1; }
 
     /* Services as a ride: billboards stand beside the track and fly past (only with WebGL and motion on) */
-    .ride-skip { display: none; }
+    .ride-skip, .ride-wa { display: none; }
     .riding #services { height: 1115vh; padding: 0; }
     .riding #services > .container { position: sticky; top: 0; width: 100%; height: 100vh; height: 100svh; overflow: hidden; overflow: clip; } /* clip: a touched button must not scroll the ride sideways or up */
     .riding .ledger { border: 0; }
@@ -484,12 +484,15 @@
     html:not(.riding) .if-ride, .riding .if-list { display: none; }
     .riding.to-ride .ride-bar { position: fixed; } /* the page is rolling towards the ride: Stop is already there */
     @media (max-width: 860px) {
-      :is(.in-ride, .in-street) .wa-float { opacity: 0; visibility: hidden; }
-      .riding .ride-bar { display: grid; grid-template-columns: auto 1fr; width: min(480px, 100% - 20px); bottom: 12px; }
+      .in-ride .wa-float { opacity: 0; visibility: hidden; } /* during the ride its place is in the bar, so it never covers a panel */
+      .riding .ride-wa { display: inline-flex; align-items: center; justify-content: center; gap: 7px; justify-self: center; grid-row: 1; grid-column: 2; min-width: 48px; min-height: 44px; padding: 0 13px; border-radius: 5px; background: #1fae5b; color: #fff; font-size: 15px; font-weight: 700; }
+      .riding .ride-wa svg { width: 21px; height: 21px; flex: none; } .ride-wa:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+      .riding .ride-bar { display: grid; grid-template-columns: auto 1fr auto; width: min(480px, 100% - 20px); bottom: 12px; }
       .riding .ride-tabs { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: 0; }
       .riding .ride-tabs button { flex: 1 1 auto; padding: 0 6px; font-size: 14.5px; }
-      .riding .ride-skip { justify-self: end; }
+      .riding .ride-skip { justify-self: end; padding: 0 9px; }
     }
+    @media (max-width: 388px) { .ride-wa span { display: none; } }
     @media (max-width: 860px) and (max-height: 740px) {
       .riding .has-plan { padding: 16px 20px 10px; }
       .riding .has-plan h3 { font-size: 24px; }
@@ -946,6 +949,7 @@
           <div class="ride-tabs" id="rideTabs" role="group" aria-label="Show what is inside">
             <button type="button" data-ride="-1" aria-pressed="true">Services</button><button type="button" data-ride="0" aria-pressed="false">Basic</button><button type="button" data-ride="1" aria-pressed="false">Grow</button><button type="button" data-ride="2" aria-pressed="false">Plus</button><button type="button" data-ride="3" aria-pressed="false">Advanced</button>
           </div>
+          <a class="ride-wa" href="https://wa.me/917275198910?text=Hi%2C%20I%20want%20to%20know%20more%20about%20your%20plans." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
           <a class="ride-skip" href="#plans">Skip the ride</a>
         </div>
         <div class="ledger">
@@ -2791,7 +2795,6 @@
         $("night").setAttribute("viewBox", window.innerWidth > 860 ? Math.max(0, Math.round(1380 - w)) + " 0 " + Math.round(w) + " 900" : "740 206 800 656");
       }
       frameStreet(); ["resize", "load"].forEach(function (n) { window.addEventListener(n, frameStreet); });
-      if (hasIO) new IntersectionObserver(function (e) { root.classList.toggle("in-street", e[0].isIntersecting); }, { rootMargin: "-40% 0px -30% 0px" }).observe(street); // it has its own WhatsApp button
       if (hasIO && !reduceMotion) {
         street.classList.add("wait");
         var sio = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { sio.disconnect(); openShop(); } }, { rootMargin: "0px 0px -36% 0px" });
