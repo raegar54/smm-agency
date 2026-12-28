@@ -300,6 +300,7 @@
     .climb p { color: rgba(255, 255, 255, .8); font-size: 18px; max-width: 46ch; }
     .climb h2 span { display: block; } .climb .btn { margin-top: 24px; }
     /* the last picture: a closed street at night, one shop open */
+    #street { scroll-margin-top: -84px; }
     .street { position: relative; z-index: 1; overflow: hidden; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 20px; padding: 104px 0 48px; background: #0a0507; }
     .night { position: absolute; inset: 0; width: 100%; height: 100%; }
     .street::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 5, 7, .93) 0%, rgba(10, 5, 7, .82) 34%, rgba(10, 5, 7, 0) 50%); pointer-events: none; }
@@ -955,7 +956,7 @@
             <button type="button" data-ride="-1" aria-pressed="true">Services</button><button type="button" data-ride="0" aria-pressed="false">Basic</button><button type="button" data-ride="1" aria-pressed="false">Grow</button><button type="button" data-ride="2" aria-pressed="false">Plus</button><button type="button" data-ride="3" aria-pressed="false">Advanced</button>
           </div>
           <a class="ride-wa" href="https://wa.me/917275198910?text=Hi%2C%20I%20want%20to%20know%20more%20about%20your%20plans." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
-          <a class="ride-skip" href="#plans">Skip the ride</a>
+          <a class="ride-skip" href="#street">Skip the ride</a>
         </div>
         <div class="ledger">
           <article class="ledger-row reveal"><h3>Seller Account Setup</h3><p>Get started on the right marketplaces without the paperwork stress.</p><ul><li>New account creation &amp; onboarding</li><li>Brand store setup</li><li>Fulfilment (FBA / Flipkart) preparation</li></ul></article>
@@ -2717,6 +2718,13 @@
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureAll);
       if ("ResizeObserver" in window) new ResizeObserver(measureAll).observe(document.getElementById("top"));
 
+      // a link such as /#street opens at the right place, also after the ride has made the page longer
+      (function () {
+        var el = /^#[\w-]+$/.test(location.hash) && $(location.hash.slice(1)), mine = -1; if (!el || el === hero || el.id === "top") return;
+        function land() { if (mine >= 0 && Math.abs(window.scrollY - mine) > 60) return; measureAll(); el.scrollIntoView({ behavior: "instant", block: "start" }); mine = window.scrollY; }
+        land(); window.addEventListener("load", function () { land(); setTimeout(land, 350); });
+      })();
+
       // ---------- one animation loop ----------
       var ruler = document.getElementById("ruler"), rulerTag = ruler.querySelector("b"), shownDay = 0;
       var mouse = { x: 0, y: 0, sx: 0, sy: 0 };
@@ -2820,10 +2828,13 @@
         $("night").setAttribute("viewBox", window.innerWidth > 860 ? Math.max(0, Math.round(1380 - w)) + " 0 " + Math.round(w) + " 900" : "740 206 800 656");
       }
       frameStreet(); ["resize", "load"].forEach(function (n) { window.addEventListener(n, frameStreet); });
-      if (hasIO && !reduceMotion) {
+      if (!reduceMotion) {
         street.classList.add("wait");
-        var sio = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { sio.disconnect(); openShop(); } }, { rootMargin: "0px 0px -36% 0px" });
-        sio.observe($("night"));
+        var lookStreet = function () { // plain measuring, so it works in every phone browser
+          var q = $("night").getBoundingClientRect(); if (q.top > window.innerHeight * 0.64 || q.bottom < 0) return;
+          window.removeEventListener("scroll", lookStreet); openShop();
+        };
+        window.addEventListener("scroll", lookStreet, { passive: true }); setTimeout(lookStreet, 1200);
       }
       function dayThirty() { // a real date: start today and today is day 1
         var d = new Date(); d.setDate(d.getDate() + 29); return d.toLocaleDateString(LANG === "hi" ? "hi-IN-u-nu-latn" : "en-IN", { day: "numeric", month: "long" });
