@@ -52,3 +52,11 @@ To change the shape of the line, edit `trend()` and the `wob` numbers. To change
 - **Cloudflare:** Compute → Workers & Pages → Create application → From Git repository → select this repo. Project name `growvia-digital` (must match `name` in `wrangler.jsonc`), no build command, deploy command `npx wrangler deploy`, production branch `claude/cool-turing-0wharr`. Every push then goes live by itself.
 - `.assetsignore` lists the project files that are kept off the website.
 - GitHub Pages does not allow business websites, so don't use it for this one.
+
+## Visiting cards
+
+In `cards/` (not shown on the website). `print-raghwendra.pdf` and `print-shivam.pdf`: page 1 front, page 2 back. `print-gold-foil-layer.pdf` is only for a printer who does real gold foil.
+
+- Finished size 85.6 × 54 mm (bank card size), 3 mm extra on each side for cutting.
+- The NFC chip should open `https://growvia-digital.growviadigital.workers.dev/`. The QR code opens the same page.
+- If the agency name or web address changes, update `cards/make-cards.js` and make the files again before printing.
