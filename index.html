@@ -300,16 +300,19 @@
     .climb p { color: rgba(255, 255, 255, .8); font-size: 18px; max-width: 46ch; }
     .climb h2 span { display: block; } .climb .btn { margin-top: 24px; }
     /* the last picture: a closed street at night, one shop open */
-    #street { scroll-margin-top: -84px; }
+    #street, #again { scroll-margin-top: -84px; }
     .street { position: relative; z-index: 1; overflow: hidden; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 20px; padding: 104px 0 48px; background: #0a0507; }
-    .night { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .stage-host, .stage, .stage canvas, .night { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .stage canvas { display: none; touch-action: pan-y; cursor: grab; -webkit-tap-highlight-color: transparent; } .stage canvas:active { cursor: grabbing; } .stage.is3d canvas { display: block; } .stage.is3d .night { display: none; }
+    .stage-tip { display: none; } .stage.is3d .stage-tip { display: block; position: absolute; right: max(24px, calc(50vw - 590px)); top: 100px; z-index: 2; padding: 7px 13px; border-radius: 6px; background: rgba(14, 7, 9, .84); color: #fff; font-size: 14.5px; font-weight: 600; pointer-events: none; transition: opacity .5s; } .stage.turned .stage-tip { opacity: 0; }
     .street::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 5, 7, .93) 0%, rgba(10, 5, 7, .82) 34%, rgba(10, 5, 7, 0) 50%); pointer-events: none; }
-    .street .container { position: relative; z-index: 1; } .street .container > * { max-width: 540px; } .street .street-ask :is(.goals, .last-row) { max-width: 600px; }
+    .street .container { position: relative; z-index: 1; pointer-events: none; } .street .container > * { pointer-events: auto; } .street .container > * { max-width: 540px; } .street .street-ask :is(.goals, .last-row) { max-width: 600px; }
     .street-lead { font-size: 18px; font-weight: 600; color: var(--gold-light); }
     .street h2 { margin: 8px 0 14px; font-family: var(--display); font-weight: 400; font-size: clamp(33px, min(4.1vw, 8vh), 60px); line-height: 1.12; letter-spacing: -.012em; word-spacing: .08em; text-wrap: balance; } .street h2 > span { display: block; }
+    .street h2 > .mark { display: inline; }
     .street-p { font-size: 17.5px; color: #e6dadd; } .street-p strong { color: #fff; }
-    .street-ask label { display: block; margin-bottom: 8px; font-weight: 700; }
-    .street-ask input { display: block; width: 100%; height: 52px; padding: 0 16px; border: 1px solid rgba(236, 192, 115, .6); border-radius: var(--radius); background: #14090d; color: #fff; font: inherit; font-size: 18px; font-weight: 600; } .street-ask input:focus { outline: 2px solid var(--gold-light); outline-offset: 1px; } .street-ask input::placeholder { color: #a8969b; }
+    .street-name { margin-bottom: 14px; } .street-name label { display: block; margin-bottom: 8px; font-weight: 700; }
+    .street-name input { display: block; width: 100%; height: 52px; padding: 0 16px; border: 1px solid rgba(236, 192, 115, .6); border-radius: var(--radius); background: #14090d; color: #fff; font: inherit; font-size: 18px; font-weight: 600; } .street-name input:focus { outline: 2px solid var(--gold-light); outline-offset: 1px; } .street-name input::placeholder { color: #a8969b; }
     .night .n-name { font-family: var(--display); } .night :is(#signOpen, .n-msg) { font-family: "Plus Jakarta Sans", sans-serif; }
     .n-shutter { transform: translateY(-270px); }
     /* .wait = shutter still down. The page takes it away when the street comes into view */
@@ -325,7 +328,9 @@
     @keyframes signOn { 0%, 14%, 24%, 44% { opacity: .13; } 8%, 18%, 30%, 38% { opacity: .9; } 60%, 100% { opacity: 1; } }
     @media (max-width: 860px) {
       .street { min-height: 0; justify-content: flex-start; gap: 0; padding: 96px 0 44px; } .street::after { display: none; }
-      .street .street-text { order: 1; } .night { order: 2; position: relative; inset: auto; height: clamp(262px, 84vw, 460px); margin: 6px 0 20px; } .street .street-ask { order: 3; }
+      .street .street-text { order: 1; } .street .stage-host { order: 2; position: relative; inset: auto; height: clamp(290px, 88vw, 480px); margin: 0 0 18px; }
+      .street .street-name label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .street .street-name { margin: 0; } #street .street-p { display: none; } #street { padding-bottom: 0; } #street .stage-host { height: clamp(330px, 100svh - 330px, 560px); margin: 0; }
+      .stage.is3d .stage-tip { right: 0; left: 0; top: 8px; margin: auto; width: max-content; max-width: calc(100% - 24px); padding: 4px 10px; font-size: 13.5px; background: rgba(14, 7, 9, .72); } .street .street-ask { order: 3; }
     }
     .goals { display: flex; flex-wrap: wrap; gap: 8px; max-width: 620px; margin-top: 20px; } .goals p { flex: 1 0 100%; margin: 0; font-weight: 700; color: #fff; }
     .goals button { min-height: 46px; padding: 8px 16px; border: 1px solid rgba(94, 230, 160, .55); border-radius: var(--radius); background: #0e0709; color: #fff; font: inherit; font-size: 15.5px; font-weight: 600; cursor: pointer; }
@@ -926,70 +931,9 @@
       <div class="flag" data-day="25" aria-hidden="true"><span>Report sent</span></div>
     </section>
 
-    <!-- ================= TICKER TAPE ================= -->
-    <div class="tape" aria-hidden="true">
-      <div class="tape-row" data-dir="1"><div class="tape-track"><span>Amazon</span><span>Flipkart</span><span>Meesho</span><span>Myntra</span><span>JioMart</span><span>Shopsy</span><span>Instagram</span><span>Facebook</span></div></div>
-      <div class="tape-row alt" data-dir="-1"><div class="tape-track"><span>Product listings</span><span>Listing SEO</span><span>Product photos</span><span>Sponsored ads</span><span>Product design</span><span>Packaging &amp; labels</span><span>Brand stores</span><span>Social media</span><span>AI tools</span><span>Account health</span><span>Growth reports</span></div></div>
-    </div>
-
-    <!-- ================= FACTS ================= -->
-    <div class="facts">
-      <div class="container facts-row">
-        <div class="fact reveal"><strong><span class="count" data-to="4">4</span></strong><span>simple plans, one for each stage</span></div>
-        <div class="fact reveal"><strong><span class="count" data-to="5">5</span>+</strong><span>marketplaces, from Amazon to Meesho</span></div>
-        <div class="fact reveal"><strong><span class="count" data-to="30">30</span> days</strong><span>per plan, then renew or upgrade</span></div>
-        <div class="fact reveal"><strong>WhatsApp</strong><span>support included in every plan</span></div>
-      </div>
-    </div>
-
-    <!-- ================= SERVICES ================= -->
-    <section class="section" id="services" data-flag="Services">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2>Everything your online store needs to grow</h2>
-          <p>One team for your marketplace accounts, website, product design, marketing and AI tools, so you can focus on your products and orders.</p>
-        </div>
-        <div class="ride-bar" id="rideBar">
-          <p class="ride-msg" id="rideMsg" aria-hidden="true"></p>
-          <button class="ride-stop" id="rideStop" type="button"></button>
-          <div class="ride-tabs" id="rideTabs" role="group" aria-label="Show what is inside">
-            <button type="button" data-ride="-1" aria-pressed="true">Services</button><button type="button" data-ride="0" aria-pressed="false">Basic</button><button type="button" data-ride="1" aria-pressed="false">Grow</button><button type="button" data-ride="2" aria-pressed="false">Plus</button><button type="button" data-ride="3" aria-pressed="false">Advanced</button>
-          </div>
-          <a class="ride-wa" href="https://wa.me/917275198910?text=Hi%2C%20I%20want%20to%20know%20more%20about%20your%20plans." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
-          <a class="ride-skip" href="#street">Skip the ride</a>
-        </div>
-        <div class="ledger">
-          <article class="ledger-row reveal"><h3>Seller Account Setup</h3><p>Get started on the right marketplaces without the paperwork stress.</p><ul><li>New account creation &amp; onboarding</li><li>Brand store setup</li><li>Fulfilment (FBA / Flipkart) preparation</li></ul></article>
-          <article class="ledger-row reveal"><h3>Catalogue &amp; Listings</h3><p>Product listings written and structured so buyers can find them easily.</p><ul><li>Bulk product listing</li><li>Keyword research &amp; listing SEO</li><li>Titles, bullets &amp; descriptions</li></ul></article>
-          <article class="ledger-row reveal"><h3>Product Creatives</h3><p>Clean, marketplace-ready visuals that make shoppers stop and click.</p><ul><li>Product image editing</li><li>Infographics &amp; banners</li><li>AI product videos</li></ul></article>
-          <article class="ledger-row reveal"><h3>New Product Launch</h3><p>Launching something new? We help you design the product, its packaging and its labels.</p><ul><li>Product design</li><li>Packaging &amp; box design</li><li>Labels &amp; tags</li></ul></article>
-          <article class="ledger-row web reveal"><h3>Website Development</h3><p><strong class="web-price">₹10,000 to ₹20,000</strong>Your own website, designed for your shop or brand. The price depends on pages and features.</p><ul><li>Online shops &amp; business websites</li><li>Works on phones &amp; computers</li></ul><div class="web-pics"></div></article>
-          <article class="ledger-row reveal"><h3>Ads &amp; Visibility</h3><p>Sponsored campaigns and organic visibility work that bring more buyers to your listings.</p><ul><li>Sponsored ads management</li><li>Competitor &amp; pricing analysis</li><li>Sale-event planning</li></ul></article>
-          <article class="ledger-row reveal"><h3>Marketing &amp; Social Media</h3><p>A clear plan to get your brand noticed, then the campaigns and posts to carry it out.</p><ul><li>30-day marketing plan</li><li>Festival &amp; offer campaigns</li><li>Instagram &amp; Facebook posts</li></ul></article>
-          <article class="ledger-row reveal"><h3>Help with AI Tools</h3><p>We pick AI tools that save you time, set them up and show you how to use them.</p><ul><li>Tools for photos, descriptions &amp; replies</li><li>Setup for your shop</li><li>Training for you and your team</li></ul></article>
-          <article class="ledger-row reveal"><h3>Account Health &amp; Reports</h3><p>We keep your seller accounts in good standing and show you exactly where you're growing.</p><ul><li>Account health monitoring</li><li>Wrong-return &amp; claim filing</li><li>Sales &amp; performance reports</li></ul></article>
-          <article class="ledger-row ride-end reveal" id="rideEnd"></article>
-          <div class="ride-words" id="rideWords"><h3>Now jump to day 30.</h3><p>Hold tight. This part is fast.</p></div>
-          <article class="summit" id="summit">
-            <p class="name-lit" id="nameLit" aria-hidden="true"></p>
-            <div id="sumAsk">
-              <h3>This spot is saved for your brand.</h3>
-              <label for="brandIn">Type your shop or brand name</label>
-              <div class="sum-row"><input id="brandIn" type="text" maxlength="28" autocomplete="organization" enterkeyhint="done" spellcheck="false" /><button class="btn hl" id="lightBtn" type="button">Light it up</button></div>
-            </div>
-            <div id="sumDone" hidden>
-              <h3 id="sumTitle" tabindex="-1">It belongs up there.</h3>
-              <p id="sumDate"></p>
-              <div class="f-foot"><a class="btn btn-wa" id="sumGo" href="#contact" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> Start my day 1</a><button class="btn btn-outline" id="picBtn" type="button">Save my picture</button></div>
-              <button class="sum-edit" id="nameEdit" type="button">Change the name</button> <a class="sum-edit" href="#check">Free store check</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= THE RIDE'S LAST STOP: ONE SHOP STILL OPEN ================= -->
+    <!-- ================= THE SHOP, IN 3D (right after the first screen) ================= -->
     <section class="street" id="street">
+      <div class="stage-host"><div class="stage" id="stage">
       <svg class="night" id="night" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <defs>
 <linearGradient id="nSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070406"/><stop offset=".7" stop-color="#1a070e"/><stop offset="1" stop-color="#2a0a15"/></linearGradient>
@@ -1200,14 +1144,88 @@
 <g class="n-msg"><path d="M768 458h162a12 12 0 0 1 12 12v32l20 14-20 8v26a12 12 0 0 1-12 12H768a12 12 0 0 1-12-12v-80a12 12 0 0 1 12-12z" fill="#fff"/><g fill="#1a0d11" font-size="27" font-weight="700"><text id="msgA" x="774" y="492">Is this</text><text id="msgB" x="774" y="522">available?</text></g><text x="774" y="549" fill="#6b5a60" font-size="19" font-weight="600">11:07 PM</text></g>
 <g class="n-open"><path d="M1262 402v16M1318 402v16" stroke="#ecc073" stroke-width="2"/><rect x="1246" y="416" width="88" height="36" rx="5" fill="url(#nLeaf)"/><text id="signOpen" x="1290" y="441" text-anchor="middle" font-size="20" font-weight="800" fill="#06230f">OPEN</text></g>
 </svg>
+      <canvas id="shop3d" aria-hidden="true"></canvas>
+      <p class="stage-tip" id="stageTip">Drag to turn the shop. Tap to open or close it.</p>
+      </div></div>
       <div class="container street-text">
         <p class="street-lead">It's 11 at night.</p>
         <h2><span class="l1">The whole street is closed.</span> <span class="l2"><span class="mark">Yours is still open.</span></span></h2>
-        <p class="street-p">Online, people can find you and order at any hour. The next 30 days will pass anyway. <strong id="lastLine">Let them build your brand.</strong></p>
+        <div class="street-name"><label for="signIn">Put your shop name on the sign</label>
+        <input id="signIn" type="text" maxlength="28" autocomplete="organization" enterkeyhint="done" spellcheck="false" placeholder="Type your shop name" /></div>
+        <p class="street-p">Online, people can find you and order at any hour.</p>
+      </div>
+    </section>
+
+    <!-- ================= TICKER TAPE ================= -->
+    <div class="tape" aria-hidden="true">
+      <div class="tape-row" data-dir="1"><div class="tape-track"><span>Amazon</span><span>Flipkart</span><span>Meesho</span><span>Myntra</span><span>JioMart</span><span>Shopsy</span><span>Instagram</span><span>Facebook</span></div></div>
+      <div class="tape-row alt" data-dir="-1"><div class="tape-track"><span>Product listings</span><span>Listing SEO</span><span>Product photos</span><span>Sponsored ads</span><span>Product design</span><span>Packaging &amp; labels</span><span>Brand stores</span><span>Social media</span><span>AI tools</span><span>Account health</span><span>Growth reports</span></div></div>
+    </div>
+
+    <!-- ================= FACTS ================= -->
+    <div class="facts">
+      <div class="container facts-row">
+        <div class="fact reveal"><strong><span class="count" data-to="4">4</span></strong><span>simple plans, one for each stage</span></div>
+        <div class="fact reveal"><strong><span class="count" data-to="5">5</span>+</strong><span>marketplaces, from Amazon to Meesho</span></div>
+        <div class="fact reveal"><strong><span class="count" data-to="30">30</span> days</strong><span>per plan, then renew or upgrade</span></div>
+        <div class="fact reveal"><strong>WhatsApp</strong><span>support included in every plan</span></div>
+      </div>
+    </div>
+
+    <!-- ================= SERVICES ================= -->
+    <section class="section" id="services" data-flag="Services">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Everything your online store needs to grow</h2>
+          <p>One team for your marketplace accounts, website, product design, marketing and AI tools, so you can focus on your products and orders.</p>
+        </div>
+        <div class="ride-bar" id="rideBar">
+          <p class="ride-msg" id="rideMsg" aria-hidden="true"></p>
+          <button class="ride-stop" id="rideStop" type="button"></button>
+          <div class="ride-tabs" id="rideTabs" role="group" aria-label="Show what is inside">
+            <button type="button" data-ride="-1" aria-pressed="true">Services</button><button type="button" data-ride="0" aria-pressed="false">Basic</button><button type="button" data-ride="1" aria-pressed="false">Grow</button><button type="button" data-ride="2" aria-pressed="false">Plus</button><button type="button" data-ride="3" aria-pressed="false">Advanced</button>
+          </div>
+          <a class="ride-wa" href="https://wa.me/917275198910?text=Hi%2C%20I%20want%20to%20know%20more%20about%20your%20plans." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+          <a class="ride-skip" href="#again">Skip the ride</a>
+        </div>
+        <div class="ledger">
+          <article class="ledger-row reveal"><h3>Seller Account Setup</h3><p>Get started on the right marketplaces without the paperwork stress.</p><ul><li>New account creation &amp; onboarding</li><li>Brand store setup</li><li>Fulfilment (FBA / Flipkart) preparation</li></ul></article>
+          <article class="ledger-row reveal"><h3>Catalogue &amp; Listings</h3><p>Product listings written and structured so buyers can find them easily.</p><ul><li>Bulk product listing</li><li>Keyword research &amp; listing SEO</li><li>Titles, bullets &amp; descriptions</li></ul></article>
+          <article class="ledger-row reveal"><h3>Product Creatives</h3><p>Clean, marketplace-ready visuals that make shoppers stop and click.</p><ul><li>Product image editing</li><li>Infographics &amp; banners</li><li>AI product videos</li></ul></article>
+          <article class="ledger-row reveal"><h3>New Product Launch</h3><p>Launching something new? We help you design the product, its packaging and its labels.</p><ul><li>Product design</li><li>Packaging &amp; box design</li><li>Labels &amp; tags</li></ul></article>
+          <article class="ledger-row web reveal"><h3>Website Development</h3><p><strong class="web-price">₹10,000 to ₹20,000</strong>Your own website, designed for your shop or brand. The price depends on pages and features.</p><ul><li>Online shops &amp; business websites</li><li>Works on phones &amp; computers</li></ul><div class="web-pics"></div></article>
+          <article class="ledger-row reveal"><h3>Ads &amp; Visibility</h3><p>Sponsored campaigns and organic visibility work that bring more buyers to your listings.</p><ul><li>Sponsored ads management</li><li>Competitor &amp; pricing analysis</li><li>Sale-event planning</li></ul></article>
+          <article class="ledger-row reveal"><h3>Marketing &amp; Social Media</h3><p>A clear plan to get your brand noticed, then the campaigns and posts to carry it out.</p><ul><li>30-day marketing plan</li><li>Festival &amp; offer campaigns</li><li>Instagram &amp; Facebook posts</li></ul></article>
+          <article class="ledger-row reveal"><h3>Help with AI Tools</h3><p>We pick AI tools that save you time, set them up and show you how to use them.</p><ul><li>Tools for photos, descriptions &amp; replies</li><li>Setup for your shop</li><li>Training for you and your team</li></ul></article>
+          <article class="ledger-row reveal"><h3>Account Health &amp; Reports</h3><p>We keep your seller accounts in good standing and show you exactly where you're growing.</p><ul><li>Account health monitoring</li><li>Wrong-return &amp; claim filing</li><li>Sales &amp; performance reports</li></ul></article>
+          <article class="ledger-row ride-end reveal" id="rideEnd"></article>
+          <div class="ride-words" id="rideWords"><h3>Now jump to day 30.</h3><p>Hold tight. This part is fast.</p></div>
+          <article class="summit" id="summit">
+            <p class="name-lit" id="nameLit" aria-hidden="true"></p>
+            <div id="sumAsk">
+              <h3>This spot is saved for your brand.</h3>
+              <label for="brandIn">Type your shop or brand name</label>
+              <div class="sum-row"><input id="brandIn" type="text" maxlength="28" autocomplete="organization" enterkeyhint="done" spellcheck="false" /><button class="btn hl" id="lightBtn" type="button">Light it up</button></div>
+            </div>
+            <div id="sumDone" hidden>
+              <h3 id="sumTitle" tabindex="-1">It belongs up there.</h3>
+              <p id="sumDate"></p>
+              <div class="f-foot"><a class="btn btn-wa" id="sumGo" href="#contact" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> Start my day 1</a><button class="btn btn-outline" id="picBtn" type="button">Save my picture</button></div>
+              <button class="sum-edit" id="nameEdit" type="button">Change the name</button> <a class="sum-edit" href="#check">Free store check</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= THE RIDE'S LAST STOP: THE SAME SHOP, AND ONE QUESTION ================= -->
+    <section class="street again" id="again">
+      <div class="stage-host"></div>
+      <div class="container street-text">
+        <p class="street-lead">Your shop is still open.</p>
+        <h2><span class="l1">The next 30 days will pass anyway.</span> <span class="mark" id="lastLine">Let them build your brand.</span></h2>
       </div>
       <div class="container street-ask">
-        <label for="signIn">Put your shop name on the sign</label>
-        <input id="signIn" type="text" maxlength="28" autocomplete="organization" enterkeyhint="done" spellcheck="false" placeholder="Your shop name" />
         <div class="goals" id="goals" role="group" aria-labelledby="goalsAsk"><p id="goalsAsk">What should we work on first?</p>
           <button type="button" aria-pressed="false">More orders</button><button type="button" aria-pressed="false">Better photos</button><button type="button" aria-pressed="false">A new product</button><button type="button" aria-pressed="false">My own website</button>
         </div>
@@ -1761,8 +1779,8 @@
         "Start today and your day 30 is {d}. The climb is our job.": "आज शुरू करें तो आपका 30वाँ दिन {d} है। मेहनत हमारी।", "Start today and your day 30 is {d}. You look after your products and orders. We keep working on the line.": "आज शुरू करें तो आपका 30वाँ दिन {d} है। आप अपने प्रोडक्ट और ऑर्डर संभालें, लाइन पर काम हम करते रहेंगे।",
         "What should we work on first?": "सबसे पहले किस पर काम करें?", "More orders": "ज़्यादा ऑर्डर", "Better photos": "बेहतर फ़ोटो", "A new product": "नया प्रोडक्ट", "My own website": "मेरी अपनी वेबसाइट", "Work on first": "सबसे पहले काम",
         "Not sure yet? Get 3 free tips first": "अभी तय नहीं? पहले 3 मुफ़्त सुझाव लें", "Hi, I want to start my day 1 with you.": "नमस्ते, मैं आपके साथ अपना पहला दिन शुरू करना चाहता/चाहती हूँ।",
-        "It's 11 at night.": "रात के 11 बजे हैं।", "The whole street is closed.": "पूरा बाज़ार बंद है।", "Yours is still open.": "आपकी दुकान अब भी खुली है।", "Online, people can find you and order at any hour. The next 30 days will pass anyway.": "ऑनलाइन लोग आपको किसी भी समय ढूँढ सकते हैं और ऑर्डर कर सकते हैं। अगले 30 दिन तो वैसे भी बीत जाएँगे।",
-        "Put your shop name on the sign": "बोर्ड पर अपनी दुकान का नाम लिखें", "Your shop name": "आपकी दुकान का नाम", "Your Shop": "आपकी दुकान", "OPEN": "खुला है", "Is this": "क्या यह", "available?": "मिलेगा?",
+        "It's 11 at night.": "रात के 11 बजे हैं।", "The whole street is closed.": "पूरा बाज़ार बंद है।", "Yours is still open.": "आपकी दुकान अब भी खुली है।", 
+        "Put your shop name on the sign": "बोर्ड पर अपनी दुकान का नाम लिखें", "Type your shop name": "अपनी दुकान का नाम लिखें", "Drag to turn the shop. Tap to open or close it.": "दुकान घुमाने के लिए खींचें। खोलने या बंद करने के लिए छुएँ।", "Online, people can find you and order at any hour.": "ऑनलाइन लोग आपको किसी भी समय ढूँढ सकते हैं और ऑर्डर कर सकते हैं।", "Your shop is still open.": "आपकी दुकान अब भी खुली है।", "Your Shop": "आपकी दुकान", "OPEN": "खुला है", "Is this": "क्या यह", "available?": "मिलेगा?",
         "You scrolled down.": "आप नीचे आए।", "The line went up.": "लाइन ऊपर गई।", "That was 30 days, the length of one plan. You look after your products and orders. We keep working on the line.": "ये 30 दिन थे, यानी एक प्लान की अवधि। आप अपने प्रोडक्ट और ऑर्डर संभालें, लाइन पर काम हम करते रहेंगे।", "Start your day 1": "अपना पहला दिन शुरू करें", "The line is an illustration, not a sales forecast.": "यह लाइन सिर्फ़ एक चित्र है, सेल का अनुमान नहीं।",
 
         "Let's grow your business together": "आइए, मिलकर आपका बिज़नेस बढ़ाएँ", "Call, WhatsApp or email us to discuss your store and find the right plan.": "अपने स्टोर के बारे में बात करने और सही प्लान चुनने के लिए कॉल, WhatsApp या ईमेल करें।", "Call": "कॉल", "Call Raghwendra": "Raghwendra को कॉल करें", "Call Shivam": "Shivam को कॉल करें", "WhatsApp Raghwendra": "Raghwendra को WhatsApp करें", "WhatsApp Shivam": "Shivam को WhatsApp करें",
@@ -2256,7 +2274,7 @@
       // then a fast run up the rest of the track to 13 (TOP), where the visitor's own name stands.
       // If you add or remove a service, change the two heights of ".riding #services" too (about 75vh and 65vh each).
       var LAST = boards.length + 1, WORDS = LAST + 1, TOP = WORDS + 2, STOPS = TOP + 1, PEAK = 27.3, heroCam, finalCam, keys = [], marks = [], quiet = [], copyBox = { r: 0, b: 0 };
-      var yDive = 1, yTop = 2, yFull = 3, yEnd = 4, rideTop = 0, rideStep = 1, rideEnd = 0, rideBack = 0, riding = false;
+      var yDive = 1, yTop = 2, yFull = 3, yEnd = 4, rideTop = 0, rideStep = 1, rideEnd = 0, rideBack = 0, toRide = 0, riding = false;
       function dayLine(y) { return clamp(1 + (DAYS - 1) * (y - yDive) / (yTop - yDive), 1, DAYS); }
       function rideStation(y) { // slows down at every sign so it can be read
         var u = clamp((y - rideTop) / rideStep, 0, STOPS), i = Math.floor(u), f = u - i;
@@ -2275,7 +2293,7 @@
         riding = !!gl && !reduceMotion && H >= 520;
         root.classList.toggle("riding", riding);
         yDive = H * 0.5;
-        rideTop = pageTop(services); rideEnd = rideTop + services.offsetHeight - H; rideStep = Math.max(rideEnd - rideTop, 1) / (STOPS - 0.5); rideBack = pageTop($("plans")) - H * 0.12;
+        rideTop = pageTop(services); toRide = rideTop - pageTop($("street")); rideEnd = rideTop + services.offsetHeight - H; rideStep = Math.max(rideEnd - rideTop, 1) / (STOPS - 0.5); rideBack = pageTop($("plans")) - H * 0.12;
         var ct = pageTop(climb);
         yTop = ct - H * 0.55; yFull = ct + H * 0.15; yEnd = ct + climb.offsetHeight - H * 0.55;
         marks.forEach(function (m) { m.day = dayLine(pageTop(m.section) - H * 0.3); });
@@ -2523,6 +2541,7 @@
         return dpr;
       }
       // st = { day, rest, end, grow, t, orbDay, orbA, vel }
+      function behindShop() { return [$("street"), $("again")].some(function (e) { var q = e.getBoundingClientRect(); return q.top <= 0 && q.bottom >= H; }); } // fully covered: nothing to draw
       function drawWorld(st) {
         var dpr = sizeGL(), sy = window.scrollY, q = [], n = 0;
         quiet.forEach(function (r) { if (n < 10 && r[3] > sy - 50 && r[1] < sy + H + 50) { q.push(r[0], r[1] - sy, r[2], r[3] - sy); n++; } });
@@ -2769,7 +2788,7 @@
         lastEye = eye.slice();
         var end = Math.min(drawn, DAYS), lead = Math.min(day + C.ahead, DAYS);
         var st = { day: lead, rest: Math.max(1 - dive, out), end: drawn >= DAYS ? DAYS + 1 : drawn, grow: reduceMotion ? 1 : ease((now - t0) / 2400), t: reduceMotion ? 0.6 : (now - t0) / 1000, orbDay: lerp(end, lead, dive), orbA: drawn > 0.05 ? 1 : 0, vel: rush, name: step01(WORDS + 0.25, WORDS + 0.8, u) * step01(0.6, 1, C.R), lit: lit, burst: (now - burst) / 1000 };
-        if (pen) drawFlat(st); else if (!lost) drawWorld(st);
+        if (pen) drawFlat(st); else if (!lost && !behindShop()) drawWorld(st);
         if (riding) moveSigns(u);
 
         // labels ride on the line: three in the hero, every section at the end
@@ -2818,20 +2837,211 @@
         var w = 0; try { w = sign.getComputedTextLength(); } catch (e) {}
         if (w > 330) sign.setAttribute("font-size", (50 * 330 / w).toFixed(1));
         if (document.activeElement !== signIn) signIn.value = brand;
+        if (shop) shop.paint();
       }
       signIn.addEventListener("input", function () { brand = cleanName(signIn.value); try { localStorage.setItem("brand", brand); } catch (e) {} lastWords(); });
       signIn.addEventListener("change", brandReady);
       signIn.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); signIn.blur(); } });
-      function openShop() { street.classList.add("play"); street.classList.remove("wait"); if (sound) [12, 18, 24, 30].forEach(function (d, i) { setTimeout(function () { if (sound) sound.note(d); }, 1500 + i * 420); }); }
+      // ---------- the 3D shop: one small WebGL picture that moves between its two places on the page ----------
+      // If a phone can't draw it, the flat drawing (#night) simply stays.
+      var shop = (function () {
+        var stage = $("stage"), cvs = $("shop3d"), hosts = all(".stage-host"), g = null, P, U = {}, N = 0, NR = 0, bubble, tex, here = hosts[0];
+        var yaw = -0.5, yawTo = -0.5, pit = 0.1, pitTo = 0.1, spin = 0, zoom = 1, touched = 0, begun = 0, wantOpen = 0, open = 0, room = 0, neon = 0, stuff = 0, chat = 0, cw = 0, ch = 0, res = 1, slow = 0, count = 0, last = 0, dead = false, drag = null, drawn = -9999, poor = 0;
+        var VS = "#version 300 es\nlayout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec3 c;layout(location=3)in vec2 m;layout(location=4)in vec2 u;uniform mat4 vp;uniform vec4 grp[8];uniform float mir;out vec3 P;out vec3 L;out vec3 N;out vec3 C;out vec2 T;flat out int M;flat out int G;void main(){G=int(m.y+.5);M=int(m.x+.5);vec4 g=grp[G];L=p;P=p+g.xyz;N=n;C=c;T=u;vec3 q=P;q.y*=mir;gl_Position=g.w<.01?vec4(2.,2.,2.,1.):vp*vec4(q,1.);}";
+        var FS = "#version 300 es\nprecision highp float;in vec3 P;in vec3 L;in vec3 N;in vec3 C;in vec2 T;flat in int M;flat in int G;uniform float open,room,neon,t,mir,dim;uniform vec3 eye;uniform sampler2D tx;out vec4 o;\n" +
+          "float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}\n" +
+          "void main(){vec3 n=normalize(N),c=C,V=normalize(eye-P);float a=1.;if(G==1&&P.y>2.86)discard;if(mir<0.&&P.y<.02)discard;\n" +
+          "if(M==1){float w=L.y*44.;n=normalize(n+vec3(0,cos(w)*.75,0));c*=.72+.28*sin(w);}\n" +
+          "if(M==8){c*=.86+.14*step(.06,fract(P.x*.8+floor(P.y*4.)*.5))*step(.08,fract(P.y*4.));}\n" +
+          "vec3 warm=vec3(1.,.67,.31),l=vec3(.2,.15,.18)+vec3(.24,.24,.36)*max(dot(n,normalize(vec3(-.4,.8,.6))),0.);\n" +
+          // the lamp inside: it reaches the street only through the open part of the door
+          "vec3 S=vec3(0.,2.3,-1.05),D=S-P;float d=length(D);vec3 ld=D/d;float nl=max(dot(n,ld),0.);float top=.15+open*2.7;\n" +
+          "if(P.z<.02&&abs(P.x)<1.75&&P.y<2.95){l+=warm*room*(nl*3.4/(1.+.42*d*d)+.42);}\n" +
+          "else if(P.z>0.){float k=(0.-P.z)/(S.z-P.z);vec3 q=mix(P,S,k);float s=.03+.05*P.z;float b=smoothstep(-1.6-s,-1.6+s,q.x)*smoothstep(1.6+s,1.6-s,q.x)*smoothstep(top+s,top-s,q.y)*step(.01,open);l+=warm*room*b*(nl*8.5+.25)/(1.+.3*d*d);}\n" +
+          // the bulbs round the sign, and the glow of the doorway on everything near it
+          "vec3 B=vec3(0.,3.2,1.);float e=length(B-P);l+=warm*neon*(max(dot(n,(B-P)/e),0.)*.95+.12)/(1.+.5*e*e)*2.;vec3 F=vec3(0.,1.2,1.2);float f=length(F-P);l+=warm*room*open*(max(dot(n,(F-P)/f),0.)*.5+.05)/(1.+.32*f*f)*1.6;\n" +
+          "c=mix(c,vec3(dot(c,vec3(.33))),.1);vec3 k=c*l;\n" +
+          "if(M==2){float on=neon*(.62+.38*step(.34,fract(T.x*.3333-t*.9)));k=mix(c*.13,vec3(1.,.86,.55)*1.9,on);}\n" +
+          "if(M==3){vec4 x=texture(tx,T);k=x.rgb*(.1+neon*1.1)+x.rgb*l*.5;}\n" +
+          "if(M==4)k=mix(c*.2,vec3(1.,.93,.74)*2.2,room);\n" +
+          "if(M==5){k=c*(.5+.5*T.y)+vec3(.05,.05,.08)*pow(1.-max(dot(n,V),0.),3.);}\n" +
+          "if(M==6){vec4 x=texture(tx,T);k=x.rgb;a=x.a;}\n" +
+          "if(M==7){float r=ns(P.xz*7.)*.5+ns(P.xz*23.)*.5;k=c*(.75+.5*r)*l;float line=step(abs(P.z-4.6),.06)*step(.45,fract(P.x*.26));k+=vec3(.17,.13,.13)*line*(.4+l);float w=ns(P.xz*vec2(.7,1.1));a=mix(.93,.56,smoothstep(.35,.75,w));a=mix(a,.97,smoothstep(4.,11.,length(P.xz)));}\n" +
+          "float z=length(P.xz*vec2(.8,.6));if(M!=6&&M!=3&&M!=2)k=mix(k,vec3(.045,.018,.028),smoothstep(8.,20.,z)*.88);\n" +
+          "if(mir<0.)k*=.62;if(M!=6)k=pow(1.-exp(-k*1.75),vec3(.88));o=vec4(k*dim*a,a);}";
+        var SV = "#version 300 es\nout vec2 q;void main(){q=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(q,.9999,1.);}";
+        var SF = "#version 300 es\nprecision highp float;in vec2 q;uniform float yaw,as,t,dim;out vec4 o;float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}void main(){float y=q.y*.5+.5;vec3 c=mix(vec3(.15,.03,.065),vec3(.03,.013,.022),smoothstep(.25,.95,y));vec2 s=vec2(q.x*as*.5+yaw*1.4,q.y*.5)*46.;vec2 i=floor(s);float r=h(i);vec2 f=fract(s)-.5-.3*(vec2(h(i+3.),h(i+7.))-.5);float w=step(.965,r)*smoothstep(.11,.0,length(f))*(.45+.4*sin(t*1.4+r*90.))*smoothstep(.55,.8,y);o=vec4((c+w)*dim,1.);}";
+        var SP, SU = {}, vao, V = [];
+
+        function vert(p, n, c, m, k, u) { V.push(p[0], p[1], p[2], n[0], n[1], n[2], c[0], c[1], c[2], m, k, u ? u[0] : 0, u ? u[1] : 0); }
+        function quad(a, b, c, d, col, m, k, uv) { // corners in order; the normal follows from them
+          var x = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], y = [d[0] - a[0], d[1] - a[1], d[2] - a[2]], n = [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]], l = Math.hypot(n[0], n[1], n[2]) || 1;
+          n = [n[0] / l, n[1] / l, n[2] / l]; uv = uv || [[0, 0], [1, 0], [1, 1], [0, 1]];
+          [[a, 0], [b, 1], [c, 2], [a, 0], [c, 2], [d, 3]].forEach(function (q) { vert(q[0], n, col, m || 0, k || 0, uv[q[1]]); });
+        }
+        function hex(s) { return [1, 3, 5].map(function (i) { return Math.pow(parseInt(s.substr(i, 2), 16) / 255, 1.9); }); }
+        function box(x, y, z, X, Y, Z, col, m, k) {
+          if (typeof col === "string") col = hex(col);
+          quad([x, y, Z], [X, y, Z], [X, Y, Z], [x, Y, Z], col, m, k); quad([X, y, z], [x, y, z], [x, Y, z], [X, Y, z], col, m, k);
+          quad([x, y, z], [x, y, Z], [x, Y, Z], [x, Y, z], col, m, k); quad([X, y, Z], [X, y, z], [X, Y, z], [X, Y, Z], col, m, k);
+          quad([x, Y, Z], [X, Y, Z], [X, Y, z], [x, Y, z], col, m, k); quad([x, y, z], [X, y, z], [X, y, Z], [x, y, Z], col, m, k);
+        }
+        function ball(cx, cy, cz, rx, ry, rz, col, m, u, a, b) {
+          col = typeof col === "string" ? hex(col) : col; a = a || 12; b = b || 8;
+          function pt(i, j) { var A = i / a * 6.2832, B = j / b * 3.1416, s = Math.sin(B), n = [s * Math.cos(A), Math.cos(B), s * Math.sin(A)]; return [[cx + rx * n[0], cy + ry * n[1], cz + rz * n[2]], n]; }
+          for (var i = 0; i < a; i++) for (var j = 0; j < b; j++) [[i, j], [i + 1, j], [i + 1, j + 1], [i, j], [i + 1, j + 1], [i, j + 1]].forEach(function (q) { var v = pt(q[0], q[1]); vert(v[0], v[1], col, m || 0, 0, [u || 0, 0]); });
+        }
+        function slab(pts, z, Z, col) { // a flat shape with a little thickness (convex)
+          col = hex(col); for (var i = 1; i < pts.length - 1; i++) { var a = pts[0], b = pts[i], c = pts[i + 1]; [[a, b, c, Z, 1], [a, c, b, z, -1]].forEach(function (q) { for (var k = 0; k < 3; k++) vert([q[k][0], q[k][1], q[3]], [0, 0, q[4]], col, 0, 0); }); }
+          pts.forEach(function (a, i) { var b = pts[(i + 1) % pts.length]; quad([a[0], a[1], z], [b[0], b[1], z], [b[0], b[1], Z], [a[0], a[1], Z], col, 0, 0); });
+        }
+        function kurta(x, y, z, col, s) {
+          slab([[x - .1 * s, y], [x + .1 * s, y], [x + .17 * s, y - .22 * s], [x + .25 * s, y - .86 * s], [x - .25 * s, y - .86 * s], [x - .17 * s, y - .22 * s]].reverse(), z - .04, z + .04, col);
+          [-1, 1].forEach(function (d) { var q = [[x + d * .1 * s, y], [x + d * .19 * s, y - .04 * s], [x + d * .37 * s, y - .34 * s], [x + d * .26 * s, y - .42 * s], [x + d * .13 * s, y - .2 * s]]; slab(d > 0 ? q.reverse() : q, z - .035, z + .035, col); });
+          box(x - .035 * s, y - .5 * s, z + .04, x + .035 * s, y - .02, z + .055, "#f0cf8a"); box(x - .012, y, z - .01, x + .012, y + .12, z + .01, "#d8b98a");
+        }
+        function parcel(x, y, z, w, h, d, k) {
+          box(x, y, z, x + w, y + h, z + d, "#c98f4e", 0, k); box(x + w * .43, y + .002, z - .004, x + w * .57, y + h + .006, z + d + .006, "#efcb92", 0, k); box(x + .04, y + .05, z + d, x + .17, y + .15, z + d + .01, "#5ee6a0", 0, k);
+        }
+        function build() {
+          var seed = 11, R = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }, i, j, x;
+          // my shop: walls, floor, room
+          box(-2.2, 0, -3, -1.6, 3.9, .12, "#7d1730", 8); box(1.6, 0, -3, 2.2, 3.9, .12, "#7d1730", 8); box(-1.6, 2.86, -.12, 1.6, 3.9, .12, "#6b1228");
+          box(-1.6, 0, -3.1, 1.6, 2.95, -2.9, "#d9a45c"); box(-1.6, 0, -2.95, 1.6, .15, .1, "#8a5230"); box(-1.6, 2.86, -3, 1.6, 3, -.1, "#8d5a34");
+          quad([-1.598, .15, 0], [-1.598, .15, -2.9], [-1.598, 2.86, -2.9], [-1.598, 2.86, 0], hex("#c98d4a"), 0); quad([1.598, .15, -2.9], [1.598, .15, 0], [1.598, 2.86, 0], [1.598, 2.86, -2.9], hex("#c98d4a"), 0);
+          box(-2.25, -.02, .1, 2.25, .15, .62, "#8a1f38"); box(-2.3, 3.86, -.2, 2.3, 4, .34, "#4b0b1b");
+          // shelves full of stock
+          var cs = ["#a3162f", "#fff1d2", "#1f8f57", "#d23a55", "#d9a54a", "#5c0f22", "#2f6f8f"];
+          [.95, 1.5, 2.05].forEach(function (y) { box(-1.5, y, -2.9, 1.5, y + .05, -2.38, "#6b3412"); for (x = -1.44; x < 1.3;) { var w = .13 + R() * .16, h = .2 + R() * .2; if (x + w < 1.46) box(x, y + .05, -2.8, x + w, y + .05 + h, -2.46, cs[Math.floor(R() * 7)]); x += w + .03 + R() * .06; } });
+          [[-1, -.6], [1, -.6]].forEach(function (q) { for (j = 0; j < 3; j++) { var X = q[0] * 1.55, y = .55 + j * .62; box(Math.min(X, X - q[0] * .34), y, -2.2, Math.max(X, X - q[0] * .34), y + .04, -.9, "#6b3412"); for (var z = -2.12; z < -1.1; z += .3) box(Math.min(X - q[0] * .04, X - q[0] * .28), y + .04, z, Math.max(X - q[0] * .04, X - q[0] * .28), y + .16 + R() * .2, z + .22, cs[Math.floor(R() * 7)]); } });
+          // clothes on a rail, counter, lamp
+          box(-1.58, 2.5, -.52, 1.58, 2.54, -.48, "#d8b98a"); [["#a3162f", -1.18], ["#1f8f57", -.66], ["#d23a55", .66], ["#d9a54a", 1.18]].forEach(function (q) { kurta(q[1], 2.38, -.5, q[0], .92); });
+          box(-.95, .15, -1.75, .95, .95, -1.25, "#6b2f12"); box(-1.02, .95, -1.82, 1.02, 1.02, -1.18, "#a5622a"); box(-.8, .3, -1.25, .8, .8, -1.235, "#8a4218"); box(.35, 1.02, -1.6, .72, 1.28, -1.36, "#c98f4e"); box(-.5, 1.02, -1.55, -.2, 1.05, -1.38, "#fff1d2");
+          box(-.01, 2.5, -1.06, .01, 2.86, -1.04, "#3a1c10"); for (i = 0; i < 16; i++) { var A = i / 16 * 6.2832, B = (i + 1) / 16 * 6.2832; quad([.24 * Math.cos(B), 2.36, -1.05 + .24 * Math.sin(B)], [.24 * Math.cos(A), 2.36, -1.05 + .24 * Math.sin(A)], [.07 * Math.cos(A), 2.52, -1.05 + .07 * Math.sin(A)], [.07 * Math.cos(B), 2.52, -1.05 + .07 * Math.sin(B)], hex("#a3162f"), 0); } ball(0, 2.34, -1.05, .1, .1, .1, "#fff1d2", 4);
+          // the shutter: group 1 rolls up
+          quad([-1.6, .15, .02], [1.6, .15, .02], [1.6, 2.86, .02], [-1.6, 2.86, .02], hex("#a98a92"), 1, 1); quad([1.6, .15, .005], [-1.6, .15, .005], [-1.6, 2.86, .005], [1.6, 2.86, .005], hex("#7a6068"), 1, 1); box(-1.6, .15, 0, 1.6, .25, .06, "#d9bcc2", 0, 1); box(-.16, .27, .03, .16, .33, .08, "#ecc073", 0, 1);
+          // the sign with its bulbs
+          box(-2.2, 2.95, .12, 2.2, 3.78, .3, "#2a0810"); quad([-2.12, 3.02, .305], [2.12, 3.02, .305], [2.12, 3.71, .305], [-2.12, 3.71, .305], [1, 1, 1], 3, 0, [[0, .25], [1, .25], [1, 0], [0, 0]]);
+          for (i = 0; i <= 20; i++) { x = -2.16 + i * .216; ball(x, 3.76, .33, .042, .042, .042, "#ffe0a0", 2, i, 7, 5); ball(x, 2.98, .33, .042, .042, .042, "#ffe0a0", 2, i + 1, 7, 5); } [3.17, 3.37, 3.57].forEach(function (y, q) { ball(-2.16, y, .33, .042, .042, .042, "#ffe0a0", 2, q, 7, 5); ball(2.16, y, .33, .042, .042, .042, "#ffe0a0", 2, q, 7, 5); });
+          // OPEN plate (group 5) and parcels ready to go (2 to 4)
+          quad([1.3, 2.42, .42], [2.2, 2.42, .42], [2.2, 2.8, .42], [1.3, 2.8, .42], [1, 1, 1], 6, 5, [[0, .375], [.25, .375], [.25, .26], [0, .26]]); quad([2.2, 2.42, .41], [1.3, 2.42, .41], [1.3, 2.8, .41], [2.2, 2.8, .41], hex("#1f8f57"), 0, 5); box(1.45, 2.8, .405, 1.47, 2.98, .425, "#ecc073", 0, 5); box(2.03, 2.8, .405, 2.05, 2.98, .425, "#ecc073", 0, 5);
+          parcel(1.72, .15, .16, .62, .46, .42, 2); parcel(1.8, .61, .2, .44, .34, .34, 3); parcel(-2.3, .15, .18, .52, .38, .38, 4);
+          // the floors above, with a small balcony
+          box(-2.25, 4, -3, 2.25, 6.6, -.15, "#2a141b"); [-1.45, 0, 1.45].forEach(function (q) { box(q - .42, 4.75, -.15, q + .42, 5.95, -.1, "#3a2028"); box(q - .34, 4.83, -.1, q + .34, 5.87, -.08, "#0d080b", 5); box(q - .02, 4.83, -.08, q + .02, 5.87, -.06, "#3a2028"); }); box(-2.1, 4.35, -.15, 2.1, 4.43, .5, "#1d0d12"); for (x = -2.05; x <= 2.06; x += .205) box(x, 4.43, .44, x + .03, 4.9, .47, "#4a2a33"); box(-2.1, 4.9, .43, 2.1, 4.95, .48, "#5a3540");
+          // the closed shops
+          [[-4.62, 6.9, "#241419"], [4.62, 5.7, "#271318"], [-9.1, 5.6, "#1d1216"], [9.1, 7.2, "#201318"], [-13.6, 6.6, "#1a1014"], [13.6, 5.9, "#1a1014"]].forEach(function (q) {
+            var c = q[0]; box(c - 2.2, 0, -3, c - 1.75, 3.9, .1, q[2], 8); box(c + 1.75, 0, -3, c + 2.2, 3.9, .1, q[2], 8); box(c - 1.75, 2.8, -3, c + 1.75, 3.9, .1, q[2]); box(c - 2.05, 2.98, .1, c + 2.05, 3.68, .22, "#33222a"); box(c - 1.3, 3.27, .22, c + 1.3, 3.39, .235, "#4b363e");
+            quad([c - 1.75, .15, 0], [c + 1.75, .15, 0], [c + 1.75, 2.8, 0], [c - 1.75, 2.8, 0], hex("#5d464e"), 1, 0); box(c - 1.75, .15, 0, c + 1.75, .24, .05, "#6d555d"); box(c - .09, .28, .03, c + .09, .44, .1, "#a8803c"); box(c - 2.24, -.02, .1, c + 2.24, .15, .62, "#3a252c");
+            box(c - 2.24, 3.9, -3, c + 2.24, q[1], -.1, q[2]); [-1.3, 0, 1.3].forEach(function (w) { box(c + w - .36, 4.7, -.1, c + w + .36, 5.4, -.06, "#0d080b", 5); box(c + w - .42, 4.62, -.1, c + w + .42, 4.7, 0, "#38232b"); }); box(c - 2.3, q[1], -3.1, c + 2.3, q[1] + .1, .06, "#33202a");
+          });
+          // wires over the street
+          [[5.3, 1.1, .5], [5.7, 1.4, .8], [4.9, 1, 1.1]].forEach(function (q, k) { for (i = 0; i < 26; i++) { var a = -11 + i * .85, f = function (X) { return q[0] - q[1] * (1 - Math.pow(((X + 20 + k) % 9) / 4.5 - 1, 2)) * .55; }; quad([a, f(a) - .012, q[2]], [a + .85, f(a + .85) - .012, q[2]], [a + .85, f(a + .85) + .012, q[2]], [a, f(a) + .012, q[2]], hex("#3a252c"), 0); } });
+          // a street dog asleep
+          ball(-3.7, .34, .42, .44, .2, .24, "#6b4a3a"); ball(-3.3, .28, .52, .17, .14, .16, "#7a5745"); ball(-3.17, .24, .58, .09, .07, .08, "#4a3128"); ball(-3.36, .41, .44, .05, .08, .04, "#4a3128"); ball(-3.24, .41, .42, .05, .08, .04, "#4a3128"); ball(-4.06, .24, .54, .2, .05, .07, "#6b4a3a"); ball(-3.6, .2, .62, .2, .06, .07, "#6b4a3a");
+          N = V.length / 13;
+          quad([-34, 0, 26], [34, 0, 26], [34, 0, .6], [-34, 0, .6], hex("#5a3a44"), 7); NR = V.length / 13 - N;
+          bubble = V.length / 13; quad([-.8, -.5, 0], [.8, -.5, 0], [.8, .5, 0], [-.8, .5, 0], [1, 1, 1], 6, 6, [[.375, .5078], [.75, .5078], [.75, .2734], [.375, .2734]]);
+        }
+        var sheet = document.createElement("canvas"); sheet.width = sheet.height = 1024;
+        function paint() { // everything written on the shop
+          if (!g || dead) return; var q = sheet.getContext("2d"), name = brand || t("Your Shop"), face = 'px Gloock, "Rozha One", Georgia, serif', r;
+          q.clearRect(0, 0, 1024, 1024); q.fillStyle = "#250710"; q.fillRect(0, 0, 1024, 256); q.strokeStyle = "#ecc073"; q.lineWidth = 7; q.strokeRect(16, 18, 992, 220);
+          q.textAlign = "center"; q.textBaseline = "middle"; q.font = 150 + face; var s = Math.min(150, 150 * 900 / Math.max(q.measureText(name).width, 1)); q.font = s + face;
+          r = q.createLinearGradient(0, 128 - s / 2, 0, 128 + s / 2); r.addColorStop(0, "#fff3cf"); r.addColorStop(.55, "#f2c777"); r.addColorStop(1, "#d08f38"); q.fillStyle = "rgba(0,0,0,.55)"; q.fillText(name, 516, 141); q.fillStyle = r; q.fillText(name, 512, 134);
+          q.fillStyle = "#4fdc94"; q.fillRect(0, 262, 260, 126); q.strokeStyle = "rgba(255,255,255,.4)"; q.lineWidth = 2; q.save(); q.beginPath(); q.rect(0, 262, 260, 126); q.clip(); for (var i = -130; i < 270; i += 15) { q.beginPath(); q.moveTo(i, 390); q.lineTo(i + 130, 260); q.stroke(); } q.restore();
+          q.fillStyle = "#06230f"; q.font = '800 72px "Plus Jakarta Sans", sans-serif'; var o = t("OPEN"), w = q.measureText(o).width; if (w > 220) q.font = '800 ' + 72 * 220 / w + 'px "Plus Jakarta Sans", sans-serif'; q.fillText(o, 128, 327);
+          q.fillStyle = "#fff"; q.beginPath(); if (q.roundRect) q.roundRect(390, 284, 340, 200, 26); else q.rect(390, 284, 340, 200); q.fill(); q.beginPath(); q.moveTo(690, 470); q.lineTo(752, 512); q.lineTo(724, 440); q.fill();
+          q.textAlign = "left"; q.fillStyle = "#1a0d11"; q.font = '800 56px "Plus Jakarta Sans", sans-serif'; q.fillText(t("Is this"), 418, 328); q.fillText(t("available?"), 418, 390); q.fillStyle = "#1a7f45"; q.font = '700 36px "Plus Jakarta Sans", sans-serif'; q.fillText("11:07 PM", 418, 446);
+          g.bindTexture(g.TEXTURE_2D, tex); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, sheet); g.generateMipmap(g.TEXTURE_2D);
+        }
+        function program(a, b, names, into) {
+          var p = g.createProgram(); [[g.VERTEX_SHADER, a], [g.FRAGMENT_SHADER, b]].forEach(function (q) { var s = g.createShader(q[0]); g.shaderSource(s, q[1]); g.compileShader(s); g.attachShader(p, s); if (!g.getShaderParameter(s, g.COMPILE_STATUS) && !g.isContextLost()) console.warn(g.getShaderInfoLog(s)); });
+          g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) return null; names.split(" ").forEach(function (n) { into[n] = g.getUniformLocation(p, n); }); return p;
+        }
+        function start() {
+          try { g = cvs.getContext("webgl2", { alpha: false, antialias: true, powerPreference: "high-performance", failIfMajorPerformanceCaveat: true }); } catch (e) {}
+          if (!g) return false;
+          P = program(VS, FS, "vp grp open room neon t mir dim eye tx", U); SP = program(SV, SF, "yaw as t dim", SU); if (!P || !SP) { g = null; return false; }
+          V = []; build(); vao = g.createVertexArray(); g.bindVertexArray(vao); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array(V), g.STATIC_DRAW); V = [];
+          [[0, 3, 0], [1, 3, 12], [2, 3, 24], [3, 2, 36], [4, 2, 44]].forEach(function (q) { g.enableVertexAttribArray(q[0]); g.vertexAttribPointer(q[0], q[1], g.FLOAT, false, 52, q[2]); });
+          tex = g.createTexture(); g.bindTexture(g.TEXTURE_2D, tex); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
+          var an = g.getExtension("EXT_texture_filter_anisotropic"); if (an) g.texParameterf(g.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+          paint(); stage.classList.add("is3d"); return true;
+        }
+        function mul(a, b) { var o = new Float32Array(16); for (var i = 0; i < 4; i++) for (var j = 0; j < 4; j++) { var s = 0; for (var k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } return o; }
+        function draw(time) {
+          var w = stage.clientWidth, h = stage.clientHeight, d = Math.min(window.devicePixelRatio || 1, 2) * res, W2 = Math.round(w * d), H2 = Math.round(h * d); if (!w || !h) return;
+          if (W2 !== cw || H2 !== ch) { cvs.width = cw = W2; cvs.height = ch = H2; }
+          var as = w / h, full = window.innerWidth > 860, tan = 0.325, dist = Math.max(3.05 / (tan * Math.min(as, full ? 9 : as)), full ? 9.4 : 8.7) * zoom, shift = full ? clamp(0.5 - (as - 1.9) * 0.08, 0.36, 0.5) : 0, look = full ? 1.95 : 2.0;
+          var cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pit), sp = Math.sin(pit), eye = [dist * sy * cp, look + dist * sp, dist * cy * cp];
+          var view = new Float32Array([cy, -sy * sp, sy * cp, 0, 0, cp, sp, 0, -sy, -cy * sp, cy * cp, 0, 0, -look * cp, -look * sp - dist, 1]), n = 0.5, f = 60;
+          var proj = new Float32Array([1 / (tan * as), 0, 0, 0, 0, 1 / tan, 0, 0, -shift, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]), vp = mul(proj, view);
+          g.viewport(0, 0, cw, ch); g.disable(g.BLEND); g.disable(g.DEPTH_TEST); g.clear(g.DEPTH_BUFFER_BIT); g.bindVertexArray(vao);
+          g.useProgram(SP); g.uniform1f(SU.yaw, yaw); g.uniform1f(SU.as, as); g.uniform1f(SU.t, time); g.uniform1f(SU.dim, 1); g.drawArrays(g.TRIANGLES, 0, 3);
+          g.enable(g.DEPTH_TEST); g.useProgram(P); g.uniformMatrix4fv(U.vp, false, vp); g.uniform3fv(U.eye, eye); g.uniform1f(U.t, reduceMotion ? 0 : time); g.uniform1f(U.dim, 1);
+          var op = ease(open), up = op * 2.66, drop = function (i) { var k = clamp(stuff * 2.2 - i * 0.5, 0, 1), b = 1 - k; return [0, b * b * 1.1 * Math.abs(Math.cos(k * 7.5)), 0, k > 0.01 ? 1 : 0]; }, sw = Math.sin(time * 1.7) * 0.015;
+          var b1 = clamp(chat, 0, 1), pop = 1 - Math.pow(1 - b1, 3);
+          g.uniform4fv(U.grp, new Float32Array([0, 0, 0, 1, 0, up, 0, 1].concat(drop(0), drop(1), drop(2), [reduceMotion ? 0 : sw, 0, 0, stuff > 0.05 ? 1 : 0], [0, 0, 0, 1], [0, 0, 0, 1])));
+          g.uniform1f(U.open, op); g.uniform1f(U.room, room); g.uniform1f(U.neon, neon);
+          g.uniform1f(U.mir, -1); g.drawArrays(g.TRIANGLES, 0, N); // the reflection in the wet road
+          g.uniform1f(U.mir, 1); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); g.drawArrays(g.TRIANGLES, N, NR); g.disable(g.BLEND);
+          g.drawArrays(g.TRIANGLES, 0, N);
+          if (b1 > 0.01) { // the message always faces the visitor
+            var c = [-2.32, 1.95 + (1 - pop) * -0.3 + (reduceMotion ? 0 : Math.sin(time * 1.3) * 0.03), 0.95], s = pop * (full ? 1 : 1.12), qx = cy * c[0] - sy * c[2], qz = dist - (sy * cp * c[0] + sp * (c[1] - look) + cy * cp * c[2]), edge = (-0.97 - shift) * tan * as * qz + 0.76 * s;
+            if (qx < edge) { c[0] += cy * (edge - qx); c[2] -= sy * (edge - qx); }
+            var m = new Float32Array([cy * s, 0, -sy * s, 0, 0, s, 0, 0, sy, 0, cy, 0, c[0], c[1], c[2], 1]);
+            g.uniformMatrix4fv(U.vp, false, mul(vp, m)); g.enable(g.BLEND); g.disable(g.DEPTH_TEST); g.drawArrays(g.TRIANGLES, bubble, 6); g.disable(g.BLEND);
+          }
+        }
+        function towards(v, to, step) { return v < to ? Math.min(to, v + step) : Math.max(to, v - step); }
+        function moveTo(host) { // the same picture, in its other place
+          here = host; host.appendChild(stage); if (host !== hosts[0]) { if (!reduceMotion) { zoom = 1.75; yaw = yawTo = 0.62; } else yaw = yawTo = 0.3; wantOpen = open = room = neon = stuff = chat = 1; begun = begun || 1; }
+        }
+        function tick(now) {
+          requestAnimationFrame(tick); var dt = Math.min((now - last) / 1000, 0.1); last = now; if (dead || document.hidden) return;
+          var H = window.innerHeight, seen = null; hosts.forEach(function (q) { var r = q.getBoundingClientRect(); if (r.bottom > -40 && r.top < H + 40 && r.height) seen = q; });
+          if (!seen) return; if (seen !== here || !stage.parentNode) moveTo(seen); if (!g) return;
+          var s = begun ? (now - begun) / 1000 : 0;
+          if (begun && !reduceMotion) {
+            neon = s < 0.35 ? 0 : s < 1.35 && here === hosts[0] && neon < 1 ? (Math.sin(s * 41) * Math.sin(s * 23) > -0.1 ? 0.75 : 0.08) : 1; if (s > 1) room = towards(room, 1, dt * 1.4);
+            if (s > 1.3) open = towards(open, wantOpen, dt / 1.9); stuff = towards(stuff, open >= 1 ? 1 : 0, dt * (open >= 1 ? 0.75 : 3)); chat = towards(chat, stuff >= 1 ? 1 : 0, dt * 3);
+          }
+          zoom += (1 - zoom) * Math.min(1, dt * 1.1);
+          if (!drag) { if (!reduceMotion && now - touched > 2600) yawTo += ((here === hosts[0] ? -0.12 : 0.12) + Math.sin(now / 2600) * 0.42 - yawTo) * Math.min(1, dt * 0.7); yawTo += spin * dt; spin *= Math.pow(0.02, dt); }
+          yawTo = clamp(yawTo, -1.12, 1.12); pitTo = clamp(pitTo, 0.015, 0.55); yaw += (yawTo - yaw) * Math.min(1, dt * 9); pit += (pitTo - pit) * Math.min(1, dt * 9);
+          draw(now / 1000); drawn = now;
+          slow += dt; if (++count >= 40 || slow > 1.2) { var avg = slow / count; slow = count = 0; if (avg > 0.026 && res > 0.55) res = avg > 0.06 ? 0.55 : Math.max(0.55, res * 0.8);
+            else if (avg > 0.085 && ++poor > 1) { dead = true; stage.classList.remove("is3d"); if (gl && window.scrollY < rideTop) { goFlat(); measureAll(); } } } // hopeless: a still drawing is better than a jerky one
+        }
+        // turn it with a finger or the mouse; up and down still scrolls the page on a phone. A tap works the shutter
+        cvs.addEventListener("pointerdown", function (e) { drag = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now(), far: 0 }; spin = 0; touched = performance.now(); try { cvs.setPointerCapture(e.pointerId); } catch (x) {} });
+        cvs.addEventListener("pointermove", function (e) {
+          if (!drag) return; var dx = e.clientX - drag.x, dy = e.clientY - drag.y, now = performance.now(), k = 3.1 / Math.min(stage.clientWidth, 760); drag.x = e.clientX; drag.y = e.clientY; drag.far = Math.max(drag.far, Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0));
+          yawTo -= dx * k; pitTo += dy * k * 0.7; spin = -dx * k / Math.max((now - touched) / 1000, 0.012) * 0.35; touched = now; if (drag.far > 12) stage.classList.add("turned");
+        });
+        ["pointerup", "pointercancel"].forEach(function (n) { cvs.addEventListener(n, function (e) {
+          if (!drag) return; var tap = n === "pointerup" && drag.far < 9 && performance.now() - drag.t < 450; if (performance.now() - touched > 90) spin = 0; drag = null; touched = performance.now(); spin = clamp(spin, -2.5, 2.5);
+          if (tap && begun) { wantOpen = wantOpen ? 0 : 1; if (reduceMotion) { open = room = wantOpen; stuff = chat = wantOpen; } if (sound) sound.note(wantOpen ? 24 : 12); }
+          if (auto) auto.shopT = performance.now() + 6000;
+        }); });
+        cvs.addEventListener("webglcontextlost", function (e) { e.preventDefault(); dead = true; stage.classList.remove("is3d"); });
+        cvs.addEventListener("webglcontextrestored", function () { dead = false; cw = ch = 0; if (!start()) dead = true; });
+        start(); if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("40px Gloock"), document.fonts.load('800 40px "Plus Jakarta Sans"')]).then(paint, function () {});
+        if (reduceMotion) { begun = wantOpen = open = room = neon = stuff = chat = 1; yaw = yawTo = -0.3; }
+        requestAnimationFrame(tick);
+        return { paint: paint, busy: function () { return performance.now() - drawn < 700; }, begin: function () { if (!begun) { begun = performance.now(); wantOpen = 1; } } };
+      })();
+      function openShop() { street.classList.add("play"); street.classList.remove("wait"); shop.begin(); if (sound) [12, 18, 24, 30].forEach(function (d, i) { setTimeout(function () { if (sound) sound.note(d); }, 1500 + i * 420); }); }
       function frameStreet() { // phones look straight at the shop; wider screens keep it right of the words
+        var stand = $("stage"), tall = Math.max(656, Math.round(800 * stand.offsetHeight / Math.max(stand.offsetWidth, 1)));
         var w = Math.min(1600, 900 * street.offsetWidth / Math.max(street.offsetHeight, 1));
-        $("night").setAttribute("viewBox", window.innerWidth > 860 ? Math.max(0, Math.round(1380 - w)) + " 0 " + Math.round(w) + " 900" : "740 206 800 656");
+        $("night").setAttribute("viewBox", window.innerWidth > 860 ? Math.max(0, Math.round(1380 - w)) + " 0 " + Math.round(w) + " 900" : "740 " + (862 - tall) + " 800 " + tall);
       }
       frameStreet(); ["resize", "load"].forEach(function (n) { window.addEventListener(n, frameStreet); });
       if (!reduceMotion) {
         street.classList.add("wait");
         var lookStreet = function () { // plain measuring, so it works in every phone browser
-          var q = $("night").getBoundingClientRect(); if (q.top > window.innerHeight * 0.64 || q.bottom < 0) return;
+          var q = $("street").querySelector(".stage-host").getBoundingClientRect(); if (q.top > window.innerHeight * 0.64 || q.bottom < 0) return;
           window.removeEventListener("scroll", lookStreet); openShop();
         };
         window.addEventListener("scroll", lookStreet, { passive: true }); setTimeout(lookStreet, 1200);
@@ -2901,8 +3111,8 @@
       // ---------- the ride drives itself ----------
       // It rolls slowly and lingers at every board. Any touch, click, key or scroll stops it at once;
       // it starts again by itself a moment after the visitor lets go. Stop holds it until Go is pressed.
-      var auto = { on: false, off: false, held: false, at: 0, y: 0, v: 0, seen: window.scrollY, shown: "", down: true, run: 0, went: 0, endAt: 0 };
-      var AGAIN = 2000, SOON = 350, FIRST = 900, LOOK = 5000, rideStop = $("rideStop"), rideMsg = $("rideMsg");
+      var auto = { on: false, off: false, held: false, at: 0, y: 0, v: 0, seen: window.scrollY, shown: "", down: true, run: 0, went: 0, endAt: 0, shopT: 0 };
+      var AGAIN = 2000, SOON = 350, FIRST = 900, LOOK = 5000, SHOP = 8500, rideStop = $("rideStop"), rideMsg = $("rideMsg");
       function letGo(ms) { auto.on = false; auto.held = false; auto.at = performance.now() + ms; auto.endAt = auto.at + LOOK; }
       function hold() { auto.on = false; auto.held = true; auto.went = 0; }
       function released() { letGo(auto.went > 8 ? SOON : AGAIN); } // scrolling down asks for more: go on almost at once. A tap or scrolling up: wait
@@ -2931,7 +3141,11 @@
         if (auto.on && Math.abs(moved) > 3) letGo(moved > 0 ? SOON : 1600); // the page was scrolled some other way
         else if (!auto.on && Math.abs(moved) > 0.6) auto.at = Math.max(auto.at, now + (moved > 0 ? SOON : 1600));
         auto.seen = y;
-        var go = near && !end && !auto.off && !auto.held && now >= auto.at && !finder.open && !who.open && !pic.open && !inside.open && document.activeElement !== brandIn && !header.classList.contains("menu-open") &&
+        // the first stop is the shop: roll up to it, stay while it opens, then go on
+        var shopTop = rideTop - toRide, atShop = coming && y > shopTop - H * 0.3 && y < shopTop + H * 0.45;
+        if (atShop && !auto.shopT) auto.shopT = now + SHOP;
+        var stay = atShop && y >= shopTop - 2 && now < auto.shopT;
+        var go = near && !end && !stay && !auto.off && !auto.held && now >= auto.at && !finder.open && !who.open && !pic.open && !inside.open && document.activeElement !== brandIn && !header.classList.contains("menu-open") &&
           !(jump && jump.el !== services && now - jump.at < 2500) && !(coming && document.querySelector(":focus-visible"));
         // after the gold name there is one more stop: the street, just below the ride
         if (!end) auto.endAt = now + LOOK;
@@ -2940,7 +3154,11 @@
         go = go || onward;
         if (go && !auto.on) { auto.on = true; auto.y = y; auto.v = 0; }
         if (!go) auto.on = false;
-        if (auto.on && onward) {
+        if (auto.on && coming && y < shopTop - 1 && now < (auto.shopT || Infinity)) {
+          auto.v += (1 - auto.v) * Math.min(1, dt * 1.6);
+          auto.y = Math.min(shopTop, auto.y + rideStep * dt * auto.v * Math.min(0.44, 0.05 + (shopTop - auto.y) / H * 2));
+          window.scrollTo({ top: auto.y, behavior: "instant" }); auto.seen = window.scrollY; y = auto.y;
+        } else if (auto.on && onward) {
           auto.v += (1 - auto.v) * Math.min(1, dt * 1.6);
           auto.y = Math.min(outTop, auto.y + rideStep * dt * auto.v * Math.min(0.44, 0.05 + (outTop - auto.y) / H * 2));
           window.scrollTo({ top: auto.y, behavior: "instant" }); auto.seen = window.scrollY; y = auto.y;
@@ -2952,7 +3170,7 @@
           window.scrollTo({ top: auto.y, behavior: "instant" }); auto.seen = window.scrollY; y = auto.y;
         }
         if (near) {
-          var state = (end ? "end" : auto.off ? "off" : auto.held || (now < auto.at && auto.shown) ? "wait" : y < rideTop + rideStep * 1.4 && ridePlan < 0 ? "start" : "run") + LANG;
+          var state = (end ? "end" : auto.off ? "off" : atShop ? "shop" : auto.held || (now < auto.at && auto.shown) ? "wait" : y < rideTop + rideStep * 1.4 && ridePlan < 0 ? "start" : "run") + LANG;
           if (state !== auto.shown) {
             auto.shown = state; var k = state.slice(0, -2);
             rideStop.textContent = ""; rideStop.append(icon(k === "off" || k === "end" ? "play" : "pause"), t(k === "off" ? "Go" : k === "end" ? "Ride again" : "Stop"));
@@ -2979,7 +3197,7 @@
       }
       function frame(now) {
         var ms = now - lastT, dt = Math.min(ms, 64) / 1000; lastT = now;
-        if (gl && ms < 400 && now - t0 > 1500) keepSmooth(ms);
+        if (gl && ms < 400 && now - t0 > 1500 && !shop.busy()) keepSmooth(ms); // the shop's own drawing time does not count against the ride
         var y = selfDrive(now, dt, window.scrollY);
         if (riding && document.activeElement === brandIn) y = rideTop + TOP * rideStep;
         vel += ((y - lastY) / Math.max(dt, 0.001) - vel) * 0.12; lastY = y;
