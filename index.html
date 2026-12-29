@@ -97,7 +97,7 @@
     .btn-ghost:hover { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .3); }
     .btn-outline { border-color: var(--line-2); color: #fff; background: transparent; }
     .btn-outline:hover { border-color: var(--rose); color: var(--rose-light); }
-    .btn-wa { background: #1fae5b; color: #fff; }
+    .btn-wa { background: #167c41; color: #fff; }
     .btn-block { width: 100%; }
 
     /* ---------- Header ---------- */
@@ -369,7 +369,7 @@
     .icon-btn svg { width: 20px; height: 20px; }
     .icon-btn span { display: none; }
     .icon-btn.call { background: #fff; color: var(--maroon); }
-    .icon-btn.wa { background: #1fae5b; color: #fff; }
+    .icon-btn.wa { background: #167c41; color: #fff; }
     .hours { margin-top: 26px; display: flex; align-items: center; gap: 10px; font-size: 14px; color: rgba(255, 255, 255, .75); font-weight: 600; }
 
     .contact-form { padding: 48px; }
@@ -494,7 +494,7 @@
     .riding.to-ride .ride-bar { position: fixed; } /* the page is rolling towards the ride: Stop is already there */
     @media (max-width: 860px) {
       .in-ride .wa-float { opacity: 0; visibility: hidden; } /* during the ride its place is in the bar, so it never covers a panel */
-      .riding .ride-wa { display: inline-flex; align-items: center; justify-content: center; gap: 7px; justify-self: center; grid-row: 1; grid-column: 2; min-width: 48px; min-height: 44px; padding: 0 13px; border-radius: 5px; background: #1fae5b; color: #fff; font-size: 15px; font-weight: 700; }
+      .riding .ride-wa { display: inline-flex; align-items: center; justify-content: center; gap: 7px; justify-self: center; grid-row: 1; grid-column: 2; min-width: 48px; min-height: 44px; padding: 0 13px; border-radius: 5px; background: #167c41; color: #fff; font-size: 15px; font-weight: 700; }
       .riding .ride-wa svg { width: 21px; height: 21px; flex: none; } .ride-wa:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
       .riding .ride-bar { display: grid; grid-template-columns: auto 1fr auto; width: min(480px, 100% - 20px); bottom: 12px; }
       .riding .ride-tabs { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: 0; }
@@ -622,6 +622,7 @@
     .check-row .btn { flex: none; height: 54px; }
     .check-note { margin-top: 12px; min-height: 1.6em; font-size: 15px; color: #cfc4c7; }
     .check-note.miss { color: var(--gold-light); font-weight: 600; }
+    .form-miss { grid-column: 1 / -1; min-height: 0; margin: -4px 0 0; } .form-miss:empty { position: absolute; } /* no gap while there is nothing to say */
     .check-demo { margin: 0; display: grid; grid-template-columns: 252px 1fr; gap: 36px; align-items: center; perspective: 1300px; }
     .listing { padding: 14px 14px 16px; border-radius: 12px; background: #f7f1ec; color: #1d1114; transform: rotateY(14deg) rotateX(3deg); box-shadow: 0 50px 80px -30px #000, 0 0 0 1px rgba(236, 192, 115, .35); }
     .shot { position: relative; height: 226px; border-radius: 6px; background: linear-gradient(#54474a, #2a2023); display: grid; place-items: center; }
@@ -820,6 +821,7 @@
       .riding .ledger-row { display: block; padding: 24px 24px 20px; }
       .riding .ledger-row p { font-size: 15.5px; }
       .steps, .why-list, .plans, .form-grid, .footer-grid, .ledger-row { grid-template-columns: 1fr; }
+      .form-grid:has(#fName[aria-invalid]) .field:first-child { order: -2; } .form-grid:has(#fName[aria-invalid]) .form-miss { order: -1; } /* the message sits right under the name box */
       .facts { padding-top: 64px; }
       .fact { padding: 2px 14px; }
       .fact strong { font-size: 32px; }
@@ -1616,6 +1618,7 @@
             <div class="form-grid">
               <div class="field"><label for="fName">Your name</label><input id="fName" name="name" type="text" placeholder="Full name" required autocomplete="name" /></div>
               <div class="field"><label for="fPhone">Phone number</label><input id="fPhone" name="phone" type="tel" placeholder="10-digit mobile" required autocomplete="tel" inputmode="tel" /></div>
+              <p class="check-note miss form-miss" id="formNote" role="status"></p>
               <div class="field"><label for="fBrand">Brand / business name</label><input id="fBrand" name="brand" type="text" placeholder="e.g. your store name" /></div>
               <div class="field">
                 <label for="fPlan">Interested plan</label>
@@ -1804,7 +1807,7 @@
 
         "Let's grow your business together": "आइए, मिलकर आपका बिज़नेस बढ़ाएँ", "Call, WhatsApp or email us to discuss your store and find the right plan.": "अपने स्टोर के बारे में बात करने और सही प्लान चुनने के लिए कॉल, WhatsApp या ईमेल करें।", "Call": "कॉल", "Call Raghwendra": "Raghwendra को कॉल करें", "Call Shivam": "Shivam को कॉल करें", "WhatsApp Raghwendra": "Raghwendra को WhatsApp करें", "WhatsApp Shivam": "Shivam को WhatsApp करें",
         "We usually reply on WhatsApp within a few hours.": "हम आमतौर पर कुछ ही घंटों में WhatsApp पर जवाब देते हैं।", "Send us an enquiry": "हमें पूछताछ भेजें", "Fill in your details and we'll continue the conversation on WhatsApp.": "अपनी जानकारी भरें, आगे की बात WhatsApp पर होगी।",
-        "Your name": "आपका नाम", "Full name": "पूरा नाम", "Phone number": "फ़ोन नंबर", "10-digit mobile": "10 अंकों का मोबाइल नंबर", "Brand / business name": "ब्रांड / बिज़नेस का नाम", "e.g. your store name": "जैसे आपके स्टोर का नाम", "Interested plan": "पसंद का प्लान", "Not sure yet": "अभी तय नहीं", "Tell us about your business": "अपने बिज़नेस के बारे में बताएँ", "What do you sell? Which marketplaces are you on (or want to start on)?": "आप क्या बेचते हैं? किन मार्केटप्लेस पर हैं (या शुरू करना चाहते हैं)?", "Send on WhatsApp": "WhatsApp पर भेजें", "Opens WhatsApp with your details filled in. Nothing is stored on this website.": "WhatsApp आपकी भरी हुई जानकारी के साथ खुलेगा। इस वेबसाइट पर कुछ भी सेव नहीं होता।",
+        "Your name": "आपका नाम", "Full name": "पूरा नाम", "Phone number": "फ़ोन नंबर", "10-digit mobile": "10 अंकों का मोबाइल नंबर", "Please type your name.": "कृपया अपना नाम लिखें।", "Please type your full 10-digit phone number.": "कृपया अपना पूरा 10 अंकों का फ़ोन नंबर लिखें।", "Brand / business name": "ब्रांड / बिज़नेस का नाम", "e.g. your store name": "जैसे आपके स्टोर का नाम", "Interested plan": "पसंद का प्लान", "Not sure yet": "अभी तय नहीं", "Tell us about your business": "अपने बिज़नेस के बारे में बताएँ", "What do you sell? Which marketplaces are you on (or want to start on)?": "आप क्या बेचते हैं? किन मार्केटप्लेस पर हैं (या शुरू करना चाहते हैं)?", "Send on WhatsApp": "WhatsApp पर भेजें", "Opens WhatsApp with your details filled in. Nothing is stored on this website.": "WhatsApp आपकी भरी हुई जानकारी के साथ खुलेगा। इस वेबसाइट पर कुछ भी सेव नहीं होता।",
 
         "E-commerce & social media growth agency helping sellers grow on Amazon, Flipkart, Meesho, Myntra and beyond.": "ई-कॉमर्स और सोशल मीडिया ग्रोथ एजेंसी, जो Amazon, Flipkart, Meesho, Myntra और दूसरे मार्केटप्लेस पर सेलर को बढ़ने में मदद करती है।", "Quick links": "ज़रूरी लिंक", "Compare plans": "प्लान की तुलना", "Growvia Digital. All rights reserved.": "Growvia Digital. सर्वाधिकार सुरक्षित।", "Amazon, Flipkart, Meesho and other names are trademarks of their respective owners.": "Amazon, Flipkart, Meesho और दूसरे नाम उनके अपने मालिकों के ट्रेडमार्क हैं।",
 
@@ -1887,12 +1890,21 @@
 
       // Enquiry form → WhatsApp
       var form = document.getElementById("enquiryForm");
+      function formMiss(field, text) { // says what is missing and marks that box; with nothing, it clears both
+        $("formNote").textContent = text ? t(text) : "";
+        ["name", "phone"].forEach(function (f) {
+          var bad = f === field; form[f].style.borderColor = bad ? "#e5484d" : "";
+          if (bad) { form[f].setAttribute("aria-invalid", "true"); form[f].setAttribute("aria-describedby", "formNote"); form[f].focus(); }
+          else { form[f].removeAttribute("aria-invalid"); form[f].removeAttribute("aria-describedby"); }
+        });
+      }
       form.addEventListener("submit", function (e) {
         e.preventDefault();
         var name = form.name.value.trim();
         var phone = form.phone.value.trim();
-        if (!name) { form.name.focus(); form.name.style.borderColor = "#e5484d"; return; }
-        if (!/^[+\d\s-]{10,15}$/.test(phone)) { form.phone.focus(); form.phone.style.borderColor = "#e5484d"; return; }
+        if (!name) return formMiss("name", "Please type your name.");
+        if (!/^[+\d\s-]{10,15}$/.test(phone)) return formMiss("phone", "Please type your full 10-digit phone number.");
+        formMiss();
         var lines = [
           t("Hi, I'd like to enquire about your services."),
           "",
@@ -1937,7 +1949,7 @@
       });
 
       ["name", "phone"].forEach(function (f) {
-        form[f].addEventListener("input", function () { form[f].style.borderColor = ""; });
+        form[f].addEventListener("input", function () { if (form[f].hasAttribute("aria-invalid")) formMiss(); });
       });
 
       // ---------- plan finder: three questions, then the smallest plan that covers every answer ----------
@@ -3105,8 +3117,9 @@ ball(.0, 1.56, 0, .1, .12, .1, "#8a5a3c"); ball(-.02, 1.66, 0, .175, .18, .165, 
           g.uniform1f(U.mir, -1); all3(); // the reflection in the wet road
           g.uniform1f(U.mir, 1); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); g.drawArrays(g.TRIANGLES, N, NR); g.disable(g.BLEND); all3();
           if (b1 > 0.01) { // the message always faces the visitor and always stays inside the picture
-            var hang = (1 - pop) * -0.3 + calm * Math.sin(time * 1.3) * 0.03, c = scene ? [sx + 1.32, 2.5 + hang, 3.1] : [-2.32, 1.95 + hang, 0.95], s = pop * (scene ? 0.62 : full ? 1 : 1.12), rx = c[0] - aim[0], ry = c[1] - aim[1], rz = c[2] - aim[2];
-            var qx = cy * rx - sy * rz, qz = dist - (sy * cp * rx + sp * ry + cy * cp * rz), edge = (-0.97 - shift) * tan * as * qz + 0.76 * s; if (!scene && qx < edge) { c[0] += cy * (edge - qx); c[2] -= sy * (edge - qx); }
+            var hang = (1 - pop) * -0.3 + calm * Math.sin(time * 1.3) * 0.03, c = scene ? [sx + 1.32, 2.5 + hang, 3.1] : [-2.32, (full ? 1.32 : 1.95) + hang, 0.95], s = pop * (scene ? 0.62 : full ? 1 : 1.12), rx = c[0] - aim[0], ry = c[1] - aim[1], rz = c[2] - aim[2];
+            var clear = full ? 2 * (Math.max(20, w / 2 - 590) + 554) / w - 1 : -0.97; // on wide screens it also stays right of the words and the name box
+            var qx = cy * rx - sy * rz, qz = dist - (sy * cp * rx + sp * ry + cy * cp * rz), edge = (clear - shift) * tan * as * qz + 0.76 * s; if (!scene && qx < edge) { c[0] += cy * (edge - qx); c[2] -= sy * (edge - qx); }
             var m = new Float32Array([cy * s, 0, -sy * s, 0, 0, s, 0, 0, sy, 0, cy, 0, c[0], c[1], c[2], 1]);
             g.uniformMatrix4fv(U.vp, false, mul(vp, m)); g.enable(g.BLEND); g.disable(g.DEPTH_TEST); g.drawArrays(g.TRIANGLES, bubble + (scene ? 6 : 0), 6); g.disable(g.BLEND);
           }
@@ -3415,7 +3428,7 @@ ball(.0, 1.56, 0, .1, .12, .1, "#8a5a3c"); ball(-.02, 1.66, 0, .175, .18, .165, 
         waLinks.forEach(function (l) { l[0].href = waLink(t(l[1])); });
         langBtn.textContent = next === "hi" ? "English" : "हिन्दी"; langBtn.lang = next === "hi" ? "en" : "hi";
         document.title = next === "hi" ? "Growvia Digital — ई-कॉमर्स और सोशल मीडिया ग्रोथ एजेंसी" : pageTitle;
-        shownDay = 0; brandReady(); checkReady(); measureAll();
+        shownDay = 0; brandReady(); checkReady(); formMiss(); measureAll();
         if (next === "hi") hindiLetters(measureAll);
         if (reduceMotion) render(0, window.scrollY, DAYS, 0);
       }
