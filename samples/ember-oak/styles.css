@@ -57,7 +57,7 @@ section[id]{scroll-margin-top:70px}
 .hero-content>:nth-child(2){animation-delay:.15s}
 .hero-content>:nth-child(3){animation-delay:.3s}
 .hero-content>:nth-child(4){animation-delay:.45s}
-.hero .eyebrow{color:var(--brass)}
+.hero .eyebrow{color:var(--brass);width:fit-content;margin-inline:auto;background:rgba(23,16,12,.6);box-shadow:0 0 16px 14px rgba(23,16,12,.6)}
 .hero h1{font-size:clamp(3rem,9vw,6.6rem);margin-bottom:1.5rem}
 .hero h1 em{color:var(--brass)}
 .lead{max-width:540px;margin:0 auto 2.4rem;color:rgba(244,237,227,.85)}

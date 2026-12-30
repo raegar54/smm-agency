@@ -340,6 +340,7 @@
     .last-row { max-width: 620px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-top: 20px; } .last-free { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: #fff; text-decoration: underline; text-underline-offset: 5px; }
     @media (max-width: 860px) { .last-row .btn { width: 100%; } }
     .climb small { position: absolute; left: 0; right: 0; bottom: 26px; font-size: 13px; color: #8f8387; }
+    .climb small span span { padding: 3px 7px; margin-left: -7px; border-radius: 4px; background: #070707; -webkit-box-decoration-break: clone; box-decoration-break: clone; } .climb-pin { z-index: 2; } /* the chart and its pins pass behind the note */
 
     /* ---------- Contact ---------- */
     .contact { background: linear-gradient(180deg, var(--black) 0%, var(--black) 30%, var(--maroon-950) 60%); padding-bottom: 0; }
@@ -1579,7 +1580,7 @@
           <p class="reveal" id="lastDate"></p>
           <a href="#contact" class="btn hl reveal" id="endBtn">Start your day 1 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
-        <small><span class="container" style="display:block">The line is an illustration, not a sales forecast.</span></small>
+        <small><span class="container" style="display:block"><span>The line is an illustration, not a sales forecast.</span></span></small>
       </div>
     </section>
 
@@ -1726,7 +1727,7 @@
       // If you change an English sentence, change it here too. Anything missing simply stays in English.
       var HI = {
         "Services": "सेवाएँ", "Plans": "प्लान", "Compare": "तुलना", "How it works": "काम का तरीका", "FAQ": "सवाल-जवाब", "Contact": "संपर्क", "Why us": "हम क्यों",
-        "Call us": "कॉल करें", "Get started": "शुरू करें", "8D sound": "8D साउंड", "8D sound, best with headphones": "8D साउंड, हेडफ़ोन के साथ सबसे अच्छा", "Open menu": "मेन्यू खोलें", "Chat on WhatsApp": "WhatsApp पर बात करें", "Day": "दिन",
+        "Call us": "कॉल करें", "Get started": "शुरू करें", "8D sound": "8D साउंड", "8D sound, best with headphones": "8D साउंड, हेडफ़ोन के साथ सबसे अच्छा", "Open menu": "मेन्यू खोलें", "Close menu": "मेन्यू बंद करें", "Chat on WhatsApp": "WhatsApp पर बात करें", "Day": "दिन",
 
         "E-commerce & social media growth agency": "ई-कॉमर्स और सोशल मीडिया ग्रोथ एजेंसी",
         "Sell more on every marketplace.": "हर मार्केटप्लेस पर ज़्यादा बेचें।", "Grow your brand everywhere.": "अपना ब्रांड हर जगह बढ़ाएँ।",
@@ -1873,16 +1874,17 @@
       // Mobile menu
       var menuBtn = document.getElementById("menuBtn");
       var navLinks = document.getElementById("navLinks");
-      function closeMenu() {
-        navLinks.classList.remove("open");
-        header.classList.remove("menu-open");
-        menuBtn.setAttribute("aria-expanded", "false");
-      }
-      menuBtn.addEventListener("click", function () {
-        var open = navLinks.classList.toggle("open");
+      function menuName() { menuBtn.setAttribute("aria-label", t(navLinks.classList.contains("open") ? "Close menu" : "Open menu")); }
+      function setMenu(open) {
+        navLinks.classList.toggle("open", open);
         header.classList.toggle("menu-open", open);
         menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-      });
+        menuName();
+      }
+      function closeMenu() { setMenu(false); }
+      menuBtn.addEventListener("click", function () { setMenu(!navLinks.classList.contains("open")); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && navLinks.classList.contains("open")) { closeMenu(); menuBtn.focus(); } });
+      document.addEventListener("click", function (e) { if (navLinks.classList.contains("open") && !header.contains(e.target)) closeMenu(); });
       navLinks.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", closeMenu); });
 
       // Plan buttons open WhatsApp with the plan pre-filled (their links are set in setLang below)
@@ -2689,25 +2691,22 @@
         items.forEach(function (el) { el.classList.remove("reveal", "zoom", "flat"); });
       }
 
-      // Count-up numbers (facts + plan prices)
-      document.querySelectorAll(".price strong").forEach(function (el) {
-        el.classList.add("count"); el.dataset.to = el.textContent.replace(/[^\d]/g, ""); el.dataset.prefix = "₹";
-      });
+      // Count-up numbers (facts only: a plan price never shows a wrong figure, it rises in with its card)
       if (hasIO && !reduceMotion) {
         var cio = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (!entry.isIntersecting) return;
             cio.unobserve(entry.target);
-            var el = entry.target, to = +el.dataset.to, start = null, dur = to > 100 ? 1600 : 1100;
+            var el = entry.target, to = +el.dataset.to, start = null, dur = 1100;
             requestAnimationFrame(function step(ts) {
               if (!start) start = ts;
               var p = Math.min((ts - start) / dur, 1);
-              el.textContent = (el.dataset.prefix || "") + Math.round(to * (1 - Math.pow(1 - p, 3))).toLocaleString("en-IN");
+              el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
               if (p < 1) requestAnimationFrame(step);
             });
           });
         }, { threshold: 0.6 });
-        document.querySelectorAll(".count").forEach(function (el) { el.textContent = (el.dataset.prefix || "") + "0"; cio.observe(el); });
+        document.querySelectorAll(".count").forEach(function (el) { el.textContent = "0"; cio.observe(el); });
       }
 
       // Plan cards tilt in 3D (mouse only)
@@ -3423,6 +3422,7 @@ ball(.0, 1.56, 0, .1, .12, .1, "#8a5a3c"); ball(-.02, 1.66, 0, .175, .18, .165, 
         LANG = next; root.lang = next;
         words.forEach(function (w) { if (w.node) w.node.data = w[next]; else w.el.setAttribute(w.attr, w[next]); });
         splitTitle();
+        menuName();
         showWant();
         fillBoards();
         waLinks.forEach(function (l) { l[0].href = waLink(t(l[1])); });
