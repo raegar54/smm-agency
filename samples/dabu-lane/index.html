@@ -33,7 +33,16 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:poi
 .lead h1{font-size:clamp(40px,6vw,74px)}.lead p{font-size:19px}
 .table{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);background:#fff;border-radius:14px 14px 0 0;overflow:hidden}
 .cloth{position:relative;background:#fff}.cloth canvas{display:block;width:100%;height:clamp(300px,42vw,500px);cursor:none;touch-action:manipulation}
-.ghost{position:absolute;pointer-events:none;width:92px;height:92px;margin:-46px;border-radius:12px;background:#9c6237;border:5px solid #7b4826;display:none;opacity:.92}.ghost svg{width:100%;height:100%}
+.cloth canvas:focus-visible{outline-offset:-4px}
+/* the block is 88px and its carving is 64px, the same size as the print it leaves */
+.ghost{position:absolute;left:0;top:0;pointer-events:none;width:88px;height:88px;margin:-44px;display:none;z-index:2}.ghost.rest{rotate:-9deg}
+.ghost>*{position:absolute;inset:0}.ghost svg{width:100%;height:100%;display:block}
+.ghost .sh{border-radius:12px;background:#1b1a4b59;box-shadow:0 0 10px 5px #1b1a4b59;transform:translate(7px,13px);opacity:.7}.ghost .bk{transform:translateY(-4px) scale(1.04)}
+.ghost.rest .sh{transform:translate(3px,5px)}.ghost.rest .bk{transform:none}
+.cloth .wet{position:absolute;width:72px;height:72px;margin:-36px;pointer-events:none;mix-blend-mode:multiply}
+/* printed border between sections */
+.sel{position:relative;height:58px;overflow:hidden}.sel canvas{display:block;width:100%;height:58px}
+.sel i{position:absolute;left:0;top:1px;width:84px;height:55px;border-radius:6px;background:repeating-linear-gradient(3deg,#0000 0 5px,#5b351c40 5px 6px),linear-gradient(#c99560,#a56f3e);box-shadow:0 5px 9px #1b1a4b80,inset 0 0 0 3px #7b482680}
 .wear{background:var(--haldi)}.wear svg{display:block;width:100%;height:100%;max-height:500px}
 .tools{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px 34px;padding:18px 20px;background:#1b1a4b;color:#fff;align-items:center}
 .tools .chips button{padding:0;width:52px;height:52px;border-color:#7470b8}.tools .chips svg{width:38px;height:38px;display:block;margin:auto}.tools .chips [aria-pressed=true]{background:#fff;color:#1b1a4b;border-color:#fff}
@@ -47,7 +56,7 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:poi
 <header class="top"><a class="logo" href="#top">Dabu Lane</a><nav aria-label="Main"><a href="#designs">Designs</a><a href="#rates">Bulk rates</a><a href="#how">How to order</a></nav></header>
 <div class="lead"><h1>Block-print kurtis for your shop, from Jaipur</h1><p>Order from 24 pieces and mix any designs. Stamp the cloth below to see how a print looks when it is worn.</p></div>
 <div class="table">
-<div class="cloth"><canvas id="cloth" role="img" aria-label="Printing table. Click to stamp a block print."></canvas><div class="ghost" id="ghost"></div></div>
+<div class="cloth"><canvas id="cloth" role="application" tabindex="0" aria-label="Printing table. Click, or use the arrow keys and Enter, to stamp a block print."></canvas><div class="ghost" id="ghost"></div></div>
 <div class="wear" id="wear"></div>
 <div class="tools"><div class="chips" id="blocks" role="group" aria-label="Wooden block"></div><div class="chips ink" id="inks" role="group" aria-label="Dye colour"></div><div class="chips act"><button id="fillb">Print whole cloth</button><button id="undo">Undo</button><button id="clear">New cloth</button></div></div>
 </div></div></section>
@@ -61,6 +70,7 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:poi
 .d.on .step{border-color:var(--madder)}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}.d .r{flex-direction:column;align-items:stretch}.step{justify-content:space-between}}
 </style>
+<div class="sel" style="background:#fffdf8;color:#b2222f" aria-hidden="true"><canvas></canvas></div>
 <section class="band" id="designs"><div class="in">
 <div class="dh"><div><h2>Pick your designs</h2><p style="margin-top:10px">One set is 6 pieces, one each of S, M, L, XL, XXL and 3XL.</p></div><div class="chips" id="filt" role="group" aria-label="Filter by dye"></div></div>
 <div class="grid" id="grid"></div>
@@ -74,6 +84,7 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:poi
 .rb i{display:block;height:46px;background:#4b47a3;border-radius:0 8px 8px 0;font-style:normal;font-weight:700;padding:11px 14px;white-space:nowrap}.rb .on i{background:var(--haldi);color:#1b1a4b}
 @media(max-width:820px){.rates .in{grid-template-columns:1fr}.rb div{grid-template-columns:104px 1fr}}
 </style>
+<div class="sel" style="background:#23206b;color:#ffc928" aria-hidden="true"><canvas></canvas></div>
 <section class="band rates" id="rates"><div class="in">
 <div><h2>Bigger orders cost less per piece</h2><label for="pcs">Pieces in one order: <output id="oPcs" for="pcs"></output></label><input id="pcs" type="range" min="24" max="300" step="6" value="96"><p class="big" id="save" aria-live="polite"></p><p id="saveT"></p></div>
 <div class="rb" id="rb"></div>
@@ -84,6 +95,7 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:poi
 .how li{border-top:6px solid #1b1a4b;padding-top:14px}.how li p{margin-top:6px}
 @media(max-width:820px){.how ol{grid-template-columns:1fr 1fr}}@media(max-width:480px){.how ol{grid-template-columns:1fr}}
 </style>
+<div class="sel" style="background:#ffc928;color:#b2222f" aria-hidden="true"><canvas></canvas></div>
 <section class="band how" id="how"><div class="in"><h2>How a bulk order works</h2>
 <ol><li><h3>Choose sets</h3><p>Add sets of any design until you reach 24 pieces.</p></li><li><h3>Send the list</h3><p>Copy your order and send it to us on WhatsApp.</p></li><li><h3>Pay the advance</h3><p>We confirm stock first. Then you pay half.</p></li><li><h3>Get your parcel</h3><p>You pay the rest before dispatch and get a tracking number.</p></li></ol>
 </div></section>
@@ -96,6 +108,7 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:poi
 @media(max-width:620px){.bar .in{grid-template-columns:1fr auto}.bar .mid{grid-column:1/-1;grid-row:2}.bar b{font-size:18px}}
 </style>
 </main>
+<div class="sel" style="background:#b2222f;color:#ffe9c9" aria-hidden="true"><canvas></canvas></div>
 <div class="made"><div class="in"><p><b>Want a wholesale website like this?</b> Growvia Digital designs and builds them.</p><a class="btn alt" href="https://wa.me/917275198910" target="_blank" rel="noopener">WhatsApp 72751 98910</a></div></div>
 <aside class="bar" aria-label="Your order"><div class="in"><b id="tot"></b><div class="mid"><div class="prog"><i id="prog"></i></div><small id="msg" aria-live="polite"></small></div><button class="btn alt" id="copy">Copy order</button></div></aside>
 
@@ -111,8 +124,16 @@ leher:['Leher','M0 34C16 14 34 14 50 34C66 54 84 54 100 34V46C84 66 66 66 50 46C
 const IN={madder:['Madder red','#b2222f'],neel:['Indigo','#23308f'],syahi:['Black','#1d1a24'],leaf:['Leaf green','#2f6b3c'],haldi:['Haldi yellow','#e2a100'],rani:['Rani pink','#cf1d74']};
 const icon=(b,c='currentColor')=>`<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="${c}" fill-rule="evenodd" d="${BL[b][1]}"/><path fill="${c}" d="${BL[b][2]}"/></svg>`;
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-/* a stamp has dry specks, like real block print */
-const stamp=(b,ink,s,dp)=>{const c=document.createElement('canvas');c.width=c.height=s*dp;const x=c.getContext('2d');x.scale(s*dp/100,s*dp/100);x.fillStyle=IN[ink][1];x.fill(new Path2D(BL[b][1]),'evenodd');x.fill(new Path2D(BL[b][2]));x.globalCompositeOperation='destination-out';for(let i=0;i<70;i++){x.globalAlpha=.25+rnd()*.5;x.beginPath();x.arc(rnd()*100,rnd()*100,.5+rnd()*1.3,0,7);x.fill()}return c};
+/* one ink for the whole page. A drawing becomes a hand print: the edge wanders, dye beads darker along it, the middle is thinner where the hand pressed less, and a few threads stay dry */
+const noise=(w,h,c)=>{const n=Math.ceil(w/c)+2,g=Float32Array.from({length:n*(Math.ceil(h/c)+2)},rnd);return(x,y)=>{x/=c;y/=c;const i=x|0,j=y|0,k=j*n+i;let u=x-i,v=y-j;u*=u*(3-2*u);v*=v*(3-2*v);return(g[k]*(1-u)+g[k+1]*u)*(1-v)+(g[k+n]*(1-u)+g[k+n+1]*u)*v}};
+const press=(w,h,col,draw)=>{w=Math.round(w);h=Math.round(h);const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle=col;draw(x);const im=x.getImageData(0,0,w,h),d=im.data,q=Math.max(1,Math.round(h/60)),m=new Float32Array(w*h),s=new Float32Array(w*h);
+ for(let y=0;y<h;y++)for(let i=0;i<w;i++){let t=0;for(let k=-q;k<=q;k++)t+=d[(y*w+Math.min(w-1,Math.max(0,i+k)))*4+3];m[y*w+i]=t}
+ const full=255*(2*q+1)**2,hand=noise(w,h,h/2.6),edge=noise(w,h,h/22),dry=noise(w,h,h/40);let R0=0,G0=0,B0=0;for(let i=0;i<d.length;i+=4)if(d[i+3]>250){R0=d[i];G0=d[i+1];B0=d[i+2];break}
+ for(let y=0;y<h;y++)for(let i=0;i<w;i++){let t=0;for(let k=-q;k<=q;k++)t+=m[Math.min(h-1,Math.max(0,y+k))*w+i];t/=full;if(t<.24){d[(y*w+i)*4+3]=0;continue}const e=t+(edge(i,y)-.5)*.3,p=hand(i,y),on=Math.min(1,Math.max(0,(e-.4)*6)),rim=t<.93?1:0,o=(y*w+i)*4;
+  let a=rim?.97:.76+p*.22;const z=dry(i,y)+p*.32;if(z<.34)a*=.35+z;if((i&3)===0||(y&3)===0)a*=.93;const k=rim?.86:1;d[o]=R0*k;d[o+1]=G0*k;d[o+2]=B0*k;d[o+3]=255*on*a}
+ x.putImageData(im,0,0);return c};
+/* outline block first, then the filling block, never landing in exactly the same place */
+const stamp=(b,ink,s,dp)=>press(s*dp,s*dp,IN[ink][1],x=>{const k=s*dp/100,f=b==='leher'?1:.96;x.setTransform(k*f,0,0,k*f,k*(1-f)*50,k*(1-f)*50);x.fill(new Path2D(BL[b][1]),'evenodd');x.translate((rnd()-.5)*2.4,(rnd()-.5)*2.4);x.fill(new Path2D(BL[b][2]))});
 let uid=0;
 const CUT={straight:'M112 58C122 60 128 55 133 48C140 66 160 66 167 48C172 55 178 60 188 58C196 78 197 100 196 124L208 340C170 350 130 350 92 340L104 124C103 100 104 78 112 58Z',flare:'M112 58C122 60 128 55 133 48C140 66 160 66 167 48C172 55 178 60 188 58C196 78 196 100 192 134L191 156C216 220 238 290 250 340C186 364 114 364 50 340C62 290 84 220 109 156L108 134C104 100 104 78 112 58Z'};
 const kurti=(url,base,trim,cut,bg,w=300,h=430)=>{const k='k'+(++uid),hg=bg==='#23206b'?'#fff':'#1b1a4b',B=CUT[cut],S='M112 58C96 66 88 82 83 104L66 176C74 184 86 186 93 184L107 132ZM188 58C204 66 212 82 217 104L234 176C226 184 214 186 207 184L193 132Z',hy=cut==='flare'?340:340;
@@ -124,26 +145,42 @@ const kurti=(url,base,trim,cut,bg,w=300,h=430)=>{const k='k'+(++uid),hg=bg==='#2
 
 /* printing table */
 let blk='buta',ink='madder',marks=[],timer=0;const cv=$('cloth'),cx=cv.getContext('2d'),SZ=64;let W=0,H=0,dp=1;const cache={};
-const st=(b,i)=>cache[b+i]||(cache[b+i]=stamp(b,i,SZ,2));
+const st=(b,i,v=0)=>cache[b+i+v]||(cache[b+i+v]=stamp(b,i,SZ,2)),VN=4;let vn=0;
 const base=()=>{cx.setTransform(dp,0,0,dp,0,0);cx.fillStyle='#fffdf8';cx.fillRect(0,0,W,H);cx.strokeStyle='#23206b0b';cx.lineWidth=1;cx.beginPath();for(let x=0;x<W;x+=4){cx.moveTo(x+.5,0);cx.lineTo(x+.5,H)}for(let y=0;y<H;y+=4){cx.moveTo(0,y+.5);cx.lineTo(W,y+.5)}cx.stroke()};
-const put=m=>{cx.save();cx.translate(m.x,m.y);cx.rotate(m.r);cx.globalAlpha=.94;cx.drawImage(st(m.b,m.i),-SZ/2,-SZ/2,SZ,SZ);cx.restore()};
+const put=m=>{cx.save();cx.translate(m.x,m.y);cx.rotate(m.r);cx.globalCompositeOperation='multiply';cx.drawImage(st(m.b,m.i,m.v??=vn++%VN),-SZ/2,-SZ/2,SZ,SZ);cx.restore()};
 const draw=()=>{base();marks.forEach(put);wear()};
 /* the kurti wears a tile made from what is on the table */
 let wq=0;const wear=()=>{if(wq)return;wq=requestAnimationFrame(()=>{wq=0;const c=document.createElement('canvas');c.width=600;c.height=860;const x=c.getContext('2d'),s=.62*600/300*.74,tw=W*s,th=H*s;if(tw>0)for(let y=0;y<860;y+=th)for(let q=0;q<600;q+=tw)x.drawImage(cv,q,y,tw+1,th+1);const last=marks[marks.length-1]?.i||ink;$('wear').innerHTML=kurti(c.toDataURL('image/jpeg',.85),'#fffdf8',IN[last][1],'flare','')})};
 const seedCloth=()=>{marks=[];const nx=Math.max(3,Math.round(W/84)),ny=Math.max(3,Math.round(H/84));for(let j=0;j<ny;j++)for(let i=0;i<nx*.62;i++)marks.push({x:(i+.5+(j%2)*.5)*W/nx,y:(j+.5)*H/ny,r:(rnd()-.5)*.05,b:(i+j)%2?'phool':'buta',i:(i+j)%2?'neel':'madder'})};
-let first=true;const tro=new ResizeObserver(()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||(w===W&&h===H))return;const ox=W,oy=H;W=w;H=h;dp=Math.min(devicePixelRatio||1,2);cv.width=W*dp;cv.height=H*dp;if(first){seedCloth();first=false}else marks.forEach(m=>{m.x*=W/ox;m.y*=H/oy});draw()});tro.observe(cv);
-const gh=$('ghost'),gi=()=>{gh.innerHTML=icon(blk,'#f0d3b6')};gi();
-cv.onpointermove=e=>{if(e.pointerType==='touch')return;const r=cv.getBoundingClientRect();gh.style.display='block';gh.style.left=e.clientX-r.left+'px';gh.style.top=e.clientY-r.top+'px'};cv.onpointerleave=()=>gh.style.display='none';
-const stop=()=>{clearInterval(timer);timer=0};
-cv.onclick=e=>{stop();const r=cv.getBoundingClientRect(),m={x:e.clientX-r.left,y:e.clientY-r.top,r:(rnd()-.5)*.08,b:blk,i:ink};marks.push(m);put(m);wear();if(!still.matches)gh.animate([{transform:'scale(1)'},{transform:'scale(.86)'},{transform:'scale(1)'}],160)};
+let first=true;const tro=new ResizeObserver(()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||(w===W&&h===H))return;const ox=W,oy=H;W=w;H=h;dp=Math.min(devicePixelRatio||1,2);cv.width=W*dp;cv.height=H*dp;if(first){seedCloth();first=false}else marks.forEach(m=>{m.x*=W/ox;m.y*=H/oy});draw();if(!used)rest()});tro.observe(cv);
+/* the wooden block: it lies on the cloth until it is picked up, follows the pointer, presses, lifts */
+const gh=$('ghost');let used=false,bx=0,by=0;
+const gi=()=>{const c=IN[ink][1],D=`<path fill-rule="evenodd" d="${BL[blk][1]}"/><path d="${BL[blk][2]}"/>`;gh.innerHTML=`<div class="sh"></div><div class="bk"><svg viewBox="0 0 88 88" aria-hidden="true"><defs><linearGradient id="wd" x2=".3" y2="1"><stop stop-color="#d9a76f"/><stop offset="1" stop-color="#b27a45"/></linearGradient><clipPath id="wc"><rect x="4" y="4" width="80" height="80" rx="8"/></clipPath></defs><rect width="88" height="88" rx="12" fill="#6f4021"/><rect x="1.5" y="1" width="85" height="84" rx="11" fill="#935a30"/><rect x="4" y="4" width="80" height="80" rx="8" fill="url(#wd)"/><g clip-path="url(#wc)" fill="none" stroke="#7b4826" stroke-opacity=".3"><path d="M0 14Q30 6 88 17M0 24Q34 15 88 27M0 33Q40 26 88 36M0 45Q26 52 88 44M0 55Q34 63 88 53M0 66Q40 73 88 63M0 77Q40 84 88 74"/><path d="M60 33q9-3 16 2-8 6-16-2M56 32q13-8 25 3"/></g><g transform="translate(12 12) scale(.64)"><g transform="translate(-1.6 -1.8)" fill="#ffe3bd" opacity=".75">${D}</g><g transform="translate(1.8 2.2)" fill="#4a2812" opacity=".6">${D}</g><g fill="${c}">${D}</g></g></svg></div>`};gi();
+const at=(x,y)=>{bx=x;by=y;gh.classList.remove('rest');gh.style.display='block';gh.style.translate=x+'px '+y+'px'};
+const calm=()=>gh.getAnimations({subtree:true}).forEach(a=>a.cancel());
+const rest=()=>{calm();if(used){gh.style.display='none';return}W>560?at(W*.84,H*.36):at(W-50,54);gh.classList.add('rest')};
+const dryAll=()=>document.querySelectorAll('.wet').forEach(e=>e.remove());
+cv.onpointermove=e=>{if(e.pointerType==='touch'||timer)return;const r=cv.getBoundingClientRect();at(e.clientX-r.left,e.clientY-r.top)};cv.onpointerleave=e=>{if(e.pointerType!=='touch'&&!timer)rest()};
+const stop=()=>{if(timer){clearInterval(timer);timer=0;rest()}};
+/* fresh dye is darker and spreads a little, then soaks in */
+const soak=m=>{const c=document.createElement('canvas'),x=c.getContext('2d'),s=st(m.b,m.i,m.v);c.className='wet';c.width=c.height=144;x.globalAlpha=.22;x.drawImage(s,2,2,140,140);x.globalAlpha=1;x.drawImage(s,8,8,128,128);c.style.cssText=`left:${m.x}px;top:${m.y}px;rotate:${m.r}rad`;gh.before(c);const w=document.querySelectorAll('.wet');if(w.length>6)w[0].remove();c.animate([{opacity:.85},{opacity:.6,offset:.35},{opacity:0}],{duration:1900,easing:'ease-out'}).onfinish=()=>c.remove()};
+const hit=(x,y,touch)=>{stop();used=true;const m={x,y,r:(rnd()-.5)*.08,b:blk,i:ink};marks.push(m);put(m);wear();if(still.matches){if(touch)rest();return}
+ soak(m);at(x,y);const o={duration:touch?460:260,easing:'ease-out',fill:touch?'forwards':'none'},[sh,bk]=gh.children;calm();
+ const up=touch?'translate(34px,-64px) scale(1.16)':'translateY(-4px) scale(1.04)',far=touch?'translate(52px,20px)':'translate(7px,13px)',end=touch?0:1;
+ bk.animate([{transform:touch?'translate(2px,-9px) scale(1.1)':up},{transform:'scale(.965)',offset:.24},{transform:'scale(.975)',offset:.5,opacity:1},...(touch?[{transform:'translate(14px,-26px) scale(1.07)',offset:.75,opacity:1}]:[]),{transform:up,opacity:end}],o);
+ sh.animate([{transform:far,opacity:.6},{transform:'translate(1px,2px)',opacity:1,offset:.24},{transform:'translate(1px,2px)',opacity:1,offset:.5},{transform:far,opacity:end*.7}],o).onfinish=()=>{if(touch)rest()}};
+cv.onclick=e=>{const r=cv.getBoundingClientRect();hit(e.clientX-r.left,e.clientY-r.top,e.pointerType==='touch')};
+/* keyboard: arrows carry the block, Enter or Space presses it */
+cv.onkeydown=e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const s=e.shiftKey?4:20,d={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]}[e.key],go=e.key==='Enter'||e.key===' ';if(!d&&!go)return;e.preventDefault();if(timer)stop();if(gh.style.display!=='block')at(bx||W/2,by||H/2);if(d)at(Math.min(W,Math.max(0,bx+d[0])),Math.min(H,Math.max(0,by+d[1])));else if(!e.repeat)hit(bx,by)};
+cv.onblur=()=>{if(!timer)rest()};
 const tools=()=>{$('blocks').innerHTML=Object.keys(BL).map(b=>`<button data-b="${b}" aria-label="${BL[b][0]} block" aria-pressed="${b===blk}">${icon(b)}</button>`).join('');$('inks').innerHTML=Object.entries(IN).map(([k,v])=>`<button data-i="${k}" style="--c:${v[1]};background:${v[1]}" aria-label="${v[0]}" aria-pressed="${k===ink}"></button>`).join('')};tools();
-$('blocks').onclick=e=>{const b=e.target.closest('button');if(b){blk=b.dataset.b;tools();gi();$('blocks').querySelector('[aria-pressed=true]').focus()}};$('inks').onclick=e=>{const b=e.target.closest('button');if(b){ink=b.dataset.i;tools();$('inks').querySelector('[aria-pressed=true]').focus()}};
-$('undo').onclick=()=>{stop();marks.pop();draw()};$('clear').onclick=()=>{stop();marks=[];draw()};
-$('fillb').onclick=()=>{stop();marks=[];draw();const g=blk==='jaal'?66:blk==='leher'?64:78,nx=Math.ceil(W/g)+1,ny=Math.ceil(H/g)+1,l=[];for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)l.push({x:i*g+(blk==='jaal'||blk==='leher'?0:(j%2)*g/2),y:j*g+g/2,r:(rnd()-.5)*.03,b:blk,i:ink});if(still.matches){marks=l;draw();return}let n=0;timer=setInterval(()=>{for(let q=0;q<2&&n<l.length;q++){marks.push(l[n]);put(l[n++])}wear();if(n>=l.length)stop()},34)};
+$('blocks').onclick=e=>{const b=e.target.closest('button');if(b){blk=b.dataset.b;tools();gi();$('blocks').querySelector('[aria-pressed=true]').focus()}};$('inks').onclick=e=>{const b=e.target.closest('button');if(b){ink=b.dataset.i;tools();gi();$('inks').querySelector('[aria-pressed=true]').focus()}};
+$('undo').onclick=()=>{stop();dryAll();marks.pop();draw()};$('clear').onclick=()=>{stop();dryAll();marks=[];draw();used=false;rest()};
+$('fillb').onclick=()=>{stop();dryAll();used=true;rest();marks=[];draw();const g=blk==='jaal'?66:blk==='leher'?64:78,nx=Math.ceil(W/g)+1,ny=Math.ceil(H/g)+1,l=[];for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)l.push({x:i*g+(blk==='jaal'||blk==='leher'?0:(j%2)*g/2),y:j*g+g/2,r:(rnd()-.5)*.03,b:blk,i:ink});if(still.matches){marks=l;draw();return}let n=0;timer=setInterval(()=>{for(let q=0;q<2&&n<l.length;q++){marks.push(l[n]);put(l[n++])}const e=l[n-1];at(e.x,e.y);if(n>=l.length){stop();wear()}else if(!(n%8))wear()},34)};
 
 /* designs */
 const G=[['Hawa','buta','madder','#fff8ec','straight',520],['Amer','phool','neel','#ffffff','flare',640],['Bapu Bazaar','kamal','rani','#fff3d6','flare',610],['Sanganer','jaal','leaf','#f8fbf1','straight',540],['Nahargarh','leher','neel','#e6eeff','straight',495],['Johari','buta','syahi','#ffd25c','flare',660],['Bagru','kamal','syahi','#f2dfc4','straight',560],['Chandpol','phool','madder','#ffd9d6','flare',630]].map((g,i)=>({i,n:g[0],b:g[1],k:g[2],bg:g[3],cut:g[4],p:g[5],q:i===1?1:i===2?1:0}));
-const print=g=>{const c=document.createElement('canvas');c.width=420;c.height=602;const x=c.getContext('2d'),s=g.b==='jaal'?46:g.b==='leher'?44:42,gap=g.b==='jaal'||g.b==='leher'?s:s*1.32,t=stamp(g.b,g.k,s,2);x.fillStyle=g.bg;x.fillRect(0,0,420,602);for(let j=0;j*gap<620;j++)for(let i=-1;i*gap<440;i++)x.drawImage(t,i*gap+(gap===s?0:(j%2)*gap/2),j*gap,s,s);return c.toDataURL('image/jpeg',.86)};
+const print=g=>{const c=document.createElement('canvas');c.width=420;c.height=602;const x=c.getContext('2d'),s=g.b==='jaal'?46:g.b==='leher'?44:42,gap=g.b==='jaal'||g.b==='leher'?s:s*1.32,t=[0,1,2].map(()=>stamp(g.b,g.k,s,2));x.fillStyle=g.bg;x.fillRect(0,0,420,602);for(let j=0;j*gap<620;j++)for(let i=-1;i*gap<440;i++)x.drawImage(t[(i+1+j*2)%3],i*gap+(gap===s?0:(j%2)*gap/2)+(rnd()-.5)*1.4,j*gap+(rnd()-.5)*1.4,s,s);return c.toDataURL('image/jpeg',.86)};
 G.forEach(g=>g.svg=kurti(print(g),g.bg,IN[g.k][1],g.cut,['#ffc928','#f39a8b','#23206b','#f39a8b','#ffc928','#b2222f','#f39a8b','#ffc928'][g.i]));
 let dye='all';const grid=()=>{$('grid').innerHTML=G.filter(g=>dye==='all'||g.k===dye).map(g=>`<article class="d ${g.q?'on':''}"><div class="pic">${g.svg}</div><h3>${g.n}</h3><p>${BL[g.b][0]} print, ${IN[g.k][0].toLowerCase()}</p><div class="r"><b>${R(g.p)}</b><div class="step" role="group" aria-label="Sets of ${g.n}"><button data-i="${g.i}" data-d="-1" aria-label="Remove a set">−</button><span>${g.q}</span><button data-i="${g.i}" data-d="1" aria-label="Add a set">+</button></div></div></article>`).join('')};
 const filt=()=>{const ks=[...new Set(G.map(g=>g.k))];$('filt').innerHTML=[['all','All dyes'],...ks.map(k=>[k,IN[k][0]])].map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===dye}">${n}</button>`).join('')};filt();grid();
@@ -156,6 +193,15 @@ $('copy').onclick=async()=>{const l=G.filter(g=>g.q);if(!l.length){$('msg').text
 /* bulk rates, on a 600 rupee kurti */
 const rate=()=>{const n=+$('pcs').value,t=tier(n);$('oPcs').textContent=n;$('save').textContent=t[1]?R(n*600*t[1]/100):R(n*600);$('saveT').textContent=t[1]?`saved on ${n} kurtis at ₹600 each. You pay ${R(n*600*(1-t[1]/100))}.`:`for ${n} kurtis at ₹600 each. The first discount starts at 60 pieces.`;$('rb').innerHTML=TR.map((r,i)=>`<div class="${r===t?'on':''}"><span>${r[0]}${TR[i+1]?' to '+(TR[i+1][0]-1):' or more'}</span><i style="width:${100-r[1]*3.2}%">${R(600*(1-r[1]/100))} each</i></div>`).join('')};
 $('pcs').addEventListener('input',rate);rate();
+
+/* the border between sections is printed by one small block, walked from left to right the first time it is seen. The joins show, as they do on cloth */
+const BD='M0 3H100V7H0ZM0 58H100V62H0ZM6 54C6 31 32 29 50 11C68 29 94 31 94 54H85C85 38 65 38 50 24C35 38 15 38 15 54ZM50 31C61 39 62 47 50 55C38 47 39 39 50 31ZM33 55C26 53 24 48 26 43C33 45 36 50 33 55ZM67 55C74 53 76 48 74 43C67 45 64 50 67 55ZM0 14C6 20 6 27 0 34ZM100 14C94 20 94 27 100 34ZM16 12a4 4 0 1 0 .1 0M84 12a4 4 0 1 0 .1 0M28 17a2.4 2.4 0 1 0 .1 0M72 17a2.4 2.4 0 1 0 .1 0',BW=84,BH=54;
+document.querySelectorAll('.sel').forEach(el=>{const c=el.firstElementChild,x=c.getContext('2d'),col=getComputedStyle(el).color;let v,w=0,l=[],n=0,seen=false,tm=0;
+ const one=p=>{x.save();x.translate(p.x+BW/2,29+p.y);x.rotate(p.r);x.drawImage(v[p.v],-BW/2-.4,-BH/2,BW+.8,BH);x.restore()};
+ const size=()=>{if(!c.clientWidth||c.clientWidth===w)return;w=c.clientWidth;const k=Math.min(devicePixelRatio||1,2);c.width=w*k;c.height=58*k;x.setTransform(k,0,0,k,0,0);const m=Math.ceil(w/BW),o=(w-m*BW)/2;while(l.length<m)l.push({y:(rnd()-.5)*1.8,r:(rnd()-.5)*.014,v:l.length%3});l.length=m;l.forEach((p,i)=>p.x=o+i*BW);if(seen)l.slice(0,tm?n:m).forEach(one)};
+ const go=()=>{v=[0,1,2].map(()=>press(BW*2,BH*2,col,y=>{y.setTransform(BW*2/100,0,0,BH*2/65,0,0);y.fill(new Path2D(BD))}));seen=true;if(still.matches){l.forEach(one);return}
+  const b=document.createElement('i');el.append(b);tm=setInterval(()=>{if(n>=l.length){clearInterval(tm);tm=0;b.animate([{opacity:1},{opacity:0,translate:'30px -40px'}],220).onfinish=()=>b.remove();b.style.opacity=0;return}const p=l[n++];one(p);b.style.transform=`translateX(${p.x}px)`;b.animate([{scale:1.08},{scale:.97,offset:.5},{scale:1.04}],85)},90)};
+ new ResizeObserver(size).observe(c);size();new IntersectionObserver((e,o)=>{if(e.some(q=>q.isIntersecting)){o.disconnect();go()}},{rootMargin:'0px 0px -130px'}).observe(el)});
 }
 </script>
 </body>
