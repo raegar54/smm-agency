@@ -57,7 +57,9 @@ const now = new Date();
 form.date.min = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 form.addEventListener('submit', e => {
   e.preventDefault();
-  msg.textContent = `Thank you, ${form.elements.name.value.trim()}. This is a demo, so no booking has been sent.`;
+  const field = form.elements.name, name = field.value.trim();
+  if (!name) { field.value = ''; msg.textContent = 'Please type your name.'; field.reportValidity(); return; }
+  msg.textContent = `Thank you, ${name}. This is a demo, so no booking has been sent.`;
   form.reset();
 });
 
