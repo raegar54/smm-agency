@@ -102,8 +102,8 @@ a{color:inherit}button,select,input{font:inherit;color:inherit}button{cursor:poi
 <style>
 .st{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:40px}
 .st article{background:var(--neel);color:#fff;padding:0 18px 24px}.st article:nth-child(even){background:var(--deep)}
-.st svg{display:block;width:calc(100% + 36px);margin:0 -18px 18px}.st p{font-size:15px;margin-top:8px}
-@media(max-width:1000px){.st{grid-template-columns:repeat(2,minmax(0,1fr))}.st article:last-child{grid-column:1/-1}.st article:last-child svg{height:170px}}
+.st canvas{display:block;width:calc(100% + 36px);aspect-ratio:1;margin:0 -18px 16px}.st p{font-size:15px;margin-top:8px}
+@media(max-width:1000px){.st{grid-template-columns:repeat(2,minmax(0,1fr))}.st article:last-child{grid-column:1/-1}.st article:last-child canvas{height:180px;aspect-ratio:auto}}
 @media(max-width:1000px){.st article:nth-child(4n+2),.st article:nth-child(4n+3){background:var(--deep)}.st article:nth-child(4n+1),.st article:nth-child(4n){background:var(--neel)}}
 </style>
 <section class="band" id="stitches"><div class="in">
@@ -156,7 +156,7 @@ dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(960px,
 .pd .info h2,.bagin h2{font-size:38px;padding-right:44px}.x{position:absolute;right:10px;top:10px;width:46px;height:46px;border:0;background:var(--bg);border-radius:50%;font-size:26px;line-height:1;z-index:2}
 .bagin{padding:clamp(22px,4vw,44px)}.li{display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}.li svg{width:76px;background:var(--tile);display:block}
 .li button{width:44px;height:44px;border:1px solid var(--line);background:none}.tot{display:flex;justify-content:space-between;font:400 32px Italiana,serif;margin:20px 0}
-@media(max-width:700px){.pd{grid-template-columns:1fr}.pd .pic svg{max-height:380px}}
+@media(max-width:700px){.pd{grid-template-columns:1fr}.pd .pic svg{max-height:380px}.li{grid-template-columns:76px 1fr}.li>:last-child{grid-column:2}}
 </style>
 <dialog id="pdlg" aria-label="Kurta details"></dialog><dialog id="bdlg" aria-label="Your bag"></dialog>
 
@@ -201,12 +201,13 @@ const grid=()=>{const s=$('sort').value,l=P.filter(p=>cut==='all'||p.cut===cut);
 chips($('cuts'),{all:'All shapes',...CUTS},()=>cut,k=>{cut=k;grid()});$('sort').onchange=grid;grid();
 
 /* bag */
+const made=b=>b.n==='My design'?`${CUTS[b.cut]}, ${WORK[b.work][0].toLowerCase()} embroidery, ${b.dup?'with':'without'} dupatta, `:''; /* what the visitor chose in the studio */
 let bag=[];try{bag=JSON.parse(localStorage.getItem('murriya-bag'))||[]}catch{}
 const save=()=>{try{localStorage.setItem('murriya-bag',JSON.stringify(bag))}catch{}$('bagN').textContent=bag.reduce((a,b)=>a+b.q,0)};save();
 const add=o=>{const f=bag.find(b=>b.n===o.n&&b.size===o.size&&b.cloth===o.cloth&&b.cut===o.cut&&b.work===o.work&&b.dup===o.dup);f?f.q++:bag.push({...o,q:1});save();showBag()};
-const showBag=()=>{const t=bag.reduce((a,b)=>a+b.q*b.price,0);$('bdlg').innerHTML=`<button class="x" aria-label="Close">×</button><div class="bagin"><h2>Your bag</h2>${bag.length?bag.map((b,i)=>`<div class="li">${kurta(b)}<div><b>${b.n}</b><br>${CL[b.cloth][0]}, size ${b.size}<br>${R(b.price)}</div><div><button data-d="-1" data-i="${i}" aria-label="One less">−</button> ${b.q} <button data-d="1" data-i="${i}" aria-label="One more">+</button></div></div>`).join('')+`<div class="tot"><span>Total</span><span>${R(t)}</span></div><button class="btn dark" id="cp">Copy order message</button><p id="cpm" aria-live="polite" style="margin-top:10px">On a real shop, this button opens payment or WhatsApp.</p>`:'<p style="margin-top:14px">Nothing here yet. Pick a kurta from the shop, or design one.</p>'}</div>`;if(!$('bdlg').open)$('bdlg').showModal()};
+const showBag=()=>{const t=bag.reduce((a,b)=>a+b.q*b.price,0);$('bdlg').innerHTML=`<button class="x" aria-label="Close">×</button><div class="bagin"><h2>Your bag</h2>${bag.length?bag.map((b,i)=>`<div class="li">${kurta(b)}<div><b>${b.n}</b><br>${made(b)}${CL[b.cloth][0]}, size ${b.size}<br>${R(b.price)}</div><div><button data-d="-1" data-i="${i}" aria-label="One less">−</button> ${b.q} <button data-d="1" data-i="${i}" aria-label="One more">+</button></div></div>`).join('')+`<div class="tot"><span>Total</span><span>${R(t)}</span></div><button class="btn dark" id="cp">Copy order message</button><p id="cpm" aria-live="polite" style="margin-top:10px">On a real shop, this button opens payment or WhatsApp.</p>`:'<p style="margin-top:14px">Nothing here yet. Pick a kurta from the shop, or design one.</p>'}</div>`;if(!$('bdlg').open)$('bdlg').showModal()};
 $('bagOpen').onclick=showBag;
-$('bdlg').onclick=async e=>{const b=e.target.closest('button');if(!b){if(e.target===$('bdlg'))$('bdlg').close();return}if(b.className==='x')$('bdlg').close();else if(b.dataset.d){const it=bag[b.dataset.i];it.q+=+b.dataset.d;if(it.q<1)bag.splice(b.dataset.i,1);save();showBag()}else if(b.id==='cp'){try{await navigator.clipboard.writeText('Hello Murriya, I would like to order:\n'+bag.map(b=>`${b.q} x ${b.n}, ${CL[b.cloth][0]}, size ${b.size}`).join('\n'));$('cpm').textContent='Copied.'}catch{$('cpm').textContent='Copying is blocked in this browser.'}}};
+$('bdlg').onclick=async e=>{const b=e.target.closest('button');if(!b){if(e.target===$('bdlg'))$('bdlg').close();return}if(b.className==='x')$('bdlg').close();else if(b.dataset.d){const it=bag[b.dataset.i];it.q+=+b.dataset.d;if(it.q<1)bag.splice(b.dataset.i,1);save();showBag()}else if(b.id==='cp'){try{await navigator.clipboard.writeText('Hello Murriya, I would like to order:\n'+bag.map(b=>`${b.q} x ${b.n}, ${made(b)}${CL[b.cloth][0]}, size ${b.size}`).join('\n'));$('cpm').textContent='Copied.'}catch{$('cpm').textContent='Copying is blocked in this browser.'}}};
 
 /* product sheet */
 const SZ=['S','M','L','XL','XXL','3XL'];
@@ -220,13 +221,70 @@ const cost=()=>BASE[S.cut]+WORK[S.work][1]+(S.dup==='1'?850:0),stu=()=>{$('stage
 chips($('sCut'),CUTS,()=>S.cut,k=>{S.cut=k;stu()});sws($('sCloth'),()=>S.cloth,k=>{S.cloth=k;stu()});chips($('sWork'),{1:'Light',2:'Medium',3:'Heavy'},()=>S.work,k=>{S.work=k;stu()});chips($('sDup'),{1:'With dupatta',0:'Without'},()=>S.dup,k=>{S.dup=k;stu()});stu();
 $('sAdd').onclick=()=>add({n:'My design',cut:S.cut,cloth:S.cloth,work:+S.work,dup:S.dup==='1',size:$('rSize').textContent,price:cost()});
 
-/* stitches, each drawn close up */
-const T={Tepchi:['A long running stitch that outlines petals and stems.',()=>{let s='';for(let r=0;r<7;r++)for(let i=0;i<9;i++)s+=`<path d="M${i*26+(r%2)*8} ${22+r*26+Math.sin(i*.7+r)*7}l15 ${Math.cos(i*.7+r)*5}"/>`;return s}],
-Bakhiya:['Shadow work sewn from the back, so colour shows softly in front.',()=>{let s='<g opacity=".3" stroke-width="15"><path d="M30 170C20 90 80 40 170 34C180 110 120 175 30 170Z" fill="#fff"/></g>';for(let i=0;i<15;i++){const t=i/14;s+=`<path d="M${30+t*130} ${165-t*120}l${-10-22*Math.sin(t*3.1)} ${-10-26*Math.sin(t*3.1)}M${30+t*130} ${165-t*120}l${10+22*Math.sin(t*3.1)} ${10+20*Math.sin(t*3.1)}"/>`}return s}],
-Phanda:['Tiny round knots, like millet seeds, that fill flower centres.',()=>{let s='';for(let i=0;i<120;i++){const a=i*2.4,r=8*Math.sqrt(i);s+=`<circle cx="${100+Math.cos(a)*r}" cy="${100+Math.sin(a)*r}" r="2.7" fill="#fff"/>`}return s}],
-Murri:['Raised knots shaped like grains of rice.',()=>{let s='';for(const[r,n]of[[26,7],[54,13],[82,20]])for(let i=0;i<n;i++)s+=`<ellipse transform="translate(100 100) rotate(${i*360/n}) translate(${r} 0)" rx="10" ry="4.2" fill="#fff"/>`;return s}],
-Jaali:['Threads are gently pulled apart to make a net. Nothing is cut.',()=>{let s='';for(let y=0;y<10;y++)for(let x=0;x<10;x++)s+=`<path d="M${x*20+10} ${y*20+3}l7 7l-7 7l-7-7Z"/><circle cx="${x*20}" cy="${y*20}" r="2" fill="#fff"/>`;return s}]};
-$('st').innerHTML=Object.entries(T).map(([n,[t,f]])=>`<article><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round">${f()}</g></svg><h3>${n}</h3><p>${t}</p></article>`).join('');
+/* stitches, sewn close up: each swatch is a scrap of woven cloth with a faint printed guide, and lit, twisted thread laid over it stitch by stitch */
+const T={Tepchi:'A long running stitch that outlines petals and stems.',Bakhiya:'Shadow work sewn from the back, so colour shows softly in front.',Phanda:'Tiny round knots, like millet seeds, that fill flower centres.',Murri:'Raised knots shaped like grains of rice.',Jaali:'Threads are gently pulled apart to make a net. Nothing is cut.'};
+$('st').innerHTML=Object.entries(T).map(([n,t])=>`<article><canvas data-t="${n}" aria-hidden="true"></canvas><h3>${n}</h3><p>${t}</p></article>`).join('');
+{
+const rnd=s=>()=>(s=s*16807%2147483647)/2147483647;
+/* light falls from the top left; t runs across the round thread, a is the way it lies */
+const lit=(t,a)=>{const v=Math.min(1,Math.max(0,t*(Math.sin(a)*.5-Math.cos(a)*.62)+Math.sqrt(1-t*t)*.74+.16));return`rgb(${108+147*v|0},${124+131*v|0},${190+65*v|0})`};
+const round=(c,w,a)=>{const g=c.createLinearGradient(0,-w/2,0,w/2);for(const t of[-1,-.6,-.1,.4,.8,1])g.addColorStop((t+1)/2,lit(t*.97,a));return g};
+const shade=(c,f)=>{for(const[o,b]of[[1.5,3.4],[1.1,1.6],[.7,.2]]){c.save();c.translate(o,o*1.35);c.strokeStyle=c.fillStyle='rgba(6,12,52,.17)';f(b);c.restore()}};
+const rope=(c,x,y,X,Y,w)=>{const L=Math.hypot(X-x,Y-y),a=Math.atan2(Y-y,X-x);c.lineCap='round';
+ shade(c,b=>{c.lineWidth=w*.8+b;c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke()});
+ c.save();c.translate(x,y);c.rotate(a);c.fillStyle='rgba(6,12,52,.5)';for(const e of[-.4,L+.4]){c.beginPath();c.arc(e,0,w*.3,0,7);c.fill()}
+ const e=Math.min(w*.7,L*.4),h=w/2;c.beginPath();c.moveTo(0,0);c.bezierCurveTo(0,-h*.8,e*.6,-h,e,-h);c.lineTo(L-e,-h);c.bezierCurveTo(L-e*.6,-h,L,-h*.8,L,0);c.bezierCurveTo(L,h*.8,L-e*.6,h,L-e,h);c.lineTo(e,h);c.bezierCurveTo(e*.6,h,0,h*.8,0,0);c.fillStyle=round(c,w,a);c.fill();
+ c.lineWidth=w*.13;c.strokeStyle='rgba(58,76,150,.42)';c.beginPath();for(let s=w*.55;s<L-w*.4;s+=w*.52){c.moveTo(s-w*.3,-h*.8);c.quadraticCurveTo(s+w*.12,-h*.1,s+w*.18,h*.82)}c.stroke();c.restore()};
+const knot=(c,x,y,r,a)=>{shade(c,b=>{c.beginPath();c.arc(x,y,r*.85+b/2,0,7);c.fill()});const g=c.createRadialGradient(x-r*.35,y-r*.42,r*.1,x,y,r);g.addColorStop(0,'#fff');g.addColorStop(.5,'#eef1fc');g.addColorStop(1,'#7f8ec8');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();
+ c.lineWidth=r*.17;c.strokeStyle='rgba(58,76,150,.4)';c.beginPath();for(const o of[-.55,0,.55]){const p=pt(x,y,a,r*o),h=r*Math.sqrt(1-o*o)*.86;c.moveTo(...pt(...p,a+1.57,h));c.quadraticCurveTo(...pt(x,y,a,r*(o+.38)),...pt(...p,a-1.57,h))}c.stroke()};
+const grain=(c,x,y,l,w,a)=>{shade(c,b=>{c.beginPath();c.ellipse(x,y,l/2+b/2,w/2+b/2,a,0,7);c.fill()});c.save();c.translate(x,y);c.rotate(a);c.beginPath();c.ellipse(0,0,l/2,w/2,0,0,7);c.fillStyle=round(c,w,a);c.fill();c.clip();
+ const n=Math.round(l/2.1);for(let i=1;i<n;i++){const s=-l/2+i*l/n;c.beginPath();c.moveTo(s-w*.1,-w/2);c.quadraticCurveTo(s+w*.22,0,s,w/2);c.lineWidth=.62;c.strokeStyle='rgba(58,76,150,.5)';c.stroke()}c.restore()};
+const pt=(x,y,a,r)=>[x+Math.cos(a)*r,y+Math.sin(a)*r];
+const petal=(x,y,a,r,R,w)=>{const p=(q,s)=>pt(x,y,a+s,q).map(v=>v.toFixed(1)).join(' ');return`M${p(r,0)}C${p(r+(R-r)*.35,-w)} ${p(R*.98,-w*.8)} ${p(R,0)}C${p(R*.98,w*.8)} ${p(r+(R-r)*.35,w)} ${p(r,0)}`};
+const run2=(d,l,g)=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);const L=p.getTotalLength(),n=Math.max(1,Math.round(L/(l+g))),u=L/n,o=[];for(let i=0;i<n;i++){const a=p.getPointAtLength(i*u+g/2),b=p.getPointAtLength((i+1)*u-g/2);o.push([a.x,a.y,b.x,b.y])}return o};
+/* every motif gives its printed guide lines, anything lying under the thread, and the stitches in sewing order */
+const M={
+Tepchi(){const g=[];for(let i=0;i<6;i++)g.push(petal(112,70,i*Math.PI/3-1.35,13,56,.62));
+ g.push('M106 127C102 152 84 176 50 190','M99 151C112 130 144 126 172 142C152 164 120 168 99 151','M88 169C82 144 56 128 24 130C32 156 60 172 88 169');
+ return{g,q:c=>[...g.flatMap(d=>run2(d,11.2,3.6).map(s=>()=>rope(c,...s,4))),...[...Array(6)].map((_,i)=>()=>rope(c,...pt(112,70,i*Math.PI/3-1.35,2.5),...pt(112,70,i*Math.PI/3-1.35,9.5),3.2))]}},
+Bakhiya(){const g=[];for(let i=0;i<5;i++)g.push(petal(116,70,i*Math.PI*.4-1.2,10,60,.66));g.push('M91 146C72 116 44 104 14 108C24 138 56 154 91 146','M97 149C116 128 150 124 184 146C160 172 122 172 97 149');const st='M108 131C104 152 88 176 62 192';
+ return{g,under(c){for(const d of g){const p=new Path2D(d);c.save();c.fillStyle='rgba(255,255,255,.27)';c.fill(p);c.clip(p);c.lineWidth=3;c.strokeStyle='rgba(255,255,255,.13)';c.beginPath();for(let i=-200;i<400;i+=6.5){c.moveTo(i,0);c.lineTo(i+120,200);c.moveTo(i,0);c.lineTo(i-120,200)}c.stroke();c.lineWidth=7;c.strokeStyle='rgba(255,255,255,.16)';c.stroke(p);c.restore()}},
+ q:c=>[...[...g,st].flatMap(d=>run2(d,6.2,1.5).map(s=>()=>rope(c,...s,3.3))),...[...Array(7)].map((_,i)=>{const p=i?pt(116,70,i*1.047,5.6):[116,70];return()=>knot(c,...p,3,i)})]}},
+Phanda(){const g=[];for(let i=0;i<7;i++)g.push(petal(100,100,i*Math.PI/3.5-1.57,36,87,.42));
+ return{g,q:c=>[...[...Array(72)].map((_,i)=>{const p=pt(100,100,i*2.39996,3.95*Math.sqrt(i));return()=>knot(c,...p,3.6-i*.008,i*1.7)}),...g.flatMap(d=>run2(d,0,6.6).map((s,i)=>()=>knot(c,s[0],s[1],2.9,i)))]}},
+Murri(){const g=['M36 190C62 150 78 104 122 28','M66 143C98 134 134 116 164 82','M54 163C44 138 38 108 40 76'],gr=(d,n,s0)=>c=>{const s=run2(d,0,1);return[...Array(n)].flatMap((_,i)=>{const f=s[Math.round((s0+(1-s0)*i/(n-1))*(s.length-1))],b=s[Math.max(0,Math.round((s0+(1-s0)*i/(n-1))*(s.length-1))-4)],a=Math.atan2(f[1]-b[1],f[0]-b[0]),l=21-i*5/n;return i===n-1?[()=>grain(c,...pt(f[0],f[1],a,l*.5),l,7.6,a)]:[-1,1].map(z=>{const p=pt(f[0],f[1],a+z*.62,l*.62);return()=>grain(c,...p,l,7.8,a+z*.55)})})};
+ return{g,q:c=>[0,1,2].flatMap(i=>[...run2(g[i],6,2).map(s=>()=>rope(c,...s,3)),...gr(g[i],[7,5,5][i],[.36,.42,.4][i])(c)])}},
+Jaali(w,h){const o=[],s=13.4,X=w/2,Y=h/2,wide=w>h*1.2,a=wide?w/2-14:h/2-9,b=wide?h/2-13:w/2-26,at=(u,v)=>wide?`${X+u} ${Y+v}`:`${X+v} ${Y-u}`,
+ leaf=(A,B)=>`M${at(-A,0)}C${at(-A*.62,-B*.86)} ${at(-A*.3,-B)} ${at(0,-B)}C${at(A*.3,-B)} ${at(A*.62,-B*.86)} ${at(A,0)}C${at(A*.62,B*.86)} ${at(A*.3,B)} ${at(0,B)}C${at(-A*.3,B)} ${at(-A*.62,B*.86)} ${at(-A,0)}`,D=leaf(a,b),ins=new Path2D(leaf(a-15,b-10)),tc=document.createElement('canvas').getContext('2d');
+ const N=Math.ceil(w/2/s)+2,R=Math.ceil(h/s)+2;for(let j=-R;j<=R;j++)for(let i=-N;i<=N;i++){const x=X+i*s+(j&1)*s/2,y=Y+j*s/2;if(tc.isPointInPath(ins,x,y))o.push([x,y])}
+ return{g:[D],under(c){c.lineJoin='round';for(const[x,y]of o){const p=new Path2D(`M${x} ${y-1.9}L${x+1.9} ${y}L${x} ${y+1.9}L${x-1.9} ${y}Z`);c.fillStyle=c.strokeStyle='#0a1240';c.lineWidth=3.2;c.stroke(p);c.fill(p);c.lineWidth=.8;c.strokeStyle='rgba(170,190,255,.55)';c.beginPath();c.moveTo(x-3.6,y+.7);c.lineTo(x,y+4.3);c.lineTo(x+3.6,y+.7);c.stroke()}},
+ q:c=>[...run2(D,6.4,1.6).map(s=>()=>rope(c,...s,3.6)),...o.flatMap(([x,y])=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>()=>rope(c,x+i*5.4,y+j*1,x+i*1,y+j*5.4,1.5)))]}}};
+/* plain weave, thread over thread, with the small unevenness of handloom */
+const weave=dp=>{const p=Math.max(3,Math.round(2.4*dp)),n=70,z=p*n,t=document.createElement('canvas');t.width=t.height=z;const x=t.getContext('2d'),im=x.createImageData(z,z),r=rnd(77),A=[...Array(n)].map(()=>r()),B=[...Array(n)].map(()=>r());
+ for(let j=0;j<z;j++)for(let i=0;i<z;i++){const I=i/p|0,J=j/p|0,u=(i%p+.5)/p*2-1,v=(j%p+.5)/p*2-1,up=(I+J)&1,a=up?u:v,b=up?v:u,l=(1-a*a)*(.55+.45*Math.cos(b*1.5))-a*.34+((up?A[I]:B[J])-.5)*.62-.42+(r()-.5)*.12,k=(j*z+i)*4;im.data[k]=im.data[k+1]=im.data[k+2]=l>0?255:0;im.data[k+3]=Math.min(1,Math.abs(l))*(l>0?46:92)}
+ x.putImageData(im,0,0);return t};
+let cloth;
+const lay=(cv,done)=>{const W=cv.clientWidth,H=cv.clientHeight,dp=Math.min(devicePixelRatio||1,2);if(!W)return null;cv.width=W*dp;cv.height=H*dp;const c=cv.getContext('2d'),k=Math.min(W,H)/200,F=9,col=getComputedStyle(cv.parentNode).backgroundColor,r=rnd(cv.dataset.t.length*991);
+ cloth=cloth||weave(dp);
+ const face=()=>{c.fillStyle=c.createPattern(cloth,'repeat');c.fillRect(0,0,W*dp,(H-F)*dp)};
+ c.fillStyle=col;c.fillRect(0,0,W*dp,H*dp);
+ /* raw edge: a soft shadow on the card, then loose threads */
+ c.setTransform(dp,0,0,dp,0,0);const sg=c.createLinearGradient(0,H-F,0,H);sg.addColorStop(0,'rgba(6,12,52,.5)');sg.addColorStop(1,'rgba(6,12,52,0)');c.fillStyle=sg;c.fillRect(0,H-F,W,F);
+ c.lineWidth=1.1;for(let x=1;x<W;x+=2.4){const l=3+r()*5;c.strokeStyle=`rgba(${r()>.5?'168,184,240':'104,126,212'},${.45+r()*.4})`;c.beginPath();c.moveTo(x,H-F-1);c.quadraticCurveTo(x+(r()-.5)*2,H-F+l*.5,x+(r()-.5)*4,H-F+l);c.stroke()}
+ c.setTransform(1,0,0,1,0,0);c.fillStyle=col;c.fillRect(0,0,W*dp,(H-F)*dp);face();
+ c.setTransform(dp,0,0,dp,0,0);const lg=c.createRadialGradient(W*.2,H*.08,0,W*.2,H*.08,Math.hypot(W,H)*.95);lg.addColorStop(0,'rgba(190,206,255,.24)');lg.addColorStop(.5,'rgba(120,140,220,0)');lg.addColorStop(1,'rgba(4,10,48,.36)');c.fillStyle=lg;c.fillRect(0,0,W,H-F);
+ c.beginPath();c.rect(0,0,W,H-F);c.clip();
+ const wide=W>H*1.2,w=W/k,h=(H-F)/k;c.scale(k,k);const m=M[cv.dataset.t](w,h);if(cv.dataset.t!=='Jaali'){c.translate(w/2-100,h/2-100)}
+ c.lineCap='round';c.lineWidth=1.3;c.strokeStyle='rgba(150,176,255,.5)';for(const d of m.g)c.stroke(new Path2D(d));
+ if(m.under)m.under(c);const q=m.q(c);if(done)q.forEach(f=>f());return q};
+const sew=(cv,wait)=>{const q=cv.q;if(!q)return;cv.sewn=1;let i=0,t0=0;const T=1900,go=t=>{if(cv.q!==q)return;t0=t0||t+wait;const to=Math.min(q.length,Math.max(0,(t-t0)/T)*q.length);while(i<to)q[i++]();if(i<q.length)requestAnimationFrame(go)};requestAnimationFrame(go)};
+const all=[...$('st').querySelectorAll('canvas')];
+/* cloth is laid shortly before it is seen, sewing starts when it is in view */
+const near=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach(({target:c},i)=>{near.unobserve(c);setTimeout(()=>{c.w=c.clientWidth;c.q=lay(c,still.matches);if(!still.matches)seen.observe(c)},i*50)}),{rootMargin:'500px 0px'});
+const seen=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{seen.unobserve(e.target);sew(e.target,i*260)}),{threshold:.45});
+all.forEach(c=>near.observe(c));
+new ResizeObserver(()=>all.forEach(c=>{if(c.w&&Math.abs(c.clientWidth-c.w)>1){c.w=c.clientWidth;c.q=lay(c,c.sewn||still.matches)}})).observe($('st'));
+}
 
 /* size finder: the largest of the three measurements decides */
 const CH=[[34,28,36],[36,30,38],[38,32,40],[40,34,42],[42,36,44],[44,38,46]];
